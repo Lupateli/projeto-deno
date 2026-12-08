@@ -1,0 +1,16 @@
+{
+  "tasks": {
+    "dev": "deno run --watch --allow-net --allow-env --env-file=.env main.ts",
+    "start": "deno run --allow-net --allow-env --env-file=.env main.ts"
+  },
+  "imports": {
+    "@std/assert": "jsr:@std/assert@1",
+    "cors": "npm:cors@^2.8.6",
+    "express": "npm:express@^5.3.0",
+    "mongoose": "npm:mongoose@^9.13.2",
+    "morgan": "npm:morgan@^1.12.1",
+    "request-check": "npm:request-check@^1.6.2",
+    "responser": "npm:responser@^2.5.6",
+    "throwlhos": "npm:throwlhos@^1.1.0"
+  }
+}
