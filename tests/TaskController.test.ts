@@ -57,7 +57,10 @@ Deno.test("Deve criar uma tarefa com sucesso", async () => {
     };
 
     // Executa o método do Controller
-    await controller.create(request as any, response as any);
+    await controller.create(
+        request as unknown as Parameters<TaskController["create"]>[0],
+        response as unknown as Parameters<TaskController["create"]>[1]    
+    );
 
     // Verifica o resultado
     assertEquals(statusCode, 201);
@@ -117,7 +120,10 @@ Deno.test("Deve rejeitar tarefa sem título", async () => {
     };
 
     // Executa o Controller
-    await controller.create(request as any, response as any);
+    await controller.create(
+        request as unknown as Parameters<TaskController["create"]>[0],
+        response as unknown as Parameters<TaskController["create"]>[1]    
+    );
 
     // Verifica o resultado
     assertEquals(statusCode, 400);
@@ -162,7 +168,10 @@ Deno.test("Deve listar tarefas com sucesso", async () => {
 
     const request = {};
 
-   await taskController.index(request as any, response as any);
+   await taskController.index(
+        request as unknown as Parameters<TaskController["index"]>[0],
+        response as unknown as Parameters<TaskController["index"]>[1]    
+    );
 
    assertEquals(statusCode, 200);
    assertEquals(
@@ -199,7 +208,10 @@ Deno.test("Deve retornar erro ao falhar na listagem de tarefas", async () =>{
 
     const request = {};
 
-    await taskController.index(request as any, response as any);
+    await taskController.index(
+        request as unknown as Parameters<TaskController["index"]>[0],
+        response as unknown as Parameters<TaskController["index"]>[1]    
+    );
 
     assertEquals(statusCode, 500);
 });
