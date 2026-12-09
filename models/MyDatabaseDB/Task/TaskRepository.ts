@@ -1,5 +1,6 @@
 import { Task } from "./Task.ts";
 import type { ITask } from "./ITask.ts";
+import type { ClientSession } from "npm:mongoose";
 
 export class TaskRepository {
 
@@ -9,13 +10,14 @@ export class TaskRepository {
     }
 
     show(id: string) {
-        // recebe os dados da task com a interface ITask
+        // recebe os dados da task com a interface ITask, e o exec() retorna uma Promise.
         return Task.model.findById(id).exec();
     }
 
-    create(data: ITask) {
-        //pede pro mongoose criar o documento com os dados anteriores, e o exec() retorna uma Promise.
-        return Task.model.create(data);
+    async create(data: ITask, session?: ClientSession) {
+        //pede pro mongoose criar o documento com os dados anteriores
+        const [task] = await Task.model.create([data], { session });
+        return task;
     }
 
     // permite receber apenas alguns campos da tarefa, sem exigir todos. (Partial<ITask>)
