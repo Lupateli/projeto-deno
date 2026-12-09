@@ -80,7 +80,6 @@ Deno.test("Deve rejeitar tarefa sem título", async () => {
     const fakeService = {
         exec: async () => {
             serviceCalled = true;
-
             return {};
         }
     };

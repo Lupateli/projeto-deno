@@ -6,7 +6,7 @@ Deno.test("Deve rejeitar tarefa sem título", ()=> {
         completed: false
     });
     
-    if(!errors) {
+    if(errors) {
         throw new Error("Deveria rejeitar a tarefa sem titulo.");
     }
 });
@@ -19,7 +19,7 @@ Deno.test("Deve aceitar tarefa com título válido", () => {
         completed: false
     });
 
-    if (errors) {
+    if (!errors) {
         throw new Error("Não deveria rejeitar uma tarefa válida");
     }
 });

@@ -1,7 +1,4 @@
-import type { Request, Response } from "npm:express";
-
-import { validateCreateTask } from "./TaskRules.ts";
-
+import { validateCreateTask, getCreateTaskErrors } from "./TaskRules.ts";
 
 interface ITaskRepository {
     index(): Promise<unknown>;
@@ -14,14 +11,23 @@ interface ITaskCreateService {
         completed: boolean;
     }): Promise<unknown>;
 }
-// Metodos adicionais disponibilizados pelo responser.
-type APIResponse = Response & {
-    send_ok(message: string, data?: unknown): Response;
-    send_created(message: string, data?: unknown): Response;
-    send_badRequest(message: string, errors?: unknown): Response;
-    send_notFound(message: string): Response;
-    send_internalServerError(message: string): Response;
+
+interface ITaskRequest {
+     body : unknown;
+    //{
+    //     title: string;
+    //     description?: string | null;
+    // }
+}
+
+interface ITaskResponse  {
+    send_ok(message: string, data?: unknown): void;
+    send_created(message: string, data?: unknown): void;
+    send_badRequest(message: string, errors?: unknown): void;
+    send_notFound(message: string): void;
+    send_internalServerError(message: string): void;
 };
+
 
 export class TaskController {
 
@@ -32,8 +38,8 @@ export class TaskController {
 
 
     // GET /api/tasks
-    index = async (_req: Request, response: Response) => {
-        const res = response as APIResponse;
+    index = async (_req: ITaskRequest, response: ITaskResponse) => {
+        const res = response as ITaskResponse;
 
         //executar um trecho de código monitorando possíveis erros.
         try {
@@ -50,18 +56,18 @@ export class TaskController {
 
 
     // POST /api/tasks
-    create = async (req: Request, response: Response) => {
-        const res = response as APIResponse;
+    create = async (req: ITaskRequest, response: ITaskResponse) => {
+        const res = response as ITaskResponse;
 
         //executar um trecho de código monitorando possíveis erros.
         try {
 
-            // Validar os dados recebidos na requisição
-            const errors = validateCreateTask(req.body);
-
+            // Valida os dados recebidos na requisição
             // Se houver erros de validação, retornar uma resposta de erro
-            if (errors) {
-                res.send_badRequest("Dados inválidos!", errors);
+            if (!validateCreateTask(req.body)){
+                const errors = getCreateTaskErrors(req.body);
+
+                response.send_badRequest("Dados inválidos!", errors)
                 return;
             }
 
