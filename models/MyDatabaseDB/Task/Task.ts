@@ -20,10 +20,26 @@ const taskSchema = new Schema<ITask>(
             default: null
         },
 
-        completed: {
-            type: Boolean,
-            default: false
-        }
+        status: {
+            type: String,
+            enum: ["pending", "completed"],
+            default: "pending"
+        },
+        owner: {
+            type: Schema.Types.ObjectId,
+            ref: "User",
+            required: true
+        },
+        responsible: {
+            type: Schema.Types.ObjectId,
+            ref: "User",
+            required: true
+            
+        },
+        contributors: [{
+            type: Schema.Types.ObjectId,
+            ref: "User"
+        }]
     },
     {
         timestamps: true,
