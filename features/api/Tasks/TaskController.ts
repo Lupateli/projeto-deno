@@ -1,4 +1,5 @@
 import { validateCreateTask, getCreateTaskErrors } from "./TaskRules.ts";
+import { Types } from "npm:mongoose";
 
 interface ITaskRepository {
     index(): Promise<unknown>;
@@ -8,7 +9,9 @@ interface ITaskCreateService {
     exec(data:{
         title: string;
         description?: string | null;
-        completed: boolean;
+        status: "pending" | "completed";
+        responsible: Types.ObjectId;
+        contributors: Types.ObjectId[];
     }): Promise<unknown>;
 }
 
@@ -17,6 +20,10 @@ interface ITaskRequest {
     //{
     //     title: string;
     //     description?: string | null;
+    //     status: "pending" | "completed";
+    //     owner: Types.ObjectId;
+    //     responsible: Types.ObjectId;
+    //     contributors: Types.ObjectId[];
     // }
 }
 
@@ -74,7 +81,9 @@ export class TaskController {
             const task = await this.createService.exec({
                 title: req.body.title,
                 description: req.body.description ?? null,
-                completed: false
+                status: req.body.status,
+                responsible: new Types.ObjectId(req.body.responsible),
+                contributors: req.body.contributors.map((id) => new Types.ObjectId(id))
             });
 
             res.send_created("Tarefa criada!", task);
