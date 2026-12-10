@@ -45,8 +45,7 @@ export class TaskController {
 
 
     // GET /api/tasks
-    index = async (_req: ITaskRequest, response: ITaskResponse) => {
-        const res = response as ITaskResponse;
+    index = async (_req: ITaskRequest, res: ITaskResponse) => {
 
         //executar um trecho de código monitorando possíveis erros.
         try {
@@ -63,8 +62,7 @@ export class TaskController {
 
 
     // POST /api/tasks
-    create = async (req: ITaskRequest, response: ITaskResponse) => {
-        const res = response as ITaskResponse;
+    create = async (req: ITaskRequest, res: ITaskResponse) => {
 
         //executar um trecho de código monitorando possíveis erros.
         try {

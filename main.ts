@@ -6,6 +6,7 @@ import type { RequestHandler } from "npm:express";
 
 import { connectDatabase } from "./config/database.ts";
 import { TaskRouter } from "./features/api/Tasks/TaskRouter.ts";
+import { AuthRouter } from "./features/auth/Auth/AuthRouter.ts";
 
 const app = express();
 const responserMiddleware = (responser as unknown as {
@@ -20,6 +21,7 @@ app.use(responserMiddleware);
 
 // Rotas
 app.use(TaskRouter);
+app.use("/auth", AuthRouter);
 
 // Inicialização
 await connectDatabase();

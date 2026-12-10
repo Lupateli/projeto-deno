@@ -6,6 +6,7 @@ import mongoose, {
 // Importando a interface IUser
 import type { IUser } from "./IUser.ts";
 
+
 //Schema do user conectado com a inteface IUser
 const userSchema = new Schema<IUser>(
     {
@@ -30,7 +31,6 @@ const userSchema = new Schema<IUser>(
 
         active: {
             type: Boolean,
-            required: true,
             default: true
         },
 

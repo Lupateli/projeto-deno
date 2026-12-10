@@ -1,6 +1,7 @@
 {
   "version": "5",
   "specifiers": {
+    "jsr:@da/bcrypt@^1.0.1": "1.0.1",
     "jsr:@std/assert@1": "1.0.19",
     "jsr:@std/internal@^1.0.12": "1.0.14",
     "npm:cors@*": "2.8.6",
@@ -18,6 +19,9 @@
     "npm:throwlhos@^1.1.0": "1.1.0"
   },
   "jsr": {
+    "@da/bcrypt@1.0.1": {
+      "integrity": "d2172d3acbcff52e0465557a1a48b1ff1c92df08c90712dae5372255a8c45eb3"
+    },
     "@std/assert@1.0.19": {
       "integrity": "eaada96ee120cb980bc47e040f82814d786fe8162ecc53c91d8df60b8755991e",
       "dependencies": [
@@ -556,6 +560,7 @@
   },
   "workspace": {
     "dependencies": [
+      "jsr:@da/bcrypt@^1.0.1",
       "jsr:@std/assert@1",
       "npm:cors@^2.8.6",
       "npm:express@^5.3.0",

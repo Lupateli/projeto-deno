@@ -1,5 +1,5 @@
 import { User } from "./User.ts";
-import type { IUser } from "./IUser.ts";
+import type { IUser, IUserCreate } from "./IUser.ts";
 import type { ClientSession, Types } from "npm:mongoose";
 
 export class UserRepository {
@@ -10,12 +10,11 @@ export class UserRepository {
     }
 
     show(id: string) {
-        // recebe os dados da user com a interface IUser, e o exec() retorna uma Promise.
         return User.model.findById(id).exec();
     }
 
-    create(data: IUser) {
-        //pede pro mongoose criar o documento com os dados anteriores
+    create(data: IUserCreate) {
+        //pede pro mongoose criar o documento
         return User.model.create(data);
     }
 

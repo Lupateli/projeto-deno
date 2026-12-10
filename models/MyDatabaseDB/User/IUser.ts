@@ -9,3 +9,5 @@ export interface IUser {
     active: boolean;
     tasks: Types.ObjectId[];
 }
+
+export type IUserCreate = Pick<IUser, "name" | "email" | "password">;
