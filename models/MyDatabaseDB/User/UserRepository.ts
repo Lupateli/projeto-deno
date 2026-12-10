@@ -18,6 +18,11 @@ export class UserRepository {
         return User.model.create(data);
     }
 
+    findByEmail(email: string){
+
+        return User.model.findOne({email}).exec();
+    }
+
     // permite receber apenas alguns campos do usuario, sem exigir todos. (Partial<IUser>)
     update(id: string, data: Partial<IUser>, session?: ClientSession) {
         

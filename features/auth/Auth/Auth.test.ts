@@ -1,7 +1,7 @@
 import { assertEquals } from "@std/assert";
-import { validateCreateUser } from "./AuthRules.ts";
+import { validateCreateUser, validateLogin } from "./AuthRules.ts";
 
-// Teste 1 -Criação de usuário com sucesso
+// TESTES DE CADASTRO
 Deno.test("Cadastro válido deve ser aceito.", () => {
     const user = {
         name: "Esther",
@@ -13,7 +13,6 @@ Deno.test("Cadastro válido deve ser aceito.", () => {
 });
 
 
-// Teste 2 -Tentativa de criação sem nome
 Deno.test("Deve rejeitar usuarios sem nome", () => {
 
     const user = {
@@ -26,7 +25,6 @@ Deno.test("Deve rejeitar usuarios sem nome", () => {
 
 });
 
-// Teste 3 -E-mail inválido
 Deno.test("Deve rejeitar E-mail inválido", () => {
  
     const user = {
@@ -38,7 +36,6 @@ Deno.test("Deve rejeitar E-mail inválido", () => {
     assertEquals(validateCreateUser(user), false);
 });
 
-// Teste 4 -Senha com menos de 8 caracteres
 Deno.test("Deve rejeitar senha com menos de 8 caracteres", () =>{
 
     const user = {
@@ -49,3 +46,36 @@ Deno.test("Deve rejeitar senha com menos de 8 caracteres", () =>{
 
     assertEquals(validateCreateUser(user), false);
 });
+
+
+// TESTES DE LOGIN
+
+Deno.test("Deve aceitar email e senha válidos", () =>{
+    
+    const user = {
+        email: "est@email.com",
+        password: "senha123"
+    };
+
+    assertEquals(validateLogin(user), true);
+})
+
+Deno.test("Deve rejeitar email inválido", () =>{
+    
+    const user = {
+        email: "estemail.com",
+        password: "senha123"
+    };
+
+    assertEquals(validateLogin(user), false);
+})
+
+Deno.test("Deve rejeitar senha inválida", () =>{
+    
+    const user = {
+        email: "est@email.com",
+        password: ""
+    };
+
+    assertEquals(validateLogin(user), false);
+})

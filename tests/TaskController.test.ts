@@ -9,8 +9,10 @@ Deno.test("Deve criar uma tarefa com sucesso", async () => {
     const fakeService = {
         exec: async () => ({
             title: "Estudar Deno",
-            description: null,
-            completed: false
+            description: "Aprender testes",
+            status: "pending",
+            responsible: "507f1f77bcf86cd799439011",
+            contributors: ["507f1f77bcf86cd799439011"]
         })
     };
 
@@ -52,7 +54,10 @@ Deno.test("Deve criar uma tarefa com sucesso", async () => {
     const request = {
         body: {
             title: "Estudar Deno",
-            description: "Aprender testes"
+            description: "Aprender testes",
+            status: "pending",
+            responsible: "507f1f77bcf86cd799439011",
+            contributors: ["507f1f77bcf86cd799439011"]
         }
     };
 
@@ -114,7 +119,10 @@ Deno.test("Deve rejeitar tarefa sem título", async () => {
     // Simula uma requisição sem título
     const request = {
         body: {
-            description: "Tarefa sem título"
+            description: "Tarefa sem título",
+            status: "pending",
+            responsible: "507f1f77bcf86cd799439011",
+            contributors: ["507f1f77bcf86cd799439011"]
         }
     };
 
@@ -136,11 +144,17 @@ Deno.test("Deve listar tarefas com sucesso", async () => {
     index: async () => [
         {
             title: "Tarefa 1",
-            description: "Descrição da tarefa 1"
+            description: "Descrição da tarefa 1",
+            status: "pending",
+            responsible: "507f1f77bcf86cd799439011",
+            contributors: ["507f1f77bcf86cd799439011"]
         },
         {
             title: "Tarefa 2",
-            description: "Descrição da tarefa 2"
+            description: "Descrição da tarefa 2",
+            status: "pending",
+            responsible: "507f1f77bcf86cd799439011",
+            contributors: ["507f1f77bcf86cd799439011"]
         }
     ]
 };

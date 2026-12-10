@@ -72,7 +72,7 @@ export class TaskController {
             if (!validateCreateTask(req.body)){
                 const errors = getCreateTaskErrors(req.body);
 
-                response.send_badRequest("Dados inválidos!", errors)
+                res.send_badRequest("Dados inválidos!", errors)
                 return;
             }
 
