@@ -14,6 +14,15 @@ interface ITaskCreateService {
         contributors: Types.ObjectId[];
     }): Promise<unknown>;
 }
+interface ITaskUpdateService {
+    exec(data:{
+        title?: string;
+        description?: string | null;
+        status?: "pending" | "completed";
+        responsible?: Types.ObjectId;
+        contributors?: Types.ObjectId[];
+    }): Promise<unknown>;
+}
 
 interface ITaskRequest {
      body : unknown;
@@ -89,6 +98,35 @@ export class TaskController {
             console.error(error);
             res.send_internalServerError("Erro ao criar tarefa.");
         }
+    };
+
+    //PUT /api/tasks/:id
+    update = async (req: ITaskUpdateService, res: ITaskResponse) => {
+
+        // try {
+
+        //     // Valida os dados recebidos na requisição
+        //     // Se houver erros de validação, retornar uma resposta de erro
+        //     if (!validateCreateTask(req.body)){
+        //         const errors = getCreateTaskErrors(req.body);
+
+        //         res.send_badRequest("Dados inválidos!", errors)
+        //         return;
+        //     }
+
+        //     const task = await this.createService.exec({
+        //         title: req.body.title,
+        //         description: req.body.description ?? null,
+        //         status: req.body.status,
+        //         responsible: new Types.ObjectId(req.body.responsible),
+        //         contributors: req.body.contributors.map((id) => new Types.ObjectId(id))
+        //     });
+
+        //     res.send_created("Tarefa alterada!", task);
+        // } catch (error) {
+        //     console.error(error);
+        //     res.send_internalServerError("Erro ao criar tarefa.");
+        // }
     };
 
 }

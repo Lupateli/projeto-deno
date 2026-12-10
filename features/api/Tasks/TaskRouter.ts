@@ -19,8 +19,8 @@ rota.get("/api/tasks", controller.index);
 // Criar tarefa
 rota.post("/api/tasks", controller.create);
 
-// // Atualizar tarefa
-// rota.put("/api/tasks/:id", controller.update);
+// Atualizar tarefa
+rota.put("/api/tasks/:id", controller.update);
 
 // // Excluir tarefa
 // rota.delete("/api/tasks/:id", controller.destroy);
