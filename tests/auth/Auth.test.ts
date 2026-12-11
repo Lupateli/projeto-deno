@@ -1,5 +1,5 @@
 import { assertEquals } from "@std/assert";
-import { validateCreateUser, validateLogin } from "./AuthRules.ts";
+import { validateCreateUser, validateLogin } from "../../features/auth/Auth/AuthRules.ts";
 
 // TESTES DE CADASTRO
 Deno.test("Cadastro válido deve ser aceito.", () => {

@@ -2,13 +2,15 @@ import { Router } from "npm:express";
 import { TaskController } from "./TaskController.ts";
 import { TaskRepository } from "../../../models/MyDatabaseDB/Task/TaskRepository.ts";
 import { TaskCreateService } from "./services/TaskCreateService.ts";
+import { TaskUpdateService } from "./services/TaskUpdateService.ts";
 import { AuthMiddleware } from "../../auth/middleware/AuthMiddleware.ts";
 
 const rota = Router();
 
 const controller = new TaskController(
     new TaskRepository(),
-    new TaskCreateService()
+    new TaskCreateService(),
+    new TaskUpdateService()
 );
 
 
@@ -22,7 +24,7 @@ rota.get("/api/tasks/:id", AuthMiddleware, controller.show);
 rota.post("/api/tasks", AuthMiddleware, controller.create);
 
 // Atualizar tarefa
-// rota.put("/api/tasks/:id", AuthMiddleware, controller.update);
+rota.patch("/api/tasks/:id", AuthMiddleware, controller.update);
 
 // // Excluir tarefa
 // rota.delete("/api/tasks/:id", AuthMiddleware, controller.destroy);
