@@ -22,6 +22,8 @@ rota.post("/api/tasks", AuthMiddleware, controller.create);
 // Atualizar tarefa
 rota.put("/api/tasks/:id", AuthMiddleware, controller.update);
 
+rota.put("/api/tasks/:id", controller.update);
+
 // // Excluir tarefa
 // rota.delete("/api/tasks/:id", controller.destroy);
 
