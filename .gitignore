@@ -11,3 +11,12 @@
 # Dependências e arquivos temporários
 node_modules/
 *.log
+*.tmp
+*.bak
+
+# Cache do Deno
+.deno/
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
