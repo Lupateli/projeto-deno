@@ -1,151 +1,214 @@
 # Projeto Deno — API de Gerenciamento de Tarefas
 
-API REST desenvolvida com **Deno, TypeScript, Express e MongoDB**, com o objetivo de gerenciar tarefas e aplicar boas práticas de organização, separação de responsabilidades e testes automatizados.
+API REST para gerenciamento de tarefas, desenvolvida com Deno, TypeScript, Express 5 e MongoDB. O projeto também possui cadastro e autenticação de usuários utilizando JWT.
 
-## Tecnologias utilizadas
+## Tecnologias
 
-- **Deno:** runtime para execução do TypeScript.
+- **Deno:** runtime e gerenciamento de dependências.
 - **TypeScript:** tipagem estática.
-- **Express:** roteamento e gerenciamento das requisições HTTP.
-- **MongoDB:** banco de dados NoSQL.
-- **Mongoose:** modelagem e comunicação com o MongoDB.
-- **Deno.test:** testes automatizados.
+- **Express 5:** criação e gerenciamento das rotas HTTP.
+- **MongoDB:** banco de dados.
+- **Mongoose:** modelagem e acesso aos dados.
+- **jose:** geração e validação de tokens JWT.
+- **@da/bcrypt:** hash e verificação de senhas.
+- **Deno.test e @std/assert:** testes automatizados.
 
-## Estrutura principal do projeto
+## Estrutura do projeto
 
 ```text
-Projeto Deno/
-│
-├── config/
-│   └── database.ts
-│
-├── features/
-│   └── api/
-│       └── Tasks/
-│           ├── services/
-│           │   └── TaskCreateService.ts
-│           │
-│           ├── TaskController.ts
-│           ├── TaskRouter.ts
-│           └── TaskRules.ts
-│
-├── models/
-│   └── MyDatabaseDB/
-│       └── Task/
-│           ├── ITask.ts
-│           ├── Task.ts
-│           └── TaskRepository.ts
-│
-├── tests/
-│   ├── TaskController.test.ts
-│   └── TaskRules.test.ts
-│
-├── .env.example
-├── deno.json
-├── deno.lock
-└── main.ts
+config/                         Configuração da conexão com o MongoDB
+
+features/
+  api/
+    Tasks/                      Funcionalidades relacionadas às tarefas
+  auth/
+    Auth/                       Cadastro e autenticação de usuários
+    middleware/                 Middleware de autenticação Bearer
+
+models/
+  MyDatabaseDB/                 Models e repositories de usuários e tarefas
+
+tests/
+  Tasks/                        Testes das funcionalidades de tarefas
+  auth/                         Testes de autenticação
+
+deno.json                       Configurações, tarefas e imports do Deno
+deno.lock                       Versões resolvidas das dependências
+main.ts                         Inicialização do servidor e registro das rotas
 ```
 
-Esta é uma estrutura dos principais arquivos envolvidos no fluxo atual da API; não lista todos os arquivos do repositório.
+## Configuração e execução
 
-## Funcionalidades implementadas
+### Pré-requisitos
 
-### Gerenciamento de tarefas
+- [Deno](https://deno.com/)
+- MongoDB disponível para conexão.
 
-Até o momento, foram implementadas as seguintes operações:
+### Variáveis de ambiente
 
-| Método HTTP | Rota | Descrição |
-|---|---|---|
-| GET | `/api/tasks` | Lista todas as tarefas |
-| POST | `/api/tasks` | Cria uma nova tarefa |
+1. Copie o arquivo `.env.example` para `.env`.
+2. Configure as variáveis:
 
-O Repository também possui métodos preparados para:
+```env
+MONGODB_URI=mongodb://127.0.0.1:27017/projeto-deno
+PORT=8000
+JWT_SECRET=<segredo-aleatorio-forte>
+```
 
-- Buscar uma tarefa pelo ID.
-- Atualizar uma tarefa.
-- Excluir uma tarefa.
+- `MONGODB_URI`: endereço de conexão com o MongoDB. Obrigatória.
+- `PORT`: porta utilizada pelo servidor. Opcional, padrão `8000`.
+- `JWT_SECRET`: segredo utilizado para gerar e validar tokens JWT.
 
-Essas operações ainda precisam ser integradas aos respectivos endpoints.
+Utilize um segredo forte para o JWT e nunca envie o arquivo `.env` ao repositório.
 
-### Estrutura de uma tarefa
+**Importante:** a criação de tarefas utiliza transações do MongoDB. Para essa operação, o MongoDB precisa estar configurado como replica set ou cluster fragmentado. Uma instância standalone não é suficiente.
 
-Cada tarefa possui os seguintes campos:
+### Executar em desenvolvimento
 
-| Campo | Tipo | Descrição |
-|---|---|---|
-| `title` | String | Título obrigatório |
-| `description` | String ou null | Descrição da tarefa |
-| `completed` | Boolean | Indica se a tarefa foi concluída |
-| `createdAt` | Date | Data de criação |
-| `updatedAt` | Date | Data da última atualização |
+```bash
+deno task dev
+```
 
-Os campos `createdAt` e `updatedAt` são gerenciados automaticamente pelo Mongoose através de `timestamps`.
+### Executar sem modo watch
 
-### Validação
+```bash
+deno task start
+```
 
-Foi criada uma estrutura inicial de validação para a criação de tarefas.
+### Verificar o projeto
 
-Atualmente, o título é obrigatório, deve ser uma string e não pode conter apenas espaços em branco.
+```bash
+deno check
+```
 
-Dados inválidos são rejeitados antes de chegar ao Service.
-
-## Organização da aplicação
-
-O projeto utiliza separação de responsabilidades:
-
-- **Router:** define as rotas e direciona as requisições.
-- **Controller:** recebe as requisições, coordena as operações e retorna as respostas HTTP.
-- **Service:** encaminha a criação da tarefa ao Repository; atualmente, não contém lógica de negócio adicional.
-- **Repository:** responsável pelas operações de acesso ao banco de dados.
-- **Model:** define o Schema e o Model do Mongoose.
-- **Interface:** define a estrutura dos dados utilizando TypeScript.
-- **Rules:** concentra as regras de validação.
-
-## Testes automatizados
-
-Os testes são realizados utilizando o recurso nativo `Deno.test` e as funções de asserção do pacote `@std/assert`.
-
-Até o momento, foram implementados testes para:
-
-**Validação:**
-- Rejeitar uma tarefa sem título.
-- Aceitar uma tarefa com título válido.
-
-**Controller:**
-- Criar uma tarefa com sucesso.
-- Rejeitar a criação de uma tarefa sem título.
-- Listar tarefas com sucesso.
-- Tratar erros durante a listagem.
-
-Os testes do Controller utilizam objetos simulados (*mocks*) para testar seu comportamento sem depender diretamente do banco de dados.
-
-Para executar os testes:
+### Executar os testes
 
 ```bash
 deno test
 ```
 
-## Configuração do ambiente
+## Autenticação
 
-1. Instale o [Deno](https://deno.com/).
-2. Configure uma instância do MongoDB.
-3. Copie o arquivo `.env.example` para `.env`.
-4. Configure `MONGODB_URI` com a URI da sua instância MongoDB. Opcionalmente, defina `PORT`; o padrão é `8000`.
-5. Inicie em desenvolvimento com `deno task dev` ou execute com `deno task start`.
+O projeto utiliza JWT (JSON Web Token) para autenticação dos usuários.
 
-**Importante:** o arquivo `.env` contém configurações locais e não deve ser enviado ao repositório.
+As rotas de cadastro e login são públicas:
 
-## Próximas etapas
+| Método | Rota | Descrição |
+|---|---|---|
+| POST | `/auth/register` | Cadastra um usuário |
+| POST | `/auth/login` | Autentica o usuário e retorna um JWT |
 
-Funcionalidades planejadas para o desenvolvimento:
+O cadastro recebe os campos `name`, `email` e `password`.
 
-- [ ] Implementar atualização e exclusão de tarefas nos endpoints.
-- [ ] Melhorar a tipagem dos testes e remover o uso de `any`.
-- [ ] Implementar autenticação e autorização com JWT.
-- [ ] Proteger as rotas utilizando Bearer Token.
-- [ ] Implementar operações atômicas utilizando sessões e transações do MongoDB.
-- [ ] Ampliar a cobertura de testes dos Controllers e endpoints.
-- [ ] Aplicar os padrões e pacotes definidos pela AGX.
+O login recebe `email` e `password`.
+
+A senha deve possuir pelo menos 8 caracteres. O token emitido possui validade de uma hora.
+
+### Autenticação Bearer
+
+As rotas de tarefas exigem um token JWT válido no cabeçalho HTTP `Authorization`, utilizando o esquema Bearer:
+
+```http
+Authorization: Bearer <token>
+```
+
+O middleware de autenticação verifica o token e disponibiliza a identificação do usuário autenticado para as rotas protegidas.
+
+## Tarefas
+
+As operações disponíveis são:
+
+| Método | Rota | Descrição |
+|---|---|---|
+| GET | `/api/tasks` | Lista tarefas |
+| GET | `/api/tasks/:id` | Busca uma tarefa pelo ID |
+| POST | `/api/tasks` | Cria uma tarefa |
+| PATCH | `/api/tasks/:id` | Atualiza parcialmente uma tarefa |
+
+### Criação de tarefas
+
+O cadastro recebe os seguintes campos:
+
+| Campo | Obrigatório | Descrição |
+|---|---|---|
+| `title` | Sim | Título da tarefa |
+| `description` | Não | Descrição da tarefa. Aceita `null` |
+| `status` | Sim | Situação: `pending` ou `completed` |
+| `responsible` | Sim | ID válido do responsável |
+| `contributors` | Sim | Lista de IDs válidos dos contribuintes |
+
+O campo `owner` é definido internamente com base no usuário autenticado, não sendo permitido enviá-lo no corpo da requisição.
+
+Exemplo de criação:
+
+```json
+{
+  "title": "Preparar apresentação",
+  "description": "Revisar os slides",
+  "status": "pending",
+  "responsible": "507f1f77bcf86cd799439011",
+  "contributors": [
+    "507f1f77bcf86cd799439012"
+  ]
+}
+```
+
+### Atualização de tarefas
+
+A atualização utiliza o método `PATCH`, permitindo modificar parcialmente uma tarefa sem precisar enviar todos os seus campos.
+
+São permitidos os campos:
+
+- `title`
+- `description`
+- `status`
+- `responsible`
+- `contributors`
+
+É necessário enviar pelo menos um campo. Campos não permitidos, como `owner`, são rejeitados.
+
+### Datas
+
+Cada tarefa possui os campos `createdAt` e `updatedAt`, gerenciados automaticamente pelo Mongoose.
+
+## Organização da aplicação
+
+A aplicação utiliza uma arquitetura em camadas, separando as responsabilidades:
+
+- **Router:** registra as rotas e aplica os middlewares necessários.
+- **Controller:** recebe as requisições, coordena o fluxo e retorna as respostas HTTP.
+- **Rules:** valida os dados recebidos.
+- **Service:** executa a lógica das operações da aplicação.
+- **Repository:** realiza o acesso ao banco de dados.
+- **Model:** define os schemas e models utilizados pelo Mongoose.
+
+Essa organização facilita a manutenção, os testes e a evolução da aplicação.
+
+## Testes
+
+Os testes automatizados são desenvolvidos utilizando `Deno.test` e `@std/assert`.
+
+A estrutura de testes acompanha a organização das funcionalidades:
+
+- **Tasks:** testes das regras de validação e dos controllers.
+- **Auth:** testes das funcionalidades de autenticação.
+
+Alguns testes utilizam dependências simuladas (*mocks*), permitindo verificar o comportamento das camadas sem depender de uma conexão real com o banco de dados.
+
+Para executar todos os testes:
+
+```bash
+deno test
+```
+
+## Limitações conhecidas
+
+- Ainda não existe endpoint para exclusão de tarefas.
+- A autenticação verifica se o usuário possui um token válido, mas ainda não implementa autorização por tarefa.
+- A listagem ainda não filtra as tarefas pelo usuário autenticado.
+- Não há garantia de que um usuário só consiga consultar ou atualizar tarefas das quais participa.
+
+**Importante:** autenticação e autorização são mecanismos diferentes. A autenticação identifica quem está acessando a API; a autorização determina quais recursos esse usuário pode acessar ou modificar.
 
 ---
 
