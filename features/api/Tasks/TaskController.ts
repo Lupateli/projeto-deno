@@ -3,6 +3,7 @@ import { Types } from "npm:mongoose";
 
 interface ITaskRepository {
     index(): Promise<unknown>;
+    show(id: string): Promise<unknown | null>;
 }
 
 interface ITaskCreateService {
@@ -12,6 +13,7 @@ interface ITaskCreateService {
         status: "pending" | "completed";
         responsible: Types.ObjectId;
         contributors: Types.ObjectId[];
+        owner: Types.ObjectId;
     }): Promise<unknown>;
 }
 interface ITaskUpdateService {
@@ -25,15 +27,11 @@ interface ITaskUpdateService {
 }
 
 interface ITaskRequest {
-     body : unknown;
-    //{
-    //     title: string;
-    //     description?: string | null;
-    //     status: "pending" | "completed";
-    //     owner: Types.ObjectId;
-    //     responsible: Types.ObjectId;
-    //     contributors: Types.ObjectId[];
-    // }
+    body: unknown;
+    user?: string;
+    params: {
+        id: string;
+    };
 }
 
 interface ITaskResponse  {
@@ -85,12 +83,18 @@ export class TaskController {
                 return;
             }
 
+            if (!req.user) {
+                res.send_badRequest("Usuário não autenticado.");
+                return;
+            }
+
             const task = await this.createService.exec({
                 title: req.body.title,
                 description: req.body.description ?? null,
                 status: req.body.status,
                 responsible: new Types.ObjectId(req.body.responsible),
-                contributors: req.body.contributors.map((id) => new Types.ObjectId(id))
+                contributors: req.body.contributors.map((id) => new Types.ObjectId(id)),
+                owner: new Types.ObjectId(req.user)
             });
 
             res.send_created("Tarefa criada!", task);
@@ -101,7 +105,7 @@ export class TaskController {
     };
 
     //PUT /api/tasks/:id
-    update = async (req: ITaskUpdateService, res: ITaskResponse) => {
+    update = async (req: ITaskRequest, res: ITaskResponse) => {
 
         // try {
 
@@ -128,5 +132,35 @@ export class TaskController {
         //     res.send_internalServerError("Erro ao criar tarefa.");
         // }
     };
+
+    
+    show = async (req: ITaskRequest, res: ITaskResponse) => {
+        try {
+            // Recuperar o ID da URL
+            const { id } = req.params;
+
+            // Verificar se o ID é válido
+            if (!Types.ObjectId.isValid(id)) {
+                res.send_badRequest("ID da tarefa inválido.");
+                return;
+            }
+
+            // Buscar tarefa no banco de dados
+            const task = await this.repository.show(id);
+
+            // Verificar se a tarefa existe
+            if (!task) {
+                res.send_notFound("Tarefa não encontrada.");
+                return;
+            }
+
+            res.send_ok("Tarefa encontrada!", task);
+
+        } catch (error) {
+            console.error(error);
+            res.send_internalServerError("Erro ao buscar tarefa.");
+        }
+    };
+
 
 }

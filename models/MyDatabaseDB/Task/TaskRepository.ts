@@ -10,7 +10,6 @@ export class TaskRepository {
     }
 
     show(id: string) {
-        // recebe os dados da task com a interface ITask, e o exec() retorna uma Promise.
         return Task.model.findById(id).exec();
     }
 

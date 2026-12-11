@@ -1,5 +1,4 @@
 import mongoose from "npm:mongoose";
-import { AuthMiddleware } from "AuthMiddleware";
 
 export interface ICreateTask {
     title: string;
