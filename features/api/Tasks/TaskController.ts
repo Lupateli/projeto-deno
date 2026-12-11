@@ -26,6 +26,7 @@ interface ITaskCreateService {
 interface ITaskUpdateService {
     exec(
         id: string,
+        userId: string,
         data: {
             title?: string;
             description?: string | null;
@@ -33,7 +34,11 @@ interface ITaskUpdateService {
             responsible?: Types.ObjectId;
             contributors?: Types.ObjectId[];
         }
-    ): Promise<unknown | null>;
+    ): Promise<
+        | { status: "success"; task: unknown }
+        | { status: "not_found" }
+        | { status: "forbidden" }
+    >;
 }
 
 interface ITaskRequest {
@@ -50,6 +55,7 @@ interface ITaskResponse {
     send_badRequest(message: string, errors?: unknown): void;
     send_notFound(message: string): void;
     send_internalServerError(message: string): void;
+    send_forbidden(message: string): void;
 }
 
 export class TaskController {
@@ -73,7 +79,6 @@ export class TaskController {
             res.send_internalServerError("Erro ao buscar tarefas.");
         }
     };
-
 
     // POST /api/tasks
     create = async (req: ITaskRequest, res: ITaskResponse) => {
@@ -112,7 +117,6 @@ export class TaskController {
             res.send_internalServerError("Erro ao criar tarefa.");
         }
     };
-
 
     // PATCH /api/tasks/:id
     update = async (req: ITaskRequest, res: ITaskResponse) => {
@@ -170,15 +174,24 @@ export class TaskController {
             }
 
             // Executar atualização através do Service
-            const task = await this.updateService.exec(id, data);
+            const result = await this.updateService.exec(
+                id,
+                req.user,
+                data
+            );
 
             // Verificar se a tarefa existe
-            if (!task) {
+            if (result.status === "not_found") {
                 res.send_notFound("Tarefa não encontrada.");
                 return;
             }
 
-            res.send_ok("Tarefa atualizada!", task);
+            if (result.status === "forbidden") {
+                res.send_forbidden("Você não tem permissão para alterar esses campos.");
+                return;
+            }
+
+            res.send_ok("Tarefa atualizada!", result.task);
 
         } catch (error) {
             console.error(error);
