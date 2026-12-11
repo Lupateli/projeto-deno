@@ -17,9 +17,11 @@ rota.get("/api/tasks", controller.index);
 // rota.get("/api/tasks/:id", controller.show);
 
 // Criar tarefa
-rota.post("/api/tasks", controller.create);
+rota.post("/api/tasks", AuthMiddleware, controller.create);
 
 // Atualizar tarefa
+rota.put("/api/tasks/:id", AuthMiddleware, controller.update);
+
 rota.put("/api/tasks/:id", controller.update);
 
 // // Excluir tarefa
