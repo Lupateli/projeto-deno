@@ -7,9 +7,12 @@ import {
 
 import { Types } from "npm:mongoose";
 
-interface ITaskRepository {
-  index(): Promise<unknown>;
-  show(id: string): Promise<unknown | null>;
+interface ITaskIndexService {
+  exec(): Promise<unknown>;
+}
+
+interface ITaskShowService {
+  exec(id: string): Promise<unknown | null>;
 }
 
 interface ITaskCreateService {
@@ -71,7 +74,8 @@ interface ITaskResponse {
 
 export class TaskController {
   constructor(
-    private repository: ITaskRepository,
+    private indexService: ITaskIndexService,
+    private showService: ITaskShowService,
     private createService: ITaskCreateService,
     private updateService: ITaskUpdateService,
     private deleteService: ITaskDeleteService,
@@ -80,7 +84,7 @@ export class TaskController {
   // GET /api/tasks
   index = async (_req: ITaskRequest, res: ITaskResponse) => {
     try {
-      const tasks = await this.repository.index();
+      const tasks = await this.indexService.exec();
 
       res.send_ok("Tarefas encontradas!", tasks);
     } catch (error) {
@@ -215,7 +219,7 @@ export class TaskController {
         return;
       }
 
-      const task = await this.repository.show(id);
+      const task = await this.showService.exec(id);
 
       // Verificar se a tarefa existe
       if (!task) {

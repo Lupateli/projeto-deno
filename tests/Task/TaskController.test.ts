@@ -1,3 +1,4 @@
+
 import { assertEquals } from "@std/assert";
 import { TaskController } from "../../features/api/Tasks/TaskController.ts";
 
@@ -16,11 +17,6 @@ Deno.test("Deve criar uma tarefa com sucesso", async () => {
     }),
   };
 
-  const fakeRepository = {
-    index: async () => [],
-    show: async () => null,
-  };
-
   const fakeUpdateService = {
     exec: async () => ({ status: "success" as const, task: {} }),
   };
@@ -32,8 +28,17 @@ Deno.test("Deve criar uma tarefa com sucesso", async () => {
     }),
   };
 
+  const fakeIndexService = {
+    exec: async () => [],
+  };
+
+  const fakeShowService = {
+    exec: async () => null,
+  };
+
   const controller = new TaskController(
-    fakeRepository,
+    fakeIndexService,
+    fakeShowService,
     fakeService,
     fakeUpdateService,
     fakeDeleteService,
@@ -89,11 +94,6 @@ Deno.test("Deve rejeitar tarefa sem título", async () => {
     },
   };
 
-  const fakeRepository = {
-    index: async () => [],
-    show: async () => null,
-  };
-
   const fakeUpdateService = {
     exec: async () => ({ status: "success" as const, task: {} }),
   };
@@ -105,8 +105,17 @@ Deno.test("Deve rejeitar tarefa sem título", async () => {
     }),
   };
 
+  const fakeIndexService = {
+    exec: async () => [],
+  };
+
+  const fakeShowService = {
+    exec: async () => null,
+  };
+
   const controller = new TaskController(
-    fakeRepository,
+    fakeIndexService,
+    fakeShowService,
     fakeService,
     fakeUpdateService,
     fakeDeleteService,
@@ -144,22 +153,6 @@ Deno.test("Deve rejeitar tarefa sem título", async () => {
 
 // Listagem de tarefas
 Deno.test("Deve listar tarefas com sucesso", async () => {
-  const fakeRepository = {
-    index: async () => [
-      {
-        title: "Tarefa 1",
-        description: "Descrição da tarefa 1",
-        status: "pending",
-      },
-      {
-        title: "Tarefa 2",
-        description: "Descrição da tarefa 2",
-        status: "pending",
-      },
-    ],
-    show: async () => null,
-  };
-
   const fakeService = {
     exec: async () => ({}),
   };
@@ -175,8 +168,28 @@ Deno.test("Deve listar tarefas com sucesso", async () => {
     }),
   };
 
+  const fakeIndexService = {
+    exec: async () => [
+      {
+        title: "Tarefa 1",
+        description: "Descrição da tarefa 1",
+        status: "pending",
+      },
+      {
+        title: "Tarefa 2",
+        description: "Descrição da tarefa 2",
+        status: "pending",
+      },
+    ],
+  };
+
+  const fakeShowService = {
+    exec: async () => null,
+  };
+
   const controller = new TaskController(
-    fakeRepository,
+    fakeIndexService,
+    fakeShowService,
     fakeService,
     fakeUpdateService,
     fakeDeleteService,
@@ -189,6 +202,9 @@ Deno.test("Deve listar tarefas com sucesso", async () => {
     send_ok: (_message: string, data?: unknown) => {
       statusCode = 200;
       responseData = data;
+    },
+    send_internalServerError: () => {
+      statusCode = 500;
     },
   };
 
@@ -206,13 +222,6 @@ Deno.test("Deve listar tarefas com sucesso", async () => {
 
 // Falha ao listar tarefas
 Deno.test("Deve retornar erro ao falhar na listagem de tarefas", async () => {
-  const fakeRepository = {
-    index: async () => {
-      throw new Error("Erro simulado");
-    },
-    show: async () => null,
-  };
-
   const fakeService = {
     exec: async () => ({}),
   };
@@ -228,8 +237,19 @@ Deno.test("Deve retornar erro ao falhar na listagem de tarefas", async () => {
     }),
   };
 
+  const fakeIndexService = {
+    exec: async () => {
+      throw new Error("Erro simulado");
+    },
+  };
+
+  const fakeShowService = {
+    exec: async () => null,
+  };
+
   const controller = new TaskController(
-    fakeRepository,
+    fakeIndexService,
+    fakeShowService,
     fakeService,
     fakeUpdateService,
     fakeDeleteService,
@@ -238,6 +258,9 @@ Deno.test("Deve retornar erro ao falhar na listagem de tarefas", async () => {
   let statusCode = 0;
 
   const response = {
+    send_ok: () => {
+      statusCode = 200;
+    },
     send_internalServerError: () => {
       statusCode = 500;
     },
@@ -251,17 +274,153 @@ Deno.test("Deve retornar erro ao falhar na listagem de tarefas", async () => {
   assertEquals(statusCode, 500);
 });
 
+// Consulta de tarefa com sucesso
+Deno.test("Deve consultar uma tarefa com sucesso", async () => {
+  const fakeService = {
+    exec: async () => ({}),
+  };
+
+  const fakeUpdateService = {
+    exec: async () => ({ status: "success" as const, task: {} }),
+  };
+
+  const fakeDeleteService = {
+    exec: async () => ({
+      status: "success" as const,
+      task: {},
+    }),
+  };
+
+  let receivedId = "";
+
+  const fakeIndexService = {
+    exec: async () => [],
+  };
+
+  const fakeShowService = {
+    exec: async (id: string) => {
+      receivedId = id;
+
+      return {
+        title: "Estudar Deno",
+        description: "Aprender testes",
+        status: "pending",
+      };
+    },
+  };
+
+  const controller = new TaskController(
+    fakeIndexService,
+    fakeShowService,
+    fakeService,
+    fakeUpdateService,
+    fakeDeleteService,
+  );
+
+  let statusCode = 0;
+  let responseData: unknown;
+
+  const response = {
+    send_ok: (_message: string, data?: unknown) => {
+      statusCode = 200;
+      responseData = data;
+    },
+    send_notFound: () => {
+      statusCode = 404;
+    },
+    send_badRequest: () => {
+      statusCode = 400;
+    },
+    send_internalServerError: () => {
+      statusCode = 500;
+    },
+  };
+
+  const request = {
+    params: { id: taskId },
+  };
+
+  await controller.show(
+    request as unknown as Parameters<TaskController["show"]>[0],
+    response as unknown as Parameters<TaskController["show"]>[1],
+  );
+
+  assertEquals(statusCode, 200);
+  assertEquals(receivedId, taskId);
+  assertEquals(
+    (responseData as Record<string, unknown>).title,
+    "Estudar Deno",
+  );
+});
+
+// Consulta de tarefa inexistente
+Deno.test("Deve retornar 404 quando a tarefa não existir na consulta", async () => {
+  const fakeService = {
+    exec: async () => ({}),
+  };
+
+  const fakeUpdateService = {
+    exec: async () => ({ status: "success" as const, task: {} }),
+  };
+
+  const fakeDeleteService = {
+    exec: async () => ({
+      status: "success" as const,
+      task: {},
+    }),
+  };
+
+  const fakeIndexService = {
+    exec: async () => [],
+  };
+
+  const fakeShowService = {
+    exec: async () => null,
+  };
+
+  const controller = new TaskController(
+    fakeIndexService,
+    fakeShowService,
+    fakeService,
+    fakeUpdateService,
+    fakeDeleteService,
+  );
+
+  let statusCode = 0;
+
+  const response = {
+    send_ok: () => {
+      statusCode = 200;
+    },
+    send_notFound: () => {
+      statusCode = 404;
+    },
+    send_badRequest: () => {
+      statusCode = 400;
+    },
+    send_internalServerError: () => {
+      statusCode = 500;
+    },
+  };
+
+  const request = {
+    params: { id: taskId },
+  };
+
+  await controller.show(
+    request as unknown as Parameters<TaskController["show"]>[0],
+    response as unknown as Parameters<TaskController["show"]>[1],
+  );
+
+  assertEquals(statusCode, 404);
+});
+
 // Atualização de tarefa com sucesso
 Deno.test("Deve atualizar uma tarefa com sucesso", async () => {
   let serviceCalled = false;
   let receivedId = "";
   let receivedUserId = "";
   let receivedData: Record<string, unknown> = {};
-
-  const fakeRepository = {
-    index: async () => [],
-    show: async () => null,
-  };
 
   const fakeService = {
     exec: async () => ({}),
@@ -295,8 +454,17 @@ Deno.test("Deve atualizar uma tarefa com sucesso", async () => {
     }),
   };
 
+  const fakeIndexService = {
+    exec: async () => [],
+  };
+
+  const fakeShowService = {
+    exec: async () => null,
+  };
+
   const controller = new TaskController(
-    fakeRepository,
+    fakeIndexService,
+    fakeShowService,
     fakeService,
     fakeUpdateService,
     fakeDeleteService,
@@ -355,11 +523,6 @@ Deno.test("Deve atualizar uma tarefa com sucesso", async () => {
 Deno.test("Deve rejeitar atualização com ID inválido", async () => {
   let serviceCalled = false;
 
-  const fakeRepository = {
-    index: async () => [],
-    show: async () => null,
-  };
-
   const fakeService = {
     exec: async () => ({}),
   };
@@ -378,8 +541,17 @@ Deno.test("Deve rejeitar atualização com ID inválido", async () => {
     }),
   };
 
+  const fakeIndexService = {
+    exec: async () => [],
+  };
+
+  const fakeShowService = {
+    exec: async () => null,
+  };
+
   const controller = new TaskController(
-    fakeRepository,
+    fakeIndexService,
+    fakeShowService,
     fakeService,
     fakeUpdateService,
     fakeDeleteService,
@@ -415,11 +587,6 @@ Deno.test("Deve rejeitar atualização com ID inválido", async () => {
 Deno.test("Deve rejeitar atualização sem campos", async () => {
   let serviceCalled = false;
 
-  const fakeRepository = {
-    index: async () => [],
-    show: async () => null,
-  };
-
   const fakeService = {
     exec: async () => ({}),
   };
@@ -438,8 +605,17 @@ Deno.test("Deve rejeitar atualização sem campos", async () => {
     }),
   };
 
+  const fakeIndexService = {
+    exec: async () => [],
+  };
+
+  const fakeShowService = {
+    exec: async () => null,
+  };
+
   const controller = new TaskController(
-    fakeRepository,
+    fakeIndexService,
+    fakeShowService,
     fakeService,
     fakeUpdateService,
     fakeDeleteService,
@@ -473,11 +649,6 @@ Deno.test("Deve rejeitar atualização sem campos", async () => {
 
 // Tarefa não encontrada na atualização
 Deno.test("Deve retornar 404 quando a tarefa não existir na atualização", async () => {
-  const fakeRepository = {
-    index: async () => [],
-    show: async () => null,
-  };
-
   const fakeService = {
     exec: async () => ({}),
   };
@@ -493,8 +664,17 @@ Deno.test("Deve retornar 404 quando a tarefa não existir na atualização", asy
     }),
   };
 
+  const fakeIndexService = {
+    exec: async () => [],
+  };
+
+  const fakeShowService = {
+    exec: async () => null,
+  };
+
   const controller = new TaskController(
-    fakeRepository,
+    fakeIndexService,
+    fakeShowService,
     fakeService,
     fakeUpdateService,
     fakeDeleteService,
@@ -536,11 +716,6 @@ Deno.test("Deve retornar 404 quando a tarefa não existir na atualização", asy
 
 // Usuário sem permissão para atualizar
 Deno.test("Deve retornar 403 quando o usuário não tiver permissão", async () => {
-  const fakeRepository = {
-    index: async () => [],
-    show: async () => null,
-  };
-
   const fakeService = {
     exec: async () => ({}),
   };
@@ -556,8 +731,17 @@ Deno.test("Deve retornar 403 quando o usuário não tiver permissão", async () 
     }),
   };
 
+  const fakeIndexService = {
+    exec: async () => [],
+  };
+
+  const fakeShowService = {
+    exec: async () => null,
+  };
+
   const controller = new TaskController(
-    fakeRepository,
+    fakeIndexService,
+    fakeShowService,
     fakeService,
     fakeUpdateService,
     fakeDeleteService,
@@ -603,11 +787,6 @@ Deno.test("Owner deve conseguir excluir uma tarefa", async () => {
   let receivedId = "";
   let receivedUserId = "";
 
-  const fakeRepository = {
-    index: async () => [],
-    show: async () => null,
-  };
-
   const fakeService = {
     exec: async () => ({}),
   };
@@ -634,8 +813,17 @@ Deno.test("Owner deve conseguir excluir uma tarefa", async () => {
     },
   };
 
+  const fakeIndexService = {
+    exec: async () => [],
+  };
+
+  const fakeShowService = {
+    exec: async () => null,
+  };
+
   const controller = new TaskController(
-    fakeRepository,
+    fakeIndexService,
+    fakeShowService,
     fakeService,
     fakeUpdateService,
     fakeDeleteService,
@@ -687,13 +875,6 @@ Deno.test("Owner deve conseguir excluir uma tarefa", async () => {
 // ID inválido da tarefa de exclusão
 Deno.test("Deve rejeitar exclusão com ID inválido", async () => {
   let serviceCalled = false;
-  let receivedId = "";
-  let receivedUserId = "";
-
-  const fakeRepository = {
-    index: async () => [],
-    show: async () => null,
-  };
 
   const fakeService = {
     exec: async () => ({}),
@@ -707,7 +888,7 @@ Deno.test("Deve rejeitar exclusão com ID inválido", async () => {
   };
 
   const fakeDeleteService = {
-    exec: async (id: string, userId: string) => {
+    exec: async () => {
       serviceCalled = true;
 
       return {
@@ -717,8 +898,17 @@ Deno.test("Deve rejeitar exclusão com ID inválido", async () => {
     },
   };
 
+  const fakeIndexService = {
+    exec: async () => [],
+  };
+
+  const fakeShowService = {
+    exec: async () => null,
+  };
+
   const controller = new TaskController(
-    fakeRepository,
+    fakeIndexService,
+    fakeShowService,
     fakeService,
     fakeUpdateService,
     fakeDeleteService,
@@ -753,11 +943,6 @@ Deno.test("Deve rejeitar exclusão com ID inválido", async () => {
 Deno.test("Deve rejeitar exclusão com usuário não autenticado", async () => {
   let serviceCalled = false;
 
-  const fakeRepository = {
-    index: async () => [],
-    show: async () => null,
-  };
-
   const fakeService = {
     exec: async () => ({}),
   };
@@ -780,8 +965,17 @@ Deno.test("Deve rejeitar exclusão com usuário não autenticado", async () => {
     },
   };
 
+  const fakeIndexService = {
+    exec: async () => [],
+  };
+
+  const fakeShowService = {
+    exec: async () => null,
+  };
+
   const controller = new TaskController(
-    fakeRepository,
+    fakeIndexService,
+    fakeShowService,
     fakeService,
     fakeUpdateService,
     fakeDeleteService,
@@ -812,15 +1006,10 @@ Deno.test("Deve rejeitar exclusão com usuário não autenticado", async () => {
   assertEquals(serviceCalled, false);
 });
 
-// Tarefa não econtrada
+// Tarefa não encontrada na exclusão
 Deno.test("Deve retornar 404 quando a tarefa não for encontrada", async () => {
   let statusCode = 0;
   let serviceCalled = false;
-
-  const fakeRepository = {
-    index: async () => [],
-    show: async () => null,
-  };
 
   const fakeService = {
     exec: async () => ({}),
@@ -843,8 +1032,17 @@ Deno.test("Deve retornar 404 quando a tarefa não for encontrada", async () => {
     },
   };
 
+  const fakeIndexService = {
+    exec: async () => [],
+  };
+
+  const fakeShowService = {
+    exec: async () => null,
+  };
+
   const controller = new TaskController(
-    fakeRepository,
+    fakeIndexService,
+    fakeShowService,
     fakeService,
     fakeUpdateService,
     fakeDeleteService,
@@ -881,11 +1079,6 @@ Deno.test("Deve retornar 403 quando o usuário não tem permissão para excluir"
   let statusCode = 0;
   let serviceCalled = false;
 
-  const fakeRepository = {
-    index: async () => [],
-    show: async () => null,
-  };
-
   const fakeService = {
     exec: async () => ({}),
   };
@@ -907,8 +1100,17 @@ Deno.test("Deve retornar 403 quando o usuário não tem permissão para excluir"
     },
   };
 
+  const fakeIndexService = {
+    exec: async () => [],
+  };
+
+  const fakeShowService = {
+    exec: async () => null,
+  };
+
   const controller = new TaskController(
-    fakeRepository,
+    fakeIndexService,
+    fakeShowService,
     fakeService,
     fakeUpdateService,
     fakeDeleteService,

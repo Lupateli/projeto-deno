@@ -1,6 +1,7 @@
 import { Router } from "npm:express";
 import { TaskController } from "./TaskController.ts";
-import { TaskRepository } from "../../../models/MyDatabaseDB/Task/TaskRepository.ts";
+import { TaskIndexService } from "./services/TaskIndexService.ts";
+import { TaskShowService } from "./services/TaskShowService.ts";
 import { TaskCreateService } from "./services/TaskCreateService.ts";
 import { TaskUpdateService } from "./services/TaskUpdateService.ts";
 import { TaskDeleteService } from "./services/TaskDeleteService.ts";
@@ -9,7 +10,8 @@ import { AuthMiddleware } from "../../auth/middleware/AuthMiddleware.ts";
 const rota = Router();
 
 const controller = new TaskController(
-  new TaskRepository(),
+  new TaskIndexService(),
+  new TaskShowService(),
   new TaskCreateService(),
   new TaskUpdateService(),
   new TaskDeleteService(),
