@@ -5,11 +5,11 @@ import type { ClientSession, Types } from "npm:mongoose";
 export class UserRepository {
   index() {
     // retorna todas os users ordenados pela data de criação, do mais recente para o mais antigo.
-    return User.model.find().sort({ createdAt: -1 }).exec();
+    return User.model.find().select("-password").sort({ createdAt: -1 }).exec();
   }
 
   show(id: string) {
-    return User.model.findById(id).exec();
+    return User.model.findById(id).select("-password").exec();
   }
 
   create(data: IUserCreate) {
