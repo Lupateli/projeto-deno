@@ -1,7 +1,7 @@
 import { Router } from "npm:express";
 import { UserController } from "./UserController.ts";
-import { UserRepository } from "../../../models/MyDatabaseDB/User/UserRepository.ts";
-import { UserCreateService } from "./services/UserCreateService.ts";
+import { UserIndexService } from "./services/UserIndexService.ts";
+import { UserShowService } from "./services/UserShowService.ts";
 import { UserUpdateService } from "./services/UserUpdateService.ts";
 import { UserDeleteService } from "./services/UserDeleteService.ts";
 import { AuthMiddleware } from "../../auth/middleware/AuthMiddleware.ts";
@@ -13,6 +13,11 @@ const controller = new UserController(
   new UserCreateService(),
   new UserUpdateService(),
   new UserDeleteService(),
+  new UserIndexService(),
+  new UserShowService(),
+  new UserCreateService(),
+  new UserUpdateService(),
+  new UserDeleteService(),
 );
 
 // Listar usuarios
@@ -20,9 +25,6 @@ rota.get("/api/users", AuthMiddleware, controller.index);
 
 // Buscar usuario por ID
 rota.get("/api/users/:id", AuthMiddleware, controller.show);
-
-// Criar usuario
-rota.post("/api/users", AuthMiddleware, controller.create);
 
 // Atualizar usuario
 rota.patch("/api/users/:id", AuthMiddleware, controller.update);
