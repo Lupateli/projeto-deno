@@ -10,7 +10,7 @@ import { AuthRouter } from "./features/auth/Auth/AuthRouter.ts";
 
 const app = express();
 const responserMiddleware = (responser as unknown as {
-    default: RequestHandler;
+  default: RequestHandler;
 }).default;
 
 // Middlewares
@@ -29,5 +29,5 @@ await connectDatabase();
 const PORT = Number(Deno.env.get("PORT") ?? 8000);
 
 app.listen(PORT, () => {
-    console.log(`Servidor iniciado na porta ${PORT}`);
+  console.log(`Servidor iniciado na porta ${PORT}`);
 });

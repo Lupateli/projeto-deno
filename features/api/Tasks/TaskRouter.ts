@@ -3,16 +3,17 @@ import { TaskController } from "./TaskController.ts";
 import { TaskRepository } from "../../../models/MyDatabaseDB/Task/TaskRepository.ts";
 import { TaskCreateService } from "./services/TaskCreateService.ts";
 import { TaskUpdateService } from "./services/TaskUpdateService.ts";
+import { TaskDeleteService } from "./services/TaskDeleteService.ts";
 import { AuthMiddleware } from "../../auth/middleware/AuthMiddleware.ts";
 
 const rota = Router();
 
 const controller = new TaskController(
-    new TaskRepository(),
-    new TaskCreateService(),
-    new TaskUpdateService()
+  new TaskRepository(),
+  new TaskCreateService(),
+  new TaskUpdateService(),
+  new TaskDeleteService(),
 );
-
 
 // Listar tarefas
 rota.get("/api/tasks", AuthMiddleware, controller.index);
@@ -26,7 +27,7 @@ rota.post("/api/tasks", AuthMiddleware, controller.create);
 // Atualizar tarefa
 rota.patch("/api/tasks/:id", AuthMiddleware, controller.update);
 
-// // Excluir tarefa
-// rota.delete("/api/tasks/:id", AuthMiddleware, controller.destroy);
+// Excluir tarefa
+rota.delete("/api/tasks/:id", AuthMiddleware, controller.destroy);
 
 export { rota as TaskRouter };

@@ -1,232 +1,267 @@
 import {
-    getCreateTaskErrors,
-    getUpdateTaskErrors,
-    validateCreateTask,
-    validateUpdateTask
+  getCreateTaskErrors,
+  getUpdateTaskErrors,
+  validateCreateTask,
+  validateUpdateTask,
 } from "./TaskRules.ts";
 
 import { Types } from "npm:mongoose";
 
 interface ITaskRepository {
-    index(): Promise<unknown>;
-    show(id: string): Promise<unknown | null>;
+  index(): Promise<unknown>;
+  show(id: string): Promise<unknown | null>;
 }
 
 interface ITaskCreateService {
-    exec(data: {
-        title: string;
-        description?: string | null;
-        status: "pending" | "completed";
-        responsible: Types.ObjectId;
-        contributors: Types.ObjectId[];
-        owner: Types.ObjectId;
-    }): Promise<unknown>;
+  exec(data: {
+    title: string;
+    description?: string | null;
+    status: "pending" | "completed";
+    responsible: Types.ObjectId;
+    contributors: Types.ObjectId[];
+    owner: Types.ObjectId;
+  }): Promise<unknown>;
 }
 
 interface ITaskUpdateService {
-    exec(
-        id: string,
-        userId: string,
-        data: {
-            title?: string;
-            description?: string | null;
-            status?: "pending" | "completed";
-            responsible?: Types.ObjectId;
-            contributors?: Types.ObjectId[];
-        }
-    ): Promise<
-        | { status: "success"; task: unknown }
-        | { status: "not_found" }
-        | { status: "forbidden" }
-    >;
+  exec(
+    id: string,
+    userId: string,
+    data: {
+      title?: string;
+      description?: string | null;
+      status?: "pending" | "completed";
+      responsible?: Types.ObjectId;
+      contributors?: Types.ObjectId[];
+    },
+  ): Promise<
+    | { status: "success"; task: unknown }
+    | { status: "not_found" }
+    | { status: "forbidden" }
+  >;
+}
+
+interface ITaskDeleteService {
+  exec(
+    id: string,
+    userId: string,
+  ): Promise<
+    | { status: "success"; task: unknown }
+    | { status: "not_found" }
+    | { status: "forbidden" }
+  >;
 }
 
 interface ITaskRequest {
-    body: unknown;
-    user?: string;
-    params: {
-        id: string;
-    };
+  body: unknown;
+  user?: string;
+  params: {
+    id: string;
+  };
 }
 
 interface ITaskResponse {
-    send_ok(message: string, data?: unknown): void;
-    send_created(message: string, data?: unknown): void;
-    send_badRequest(message: string, errors?: unknown): void;
-    send_notFound(message: string): void;
-    send_internalServerError(message: string): void;
-    send_forbidden(message: string): void;
+  send_ok(message: string, data?: unknown): void;
+  send_created(message: string, data?: unknown): void;
+  send_badRequest(message: string, errors?: unknown): void;
+  send_notFound(message: string): void;
+  send_internalServerError(message: string): void;
+  send_forbidden(message: string): void;
 }
 
 export class TaskController {
+  constructor(
+    private repository: ITaskRepository,
+    private createService: ITaskCreateService,
+    private updateService: ITaskUpdateService,
+    private deleteService: ITaskDeleteService,
+  ) {}
 
-    constructor(
-        private repository: ITaskRepository,
-        private createService: ITaskCreateService,
-        private updateService: ITaskUpdateService
-    ) {}
+  // GET /api/tasks
+  index = async (_req: ITaskRequest, res: ITaskResponse) => {
+    try {
+      const tasks = await this.repository.index();
 
+      res.send_ok("Tarefas encontradas!", tasks);
+    } catch (error) {
+      console.error(error);
+      res.send_internalServerError("Erro ao buscar tarefas.");
+    }
+  };
 
-    // GET /api/tasks
-    index = async (_req: ITaskRequest, res: ITaskResponse) => {
-        try {
-            const tasks = await this.repository.index();
+  // POST /api/tasks
+  create = async (req: ITaskRequest, res: ITaskResponse) => {
+    try {
+      // Validar os dados recebidos
+      if (!validateCreateTask(req.body)) {
+        const errors = getCreateTaskErrors(req.body);
 
-            res.send_ok("Tarefas encontradas!", tasks);
+        res.send_badRequest("Dados inválidos!", errors);
+        return;
+      }
 
-        } catch (error) {
-            console.error(error);
-            res.send_internalServerError("Erro ao buscar tarefas.");
-        }
-    };
+      // Verificar autenticação
+      if (!req.user) {
+        res.send_badRequest("Usuário não autenticado.");
+        return;
+      }
 
-    // POST /api/tasks
-    create = async (req: ITaskRequest, res: ITaskResponse) => {
-        try {
+      // Executar criação através do Service
+      const task = await this.createService.exec({
+        title: req.body.title,
+        description: req.body.description ?? null,
+        status: req.body.status,
+        responsible: new Types.ObjectId(req.body.responsible),
+        contributors: req.body.contributors.map(
+          (id) => new Types.ObjectId(id),
+        ),
+        owner: new Types.ObjectId(req.user),
+      });
 
-            // Validar os dados recebidos
-            if (!validateCreateTask(req.body)) {
-                const errors = getCreateTaskErrors(req.body);
+      res.send_created("Tarefa criada!", task);
+    } catch (error) {
+      console.error(error);
+      res.send_internalServerError("Erro ao criar tarefa.");
+    }
+  };
 
-                res.send_badRequest("Dados inválidos!", errors);
-                return;
-            }
+  // PATCH /api/tasks/:id
+  update = async (req: ITaskRequest, res: ITaskResponse) => {
+    try {
+      // Recuperar e validar o ID
+      const { id } = req.params;
 
-            // Verificar autenticação
-            if (!req.user) {
-                res.send_badRequest("Usuário não autenticado.");
-                return;
-            }
+      if (!Types.ObjectId.isValid(id)) {
+        res.send_badRequest("ID da tarefa inválido.");
+        return;
+      }
 
-            // Executar criação através do Service
-            const task = await this.createService.exec({
-                title: req.body.title,
-                description: req.body.description ?? null,
-                status: req.body.status,
-                responsible: new Types.ObjectId(req.body.responsible),
-                contributors: req.body.contributors.map(
-                    (id) => new Types.ObjectId(id)
-                ),
-                owner: new Types.ObjectId(req.user)
-            });
+      if (!validateUpdateTask(req.body)) {
+        const errors = getUpdateTaskErrors(req.body);
 
-            res.send_created("Tarefa criada!", task);
+        res.send_badRequest("Dados inválidos!", errors);
+        return;
+      }
 
-        } catch (error) {
-            console.error(error);
-            res.send_internalServerError("Erro ao criar tarefa.");
-        }
-    };
+      if (!req.user) {
+        res.send_badRequest("Usuário não autenticado.");
+        return;
+      }
 
-    // PATCH /api/tasks/:id
-    update = async (req: ITaskRequest, res: ITaskResponse) => {
-        try {
+      // Preparar os dados para atualização
+      const data: {
+        title?: string;
+        description?: string | null;
+        status?: "pending" | "completed";
+        responsible?: Types.ObjectId;
+        contributors?: Types.ObjectId[];
+      } = {};
 
-            // Recuperar e validar o ID
-            const { id } = req.params;
+      if (req.body.title !== undefined) {
+        data.title = req.body.title;
+      }
 
-            if (!Types.ObjectId.isValid(id)) {
-                res.send_badRequest("ID da tarefa inválido.");
-                return;
-            }
+      if (req.body.description !== undefined) {
+        data.description = req.body.description;
+      }
 
-            if (!validateUpdateTask(req.body)) {
-                const errors = getUpdateTaskErrors(req.body);
+      if (req.body.status !== undefined) {
+        data.status = req.body.status;
+      }
 
-                res.send_badRequest("Dados inválidos!", errors);
-                return;
-            }
+      if (req.body.responsible !== undefined) {
+        data.responsible = new Types.ObjectId(req.body.responsible);
+      }
 
-            if (!req.user) {
-                res.send_badRequest("Usuário não autenticado.");
-                return;
-            }
+      if (req.body.contributors !== undefined) {
+        data.contributors = req.body.contributors.map(
+          (contributor) => new Types.ObjectId(contributor),
+        );
+      }
 
-            // Preparar os dados para atualização
-            const data: {
-                title?: string;
-                description?: string | null;
-                status?: "pending" | "completed";
-                responsible?: Types.ObjectId;
-                contributors?: Types.ObjectId[];
-            } = {};
+      // Executar atualização através do Service
+      const result = await this.updateService.exec(
+        id,
+        req.user,
+        data,
+      );
 
-            if (req.body.title !== undefined) {
-                data.title = req.body.title;
-            }
+      // Verificar se a tarefa existe
+      if (result.status === "not_found") {
+        res.send_notFound("Tarefa não encontrada.");
+        return;
+      }
 
-            if (req.body.description !== undefined) {
-                data.description = req.body.description;
-            }
+      if (result.status === "forbidden") {
+        res.send_forbidden("Você não tem permissão para alterar esses campos.");
+        return;
+      }
 
-            if (req.body.status !== undefined) {
-                data.status = req.body.status;
-            }
+      res.send_ok("Tarefa atualizada!", result.task);
+    } catch (error) {
+      console.error(error);
+      res.send_internalServerError("Erro ao atualizar tarefa.");
+    }
+  };
 
-            if (req.body.responsible !== undefined) {
-                data.responsible = new Types.ObjectId(req.body.responsible);
-            }
+  // GET /api/tasks/:id
+  show = async (req: ITaskRequest, res: ITaskResponse) => {
+    try {
+      // Recuperar o ID da URL
+      const { id } = req.params;
 
-            if (req.body.contributors !== undefined) {
-                data.contributors = req.body.contributors.map(
-                    (contributor) => new Types.ObjectId(contributor)
-                );
-            }
+      if (!Types.ObjectId.isValid(id)) {
+        res.send_badRequest("ID da tarefa inválido.");
+        return;
+      }
 
-            // Executar atualização através do Service
-            const result = await this.updateService.exec(
-                id,
-                req.user,
-                data
-            );
+      const task = await this.repository.show(id);
 
-            // Verificar se a tarefa existe
-            if (result.status === "not_found") {
-                res.send_notFound("Tarefa não encontrada.");
-                return;
-            }
+      // Verificar se a tarefa existe
+      if (!task) {
+        res.send_notFound("Tarefa não encontrada.");
+        return;
+      }
 
-            if (result.status === "forbidden") {
-                res.send_forbidden("Você não tem permissão para alterar esses campos.");
-                return;
-            }
+      res.send_ok("Tarefa encontrada!", task);
+    } catch (error) {
+      console.error(error);
+      res.send_internalServerError("Erro ao buscar tarefa.");
+    }
+  };
 
-            res.send_ok("Tarefa atualizada!", result.task);
+  destroy = async (req: ITaskRequest, res: ITaskResponse) => {
+    try {
+      // Recuperar e validar o ID
+      const { id } = req.params;
 
-        } catch (error) {
-            console.error(error);
-            res.send_internalServerError("Erro ao atualizar tarefa.");
-        }
-    };
+      if (!Types.ObjectId.isValid(id)) {
+        res.send_badRequest("ID da tarefa inválido.");
+        return;
+      }
 
+      if (!req.user) {
+        res.send_badRequest("Usuário não autenticado.");
+        return;
+      }
 
-    // GET /api/tasks/:id
-    show = async (req: ITaskRequest, res: ITaskResponse) => {
-        try {
+      const result = await this.deleteService.exec(id, req.user);
 
-            // Recuperar o ID da URL
-            const { id } = req.params;
+      // Verificar se a tarefa existe
+      if (result.status === "not_found") {
+        res.send_notFound("Tarefa não encontrada.");
+        return;
+      }
 
-            if (!Types.ObjectId.isValid(id)) {
-                res.send_badRequest("ID da tarefa inválido.");
-                return;
-            }
+      if (result.status === "forbidden") {
+        res.send_forbidden("Você não tem permissão para excluir essa tarefa.");
+        return;
+      }
 
-            const task = await this.repository.show(id);
-
-            // Verificar se a tarefa existe
-            if (!task) {
-                res.send_notFound("Tarefa não encontrada.");
-                return;
-            }
-
-            res.send_ok("Tarefa encontrada!", task);
-
-        } catch (error) {
-            console.error(error);
-            res.send_internalServerError("Erro ao buscar tarefa.");
-        }
-    };
-
+      res.send_ok("Tarefa excluída com sucesso.", result.task);
+    } catch (error) {
+      console.error(error);
+      res.send_internalServerError("Erro ao excluir tarefa.");
+    }
+  };
 }
-

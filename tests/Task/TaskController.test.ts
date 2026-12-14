@@ -4,540 +4,935 @@ import { TaskController } from "../../features/api/Tasks/TaskController.ts";
 const userId = "507f1f77bcf86cd799439011";
 const taskId = "507f1f77bcf86cd799439012";
 
-// TESTE 1 - Criação de tarefa com sucesso
+// Criação de tarefa com sucesso
 Deno.test("Deve criar uma tarefa com sucesso", async () => {
+  const fakeService = {
+    exec: async () => ({
+      title: "Estudar Deno",
+      description: "Aprender testes",
+      status: "pending",
+      responsible: userId,
+      contributors: [userId],
+    }),
+  };
 
-    const fakeService = {
-        exec: async () => ({
-            title: "Estudar Deno",
-            description: "Aprender testes",
-            status: "pending",
-            responsible: userId,
-            contributors: [userId]
-        })
-    };
+  const fakeRepository = {
+    index: async () => [],
+    show: async () => null,
+  };
 
-    const fakeRepository = {
-        index: async () => [],
-        show: async () => null
-    };
+  const fakeUpdateService = {
+    exec: async () => ({ status: "success" as const, task: {} }),
+  };
 
-    const fakeUpdateService = {
-        exec: async () => ({ status: "success" as const, task: {} })
-    };
+  const fakeDeleteService = {
+    exec: async () => ({
+      status: "success" as const,
+      task: {},
+    }),
+  };
 
-    const controller = new TaskController(
-        fakeRepository,
-        fakeService,
-        fakeUpdateService
-    );
+  const controller = new TaskController(
+    fakeRepository,
+    fakeService,
+    fakeUpdateService,
+    fakeDeleteService,
+  );
 
-    let statusCode = 0;
-    let responseData: unknown;
+  let statusCode = 0;
+  let responseData: unknown;
 
-    const response = {
-        send_created: (_message: string, data?: unknown) => {
-            statusCode = 201;
-            responseData = data;
-        },
-        send_badRequest: () => {
-            statusCode = 400;
-        },
-        send_internalServerError: () => {
-            statusCode = 500;
-        }
-    };
+  const response = {
+    send_created: (_message: string, data?: unknown) => {
+      statusCode = 201;
+      responseData = data;
+    },
+    send_badRequest: () => {
+      statusCode = 400;
+    },
+    send_internalServerError: () => {
+      statusCode = 500;
+    },
+  };
 
-    const request = {
-        body: {
-            title: "Estudar Deno",
-            description: "Aprender testes",
-            status: "pending",
-            responsible: userId,
-            contributors: [userId]
-        },
-        user: userId
-    };
+  const request = {
+    body: {
+      title: "Estudar Deno",
+      description: "Aprender testes",
+      status: "pending",
+      responsible: userId,
+      contributors: [userId],
+    },
+    user: userId,
+  };
 
-    await controller.create(
-        request as unknown as Parameters<TaskController["create"]>[0],
-        response as unknown as Parameters<TaskController["create"]>[1]
-    );
+  await controller.create(
+    request as unknown as Parameters<TaskController["create"]>[0],
+    response as unknown as Parameters<TaskController["create"]>[1],
+  );
 
-    assertEquals(statusCode, 201);
-    assertEquals(
-        (responseData as Record<string, unknown>).title,
-        "Estudar Deno"
-    );
+  assertEquals(statusCode, 201);
+  assertEquals(
+    (responseData as Record<string, unknown>).title,
+    "Estudar Deno",
+  );
 });
 
-
-// TESTE 2 - Tentativa de criação sem título
+// Tentativa de criação sem título
 Deno.test("Deve rejeitar tarefa sem título", async () => {
+  let serviceCalled = false;
 
-    let serviceCalled = false;
+  const fakeService = {
+    exec: async () => {
+      serviceCalled = true;
+      return {};
+    },
+  };
 
-    const fakeService = {
-        exec: async () => {
-            serviceCalled = true;
-            return {};
-        }
-    };
+  const fakeRepository = {
+    index: async () => [],
+    show: async () => null,
+  };
 
-    const fakeRepository = {
-        index: async () => [],
-        show: async () => null
-    };
+  const fakeUpdateService = {
+    exec: async () => ({ status: "success" as const, task: {} }),
+  };
 
-    const fakeUpdateService = {
-        exec: async () => ({ status: "success" as const, task: {} })
-    };
+  const fakeDeleteService = {
+    exec: async () => ({
+      status: "success" as const,
+      task: {},
+    }),
+  };
 
-    const controller = new TaskController(
-        fakeRepository,
-        fakeService,
-        fakeUpdateService
-    );
+  const controller = new TaskController(
+    fakeRepository,
+    fakeService,
+    fakeUpdateService,
+    fakeDeleteService,
+  );
 
-    let statusCode = 0;
+  let statusCode = 0;
 
-    const response = {
-        send_badRequest: () => {
-            statusCode = 400;
-        },
-        send_internalServerError: () => {
-            statusCode = 500;
-        }
-    };
+  const response = {
+    send_badRequest: () => {
+      statusCode = 400;
+    },
+    send_internalServerError: () => {
+      statusCode = 500;
+    },
+  };
 
-    const request = {
-        body: {
-            description: "Tarefa sem título",
-            status: "pending",
-            responsible: userId,
-            contributors: [userId]
-        },
-        user: userId
-    };
+  const request = {
+    body: {
+      description: "Tarefa sem título",
+      status: "pending",
+      responsible: userId,
+      contributors: [userId],
+    },
+    user: userId,
+  };
 
-    await controller.create(
-        request as unknown as Parameters<TaskController["create"]>[0],
-        response as unknown as Parameters<TaskController["create"]>[1]
-    );
+  await controller.create(
+    request as unknown as Parameters<TaskController["create"]>[0],
+    response as unknown as Parameters<TaskController["create"]>[1],
+  );
 
-    assertEquals(statusCode, 400);
-    assertEquals(serviceCalled, false);
+  assertEquals(statusCode, 400);
+  assertEquals(serviceCalled, false);
 });
 
-
-// TESTE 3 - Listagem de tarefas
+// Listagem de tarefas
 Deno.test("Deve listar tarefas com sucesso", async () => {
+  const fakeRepository = {
+    index: async () => [
+      {
+        title: "Tarefa 1",
+        description: "Descrição da tarefa 1",
+        status: "pending",
+      },
+      {
+        title: "Tarefa 2",
+        description: "Descrição da tarefa 2",
+        status: "pending",
+      },
+    ],
+    show: async () => null,
+  };
 
-    const fakeRepository = {
-        index: async () => [
-            {
-                title: "Tarefa 1",
-                description: "Descrição da tarefa 1",
-                status: "pending"
-            },
-            {
-                title: "Tarefa 2",
-                description: "Descrição da tarefa 2",
-                status: "pending"
-            }
-        ],
-        show: async () => null
-    };
+  const fakeService = {
+    exec: async () => ({}),
+  };
 
-    const fakeService = {
-        exec: async () => ({})
-    };
+  const fakeUpdateService = {
+    exec: async () => ({ status: "success" as const, task: {} }),
+  };
 
-    const fakeUpdateService = {
-        exec: async () => ({ status: "success" as const, task: {} })
-    };
+  const fakeDeleteService = {
+    exec: async () => ({
+      status: "success" as const,
+      task: {},
+    }),
+  };
 
-    const controller = new TaskController(
-        fakeRepository,
-        fakeService,
-        fakeUpdateService
-    );
+  const controller = new TaskController(
+    fakeRepository,
+    fakeService,
+    fakeUpdateService,
+    fakeDeleteService,
+  );
 
-    let statusCode = 0;
-    let responseData: unknown;
+  let statusCode = 0;
+  let responseData: unknown;
 
-    const response = {
-        send_ok: (_message: string, data?: unknown) => {
-            statusCode = 200;
-            responseData = data;
-        }
-    };
+  const response = {
+    send_ok: (_message: string, data?: unknown) => {
+      statusCode = 200;
+      responseData = data;
+    },
+  };
 
-    await controller.index(
-        {} as unknown as Parameters<TaskController["index"]>[0],
-        response as unknown as Parameters<TaskController["index"]>[1]
-    );
+  await controller.index(
+    {} as unknown as Parameters<TaskController["index"]>[0],
+    response as unknown as Parameters<TaskController["index"]>[1],
+  );
 
-    assertEquals(statusCode, 200);
-    assertEquals(
-        (responseData as Array<Record<string, unknown>>).length,
-        2
-    );
+  assertEquals(statusCode, 200);
+  assertEquals(
+    (responseData as Array<Record<string, unknown>>).length,
+    2,
+  );
 });
 
-
-// TESTE 4 - Falha ao listar tarefas
+// Falha ao listar tarefas
 Deno.test("Deve retornar erro ao falhar na listagem de tarefas", async () => {
+  const fakeRepository = {
+    index: async () => {
+      throw new Error("Erro simulado");
+    },
+    show: async () => null,
+  };
 
-    const fakeRepository = {
-        index: async () => {
-            throw new Error("Erro simulado");
-        },
-        show: async () => null
-    };
+  const fakeService = {
+    exec: async () => ({}),
+  };
 
-    const fakeService = {
-        exec: async () => ({})
-    };
+  const fakeUpdateService = {
+    exec: async () => ({ status: "success" as const, task: {} }),
+  };
 
-    const fakeUpdateService = {
-        exec: async () => ({ status: "success" as const, task: {} })
-    };
+  const fakeDeleteService = {
+    exec: async () => ({
+      status: "success" as const,
+      task: {},
+    }),
+  };
 
-    const controller = new TaskController(
-        fakeRepository,
-        fakeService,
-        fakeUpdateService
-    );
+  const controller = new TaskController(
+    fakeRepository,
+    fakeService,
+    fakeUpdateService,
+    fakeDeleteService,
+  );
 
-    let statusCode = 0;
+  let statusCode = 0;
 
-    const response = {
-        send_internalServerError: () => {
-            statusCode = 500;
-        }
-    };
+  const response = {
+    send_internalServerError: () => {
+      statusCode = 500;
+    },
+  };
 
-    await controller.index(
-        {} as unknown as Parameters<TaskController["index"]>[0],
-        response as unknown as Parameters<TaskController["index"]>[1]
-    );
+  await controller.index(
+    {} as unknown as Parameters<TaskController["index"]>[0],
+    response as unknown as Parameters<TaskController["index"]>[1],
+  );
 
-    assertEquals(statusCode, 500);
+  assertEquals(statusCode, 500);
 });
 
-
-// TESTE 5 - Atualização de tarefa com sucesso
+// Atualização de tarefa com sucesso
 Deno.test("Deve atualizar uma tarefa com sucesso", async () => {
+  let serviceCalled = false;
+  let receivedId = "";
+  let receivedUserId = "";
+  let receivedData: Record<string, unknown> = {};
 
-    let serviceCalled = false;
-    let receivedId = "";
-    let receivedUserId = "";
-    let receivedData: Record<string, unknown> = {};
+  const fakeRepository = {
+    index: async () => [],
+    show: async () => null,
+  };
 
-    const fakeRepository = {
-        index: async () => [],
-        show: async () => null
-    };
+  const fakeService = {
+    exec: async () => ({}),
+  };
 
-    const fakeService = {
-        exec: async () => ({})
-    };
+  const fakeUpdateService = {
+    exec: async (
+      id: string,
+      receivedUser: string,
+      data: Record<string, unknown>,
+    ) => {
+      serviceCalled = true;
+      receivedId = id;
+      receivedUserId = receivedUser;
+      receivedData = { ...data };
 
-    const fakeUpdateService = {
-        exec: async (
-            id: string,
-            receivedUser: string,
-            data: Record<string, unknown>
-        ) => {
-            serviceCalled = true;
-            receivedId = id;
-            receivedUserId = receivedUser;
-            receivedData = { ...data };
-
-            return {
-                status: "success" as const,
-                task: {
-                    title: "Novo título",
-                    status: "completed"
-                }
-            };
-        }
-    };
-
-    const controller = new TaskController(
-        fakeRepository,
-        fakeService,
-        fakeUpdateService
-    );
-
-    let statusCode = 0;
-    let responseData: unknown;
-
-    const response = {
-        send_ok: (_message: string, data?: unknown) => {
-            statusCode = 200;
-            responseData = data;
+      return {
+        status: "success" as const,
+        task: {
+          title: "Novo título",
+          status: "completed",
         },
-        send_badRequest: () => {
-            statusCode = 400;
-        },
-        send_notFound: () => {
-            statusCode = 404;
-        },
-        send_forbidden: () => {
-            statusCode = 403;
-        },
-        send_internalServerError: () => {
-            statusCode = 500;
-        }
-    };
+      };
+    },
+  };
 
-    const request = {
-        params: { id: taskId },
-        user: userId,
-        body: {
-            title: "Novo título",
-            status: "completed"
-        }
-    };
+  const fakeDeleteService = {
+    exec: async () => ({
+      status: "success" as const,
+      task: {},
+    }),
+  };
 
-    await controller.update(
-        request as unknown as Parameters<TaskController["update"]>[0],
-        response as unknown as Parameters<TaskController["update"]>[1]
-    );
+  const controller = new TaskController(
+    fakeRepository,
+    fakeService,
+    fakeUpdateService,
+    fakeDeleteService,
+  );
 
-    assertEquals(statusCode, 200);
-    assertEquals(serviceCalled, true);
-    assertEquals(receivedId, taskId);
-    assertEquals(receivedUserId, userId);
-    assertEquals(receivedData.title, "Novo título");
-    assertEquals(receivedData.status, "completed");
+  let statusCode = 0;
+  let responseData: unknown;
 
-    assertEquals(
-        (responseData as Record<string, unknown>).title,
-        "Novo título"
-    );
+  const response = {
+    send_ok: (_message: string, data?: unknown) => {
+      statusCode = 200;
+      responseData = data;
+    },
+    send_badRequest: () => {
+      statusCode = 400;
+    },
+    send_notFound: () => {
+      statusCode = 404;
+    },
+    send_forbidden: () => {
+      statusCode = 403;
+    },
+    send_internalServerError: () => {
+      statusCode = 500;
+    },
+  };
+
+  const request = {
+    params: { id: taskId },
+    user: userId,
+    body: {
+      title: "Novo título",
+      status: "completed",
+    },
+  };
+
+  await controller.update(
+    request as unknown as Parameters<TaskController["update"]>[0],
+    response as unknown as Parameters<TaskController["update"]>[1],
+  );
+
+  assertEquals(statusCode, 200);
+  assertEquals(serviceCalled, true);
+  assertEquals(receivedId, taskId);
+  assertEquals(receivedUserId, userId);
+  assertEquals(receivedData.title, "Novo título");
+  assertEquals(receivedData.status, "completed");
+
+  assertEquals(
+    (responseData as Record<string, unknown>).title,
+    "Novo título",
+  );
 });
 
-
-// TESTE 6 - Atualização com ID inválido
+// Atualização com ID inválido
 Deno.test("Deve rejeitar atualização com ID inválido", async () => {
+  let serviceCalled = false;
 
-    let serviceCalled = false;
+  const fakeRepository = {
+    index: async () => [],
+    show: async () => null,
+  };
 
-    const fakeRepository = {
-        index: async () => [],
-        show: async () => null
-    };
+  const fakeService = {
+    exec: async () => ({}),
+  };
 
-    const fakeService = {
-        exec: async () => ({})
-    };
+  const fakeUpdateService = {
+    exec: async () => {
+      serviceCalled = true;
+      return { status: "success" as const, task: {} };
+    },
+  };
 
-    const fakeUpdateService = {
-        exec: async () => {
-            serviceCalled = true;
-            return { status: "success" as const, task: {} };
-        }
-    };
+  const fakeDeleteService = {
+    exec: async () => ({
+      status: "success" as const,
+      task: {},
+    }),
+  };
 
-    const controller = new TaskController(
-        fakeRepository,
-        fakeService,
-        fakeUpdateService
-    );
+  const controller = new TaskController(
+    fakeRepository,
+    fakeService,
+    fakeUpdateService,
+    fakeDeleteService,
+  );
 
-    let statusCode = 0;
+  let statusCode = 0;
 
-    const response = {
-        send_badRequest: () => {
-            statusCode = 400;
-        },
-        send_internalServerError: () => {
-            statusCode = 500;
-        }
-    };
+  const response = {
+    send_badRequest: () => {
+      statusCode = 400;
+    },
+    send_internalServerError: () => {
+      statusCode = 500;
+    },
+  };
 
-    const request = {
-        params: { id: "id-invalido" },
-        user: userId,
-        body: { title: "Novo título" }
-    };
+  const request = {
+    params: { id: "id-invalido" },
+    user: userId,
+    body: { title: "Novo título" },
+  };
 
-    await controller.update(
-        request as unknown as Parameters<TaskController["update"]>[0],
-        response as unknown as Parameters<TaskController["update"]>[1]
-    );
+  await controller.update(
+    request as unknown as Parameters<TaskController["update"]>[0],
+    response as unknown as Parameters<TaskController["update"]>[1],
+  );
 
-    assertEquals(statusCode, 400);
-    assertEquals(serviceCalled, false);
+  assertEquals(statusCode, 400);
+  assertEquals(serviceCalled, false);
 });
 
-
-// TESTE 7 - Atualização sem campos
+// Atualização sem campos
 Deno.test("Deve rejeitar atualização sem campos", async () => {
+  let serviceCalled = false;
 
-    let serviceCalled = false;
+  const fakeRepository = {
+    index: async () => [],
+    show: async () => null,
+  };
 
-    const fakeRepository = {
-        index: async () => [],
-        show: async () => null
-    };
+  const fakeService = {
+    exec: async () => ({}),
+  };
 
-    const fakeService = {
-        exec: async () => ({})
-    };
+  const fakeUpdateService = {
+    exec: async () => {
+      serviceCalled = true;
+      return { status: "success" as const, task: {} };
+    },
+  };
 
-    const fakeUpdateService = {
-        exec: async () => {
-            serviceCalled = true;
-            return { status: "success" as const, task: {} };
-        }
-    };
+  const fakeDeleteService = {
+    exec: async () => ({
+      status: "success" as const,
+      task: {},
+    }),
+  };
 
-    const controller = new TaskController(
-        fakeRepository,
-        fakeService,
-        fakeUpdateService
-    );
+  const controller = new TaskController(
+    fakeRepository,
+    fakeService,
+    fakeUpdateService,
+    fakeDeleteService,
+  );
 
-    let statusCode = 0;
+  let statusCode = 0;
 
-    const response = {
-        send_badRequest: () => {
-            statusCode = 400;
-        },
-        send_internalServerError: () => {
-            statusCode = 500;
-        }
-    };
+  const response = {
+    send_badRequest: () => {
+      statusCode = 400;
+    },
+    send_internalServerError: () => {
+      statusCode = 500;
+    },
+  };
 
-    const request = {
-        params: { id: taskId },
-        user: userId,
-        body: {}
-    };
+  const request = {
+    params: { id: taskId },
+    user: userId,
+    body: {},
+  };
 
-    await controller.update(
-        request as unknown as Parameters<TaskController["update"]>[0],
-        response as unknown as Parameters<TaskController["update"]>[1]
-    );
+  await controller.update(
+    request as unknown as Parameters<TaskController["update"]>[0],
+    response as unknown as Parameters<TaskController["update"]>[1],
+  );
 
-    assertEquals(statusCode, 400);
-    assertEquals(serviceCalled, false);
+  assertEquals(statusCode, 400);
+  assertEquals(serviceCalled, false);
 });
 
-
-// TESTE 8 - Tarefa não encontrada na atualização
+// Tarefa não encontrada na atualização
 Deno.test("Deve retornar 404 quando a tarefa não existir na atualização", async () => {
+  const fakeRepository = {
+    index: async () => [],
+    show: async () => null,
+  };
 
-    const fakeRepository = {
-        index: async () => [],
-        show: async () => null
-    };
+  const fakeService = {
+    exec: async () => ({}),
+  };
 
-    const fakeService = {
-        exec: async () => ({})
-    };
+  const fakeUpdateService = {
+    exec: async () => ({ status: "not_found" as const }),
+  };
 
-    const fakeUpdateService = {
-        exec: async () => ({ status: "not_found" as const })
-    };
+  const fakeDeleteService = {
+    exec: async () => ({
+      status: "success" as const,
+      task: {},
+    }),
+  };
 
-    const controller = new TaskController(
-        fakeRepository,
-        fakeService,
-        fakeUpdateService
-    );
+  const controller = new TaskController(
+    fakeRepository,
+    fakeService,
+    fakeUpdateService,
+    fakeDeleteService,
+  );
 
-    let statusCode = 0;
+  let statusCode = 0;
 
-    const response = {
-        send_ok: () => {
-            statusCode = 200;
-        },
-        send_notFound: () => {
-            statusCode = 404;
-        },
-        send_badRequest: () => {
-            statusCode = 400;
-        },
-        send_forbidden: () => {
-            statusCode = 403;
-        },
-        send_internalServerError: () => {
-            statusCode = 500;
-        }
-    };
+  const response = {
+    send_ok: () => {
+      statusCode = 200;
+    },
+    send_notFound: () => {
+      statusCode = 404;
+    },
+    send_badRequest: () => {
+      statusCode = 400;
+    },
+    send_forbidden: () => {
+      statusCode = 403;
+    },
+    send_internalServerError: () => {
+      statusCode = 500;
+    },
+  };
 
-    const request = {
-        params: { id: taskId },
-        user: userId,
-        body: { title: "Tarefa inexistente" }
-    };
+  const request = {
+    params: { id: taskId },
+    user: userId,
+    body: { title: "Tarefa inexistente" },
+  };
 
-    await controller.update(
-        request as unknown as Parameters<TaskController["update"]>[0],
-        response as unknown as Parameters<TaskController["update"]>[1]
-    );
+  await controller.update(
+    request as unknown as Parameters<TaskController["update"]>[0],
+    response as unknown as Parameters<TaskController["update"]>[1],
+  );
 
-    assertEquals(statusCode, 404);
+  assertEquals(statusCode, 404);
 });
 
-
-// TESTE 9 - Usuário sem permissão para atualizar
+// Usuário sem permissão para atualizar
 Deno.test("Deve retornar 403 quando o usuário não tiver permissão", async () => {
+  const fakeRepository = {
+    index: async () => [],
+    show: async () => null,
+  };
 
-    const fakeRepository = {
-        index: async () => [],
-        show: async () => null
-    };
+  const fakeService = {
+    exec: async () => ({}),
+  };
 
-    const fakeService = {
-        exec: async () => ({})
-    };
+  const fakeUpdateService = {
+    exec: async () => ({ status: "forbidden" as const }),
+  };
 
-    const fakeUpdateService = {
-        exec: async () => ({ status: "forbidden" as const })
-    };
+  const fakeDeleteService = {
+    exec: async () => ({
+      status: "success" as const,
+      task: {},
+    }),
+  };
 
-    const controller = new TaskController(
-        fakeRepository,
-        fakeService,
-        fakeUpdateService
-    );
+  const controller = new TaskController(
+    fakeRepository,
+    fakeService,
+    fakeUpdateService,
+    fakeDeleteService,
+  );
 
-    let statusCode = 0;
+  let statusCode = 0;
 
-    const response = {
-        send_ok: () => {
-            statusCode = 200;
+  const response = {
+    send_ok: () => {
+      statusCode = 200;
+    },
+    send_notFound: () => {
+      statusCode = 404;
+    },
+    send_badRequest: () => {
+      statusCode = 400;
+    },
+    send_forbidden: () => {
+      statusCode = 403;
+    },
+    send_internalServerError: () => {
+      statusCode = 500;
+    },
+  };
+
+  const request = {
+    params: { id: taskId },
+    user: userId,
+    body: { title: "Tentativa de alteração" },
+  };
+
+  await controller.update(
+    request as unknown as Parameters<TaskController["update"]>[0],
+    response as unknown as Parameters<TaskController["update"]>[1],
+  );
+
+  assertEquals(statusCode, 403);
+});
+
+// Proprietário pode excluir uma tarefa
+Deno.test("Owner deve conseguir excluir uma tarefa", async () => {
+  let serviceCalled = false;
+  let receivedId = "";
+  let receivedUserId = "";
+
+  const fakeRepository = {
+    index: async () => [],
+    show: async () => null,
+  };
+
+  const fakeService = {
+    exec: async () => ({}),
+  };
+
+  const fakeUpdateService = {
+    exec: async () => ({
+      status: "success" as const,
+      task: {},
+    }),
+  };
+
+  const fakeDeleteService = {
+    exec: async (id: string, userId: string) => {
+      serviceCalled = true;
+      receivedId = id;
+      receivedUserId = userId;
+
+      return {
+        status: "success" as const,
+        task: {
+          title: "Tarefa excluída",
         },
-        send_notFound: () => {
-            statusCode = 404;
-        },
-        send_badRequest: () => {
-            statusCode = 400;
-        },
-        send_forbidden: () => {
-            statusCode = 403;
-        },
-        send_internalServerError: () => {
-            statusCode = 500;
-        }
-    };
+      };
+    },
+  };
 
-    const request = {
-        params: { id: taskId },
-        user: userId,
-        body: { title: "Tentativa de alteração" }
-    };
+  const controller = new TaskController(
+    fakeRepository,
+    fakeService,
+    fakeUpdateService,
+    fakeDeleteService,
+  );
 
-    await controller.update(
-        request as unknown as Parameters<TaskController["update"]>[0],
-        response as unknown as Parameters<TaskController["update"]>[1]
-    );
+  let statusCode = 0;
+  let responseData: unknown;
 
-    assertEquals(statusCode, 403);
+  const response = {
+    send_ok: (_message: string, data?: unknown) => {
+      statusCode = 200;
+      responseData = data;
+    },
+    send_badRequest: () => {
+      statusCode = 400;
+    },
+    send_notFound: () => {
+      statusCode = 404;
+    },
+    send_forbidden: () => {
+      statusCode = 403;
+    },
+    send_internalServerError: () => {
+      statusCode = 500;
+    },
+  };
+
+  const request = {
+    params: { id: taskId },
+    user: userId,
+  };
+
+  await controller.destroy(
+    request as unknown as Parameters<TaskController["destroy"]>[0],
+    response as unknown as Parameters<TaskController["destroy"]>[1],
+  );
+
+  assertEquals(statusCode, 200);
+  assertEquals(serviceCalled, true);
+  assertEquals(receivedId, taskId);
+  assertEquals(receivedUserId, userId);
+
+  assertEquals(
+    (responseData as Record<string, unknown>).title,
+    "Tarefa excluída",
+  );
+});
+
+// ID inválido da tarefa de exclusão
+Deno.test("Deve rejeitar exclusão com ID inválido", async () => {
+  let serviceCalled = false;
+  let receivedId = "";
+  let receivedUserId = "";
+
+  const fakeRepository = {
+    index: async () => [],
+    show: async () => null,
+  };
+
+  const fakeService = {
+    exec: async () => ({}),
+  };
+
+  const fakeUpdateService = {
+    exec: async () => ({
+      status: "success" as const,
+      task: {},
+    }),
+  };
+
+  const fakeDeleteService = {
+    exec: async (id: string, userId: string) => {
+      serviceCalled = true;
+
+      return {
+        status: "success" as const,
+        task: {},
+      };
+    },
+  };
+
+  const controller = new TaskController(
+    fakeRepository,
+    fakeService,
+    fakeUpdateService,
+    fakeDeleteService,
+  );
+
+  let statusCode = 0;
+
+  const response = {
+    send_badRequest: () => {
+      statusCode = 400;
+    },
+    send_internalServerError: () => {
+      statusCode = 500;
+    },
+  };
+
+  const request = {
+    params: { id: "id-invalido" },
+    user: userId,
+  };
+
+  await controller.destroy(
+    request as unknown as Parameters<TaskController["destroy"]>[0],
+    response as unknown as Parameters<TaskController["destroy"]>[1],
+  );
+
+  assertEquals(statusCode, 400);
+  assertEquals(serviceCalled, false);
+});
+
+// Usuário não autenticado não pode deletar tarefa
+Deno.test("Deve rejeitar exclusão com usuário não autenticado", async () => {
+  let serviceCalled = false;
+
+  const fakeRepository = {
+    index: async () => [],
+    show: async () => null,
+  };
+
+  const fakeService = {
+    exec: async () => ({}),
+  };
+
+  const fakeUpdateService = {
+    exec: async () => ({
+      status: "success" as const,
+      task: {},
+    }),
+  };
+
+  const fakeDeleteService = {
+    exec: async () => {
+      serviceCalled = true;
+
+      return {
+        status: "success" as const,
+        task: {},
+      };
+    },
+  };
+
+  const controller = new TaskController(
+    fakeRepository,
+    fakeService,
+    fakeUpdateService,
+    fakeDeleteService,
+  );
+
+  let statusCode = 0;
+
+  const response = {
+    send_badRequest: () => {
+      statusCode = 400;
+    },
+    send_internalServerError: () => {
+      statusCode = 500;
+    },
+  };
+
+  const request = {
+    params: { id: taskId },
+    user: null,
+  };
+
+  await controller.destroy(
+    request as unknown as Parameters<TaskController["destroy"]>[0],
+    response as unknown as Parameters<TaskController["destroy"]>[1],
+  );
+
+  assertEquals(statusCode, 400);
+  assertEquals(serviceCalled, false);
+});
+
+// Tarefa não econtrada
+Deno.test("Deve retornar 404 quando a tarefa não for encontrada", async () => {
+  let statusCode = 0;
+  let serviceCalled = false;
+
+  const fakeRepository = {
+    index: async () => [],
+    show: async () => null,
+  };
+
+  const fakeService = {
+    exec: async () => ({}),
+  };
+
+  const fakeUpdateService = {
+    exec: async () => ({
+      status: "success" as const,
+      task: {},
+    }),
+  };
+
+  const fakeDeleteService = {
+    exec: async () => {
+      serviceCalled = true;
+
+      return {
+        status: "not_found" as const,
+      };
+    },
+  };
+
+  const controller = new TaskController(
+    fakeRepository,
+    fakeService,
+    fakeUpdateService,
+    fakeDeleteService,
+  );
+
+  const response = {
+    send_badRequest: () => {
+      statusCode = 400;
+    },
+    send_notFound: () => {
+      statusCode = 404;
+    },
+    send_internalServerError: () => {
+      statusCode = 500;
+    },
+  };
+
+  const request = {
+    params: { id: taskId },
+    user: userId,
+  };
+
+  await controller.destroy(
+    request as unknown as Parameters<TaskController["destroy"]>[0],
+    response as unknown as Parameters<TaskController["destroy"]>[1],
+  );
+
+  assertEquals(statusCode, 404);
+  assertEquals(serviceCalled, true);
+});
+
+// Usuário não tem autorização para deletar uma tarefa
+Deno.test("Deve retornar 403 quando o usuário não tem permissão para excluir", async () => {
+  let statusCode = 0;
+  let serviceCalled = false;
+
+  const fakeRepository = {
+    index: async () => [],
+    show: async () => null,
+  };
+
+  const fakeService = {
+    exec: async () => ({}),
+  };
+
+  const fakeUpdateService = {
+    exec: async () => ({
+      status: "success" as const,
+      task: {},
+    }),
+  };
+
+  const fakeDeleteService = {
+    exec: async () => {
+      serviceCalled = true;
+
+      return {
+        status: "forbidden" as const,
+      };
+    },
+  };
+
+  const controller = new TaskController(
+    fakeRepository,
+    fakeService,
+    fakeUpdateService,
+    fakeDeleteService,
+  );
+
+  const response = {
+    send_forbidden: () => {
+      statusCode = 403;
+    },
+    send_internalServerError: () => {
+      statusCode = 500;
+    },
+  };
+
+  const request = {
+    params: { id: taskId },
+    user: userId,
+  };
+
+  await controller.destroy(
+    request as unknown as Parameters<TaskController["destroy"]>[0],
+    response as unknown as Parameters<TaskController["destroy"]>[1],
+  );
+
+  assertEquals(statusCode, 403);
+  assertEquals(serviceCalled, true);
 });
