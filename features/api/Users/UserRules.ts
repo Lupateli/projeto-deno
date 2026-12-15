@@ -108,4 +108,3 @@ export function getUpdateUserErrors(data: unknown): string[] {
 
   return errors;
 }
- 

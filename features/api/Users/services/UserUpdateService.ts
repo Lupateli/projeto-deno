@@ -1,7 +1,4 @@
-import {
-  validateUpdateUser,
-  getUpdateUserErrors,
-} from "../UserRules.ts";
+import { getUpdateUserErrors, validateUpdateUser } from "../UserRules.ts";
 
 import { PasswordService } from "../../../auth/Auth/services/PasswordService.ts";
 import { UserRepository } from "../../../../models/MyDatabaseDB/User/UserRepository.ts";
@@ -40,7 +37,6 @@ export class UserUpdateService {
     userId: string,
     data: IUserUpdateData,
   ): Promise<UpdateUserResult> {
-
     if (id !== userId) {
       return { status: "forbidden" };
     }
