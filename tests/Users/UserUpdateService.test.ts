@@ -494,3 +494,190 @@ Deno.test("Deve retornar not_found se o repositório não atualizar o usuário",
   assertEquals(result.status, "not_found");
   assertEquals(repositoryUpdateCalled, true);
 });
+
+// Atualizar senha
+Deno.test("Deve atualizar a senha utilizando hash", async () => {
+  const fakeUser = {
+    _id: new Types.ObjectId(userId),
+    name: "Nome nome",
+    email: "email@email.com",
+    password: "hash_antigo",
+    active: true,
+    tasks: [],
+  };
+
+  let receivedPassword = "";
+  let receivedUpdateData: any = {};
+
+  const fakeRepository = {
+    show: async () => fakeUser,
+
+    findByEmail: async () => null,
+
+    update: async (_id: string, data: any) => {
+      receivedUpdateData = data;
+
+      return {
+        ...fakeUser,
+        ...data,
+      };
+    },
+  };
+
+  const fakePasswordService = {
+    hash: async (password: string) => {
+      receivedPassword = password;
+      return "novo_hash_da_senha";
+    },
+
+    compare: async () => false,
+  };
+
+  const service = new UserUpdateService(
+    fakeRepository,
+    fakePasswordService,
+  );
+
+  const result = await service.exec(userId, userId, {
+    password: "senha_nova_123",
+  });
+
+  assertEquals(receivedPassword, "senha_nova_123");
+
+  assertEquals(
+    receivedUpdateData.password,
+    "novo_hash_da_senha",
+  );
+
+  assertEquals(
+    receivedUpdateData.password === "senha_nova_123",
+    false,
+  );
+
+  assertEquals(result.status, "success");
+});
+
+Deno.test("Não deve executar hash quando atualizar apenas o nome", async () => {
+  const fakeUser = {
+    _id: new Types.ObjectId(userId),
+    name: "Nome antigo",
+    email: "email@email.com",
+    password: "hash_antigo",
+    active: true,
+    tasks: [],
+  };
+
+  let hashCalled = false;
+
+  const fakeRepository = {
+    show: async () => fakeUser,
+    findByEmail: async () => null,
+
+    update: async (_id: string, data: any) => ({
+      ...fakeUser,
+      ...data,
+    }),
+  };
+
+  const fakePasswordService = {
+    hash: async (_password: string) => {
+      hashCalled = true;
+      return "novo_hash";
+    },
+
+    compare: async () => false,
+  };
+
+  const service = new UserUpdateService(
+    fakeRepository,
+    fakePasswordService,
+  );
+
+  const result = await service.exec(userId, userId, {
+    name: "Nome novo",
+  });
+
+  assertEquals(result.status, "success");
+  assertEquals(hashCalled, false);
+});
+
+Deno.test("Não deve executar hash quando a senha for inválida", async () => {
+  const fakeUser = {
+    _id: new Types.ObjectId(userId),
+    name: "Nome nome",
+    email: "email@email.com",
+    password: "hash_antigo",
+    active: true,
+    tasks: [],
+  };
+
+  let hashCalled = false;
+
+  const fakeRepository = {
+    show: async () => fakeUser,
+    findByEmail: async () => null,
+    update: async () => fakeUser,
+  };
+
+  const fakePasswordService = {
+    hash: async (_password: string) => {
+      hashCalled = true;
+      return "novo_hash";
+    },
+    compare: async () => false,
+  };
+
+  const service = new UserUpdateService(
+    fakeRepository,
+    fakePasswordService,
+  );
+
+  const result = await service.exec(userId, userId, {
+    password: "123",
+  });
+
+  assertEquals(result.status, "invalid_data");
+  assertEquals(hashCalled, false);
+});
+
+Deno.test("Não deve executar hash quando o usuário não tem autorização", async () => {
+  let hashCalled = false;
+  let repositoryCalled = false;
+
+  const fakeRepository = {
+    show: async () => {
+      repositoryCalled = true;
+      return null;
+    },
+
+    findByEmail: async () => null,
+
+    update: async () => null,
+  };
+
+  const fakePasswordService = {
+    hash: async (_password: string) => {
+      hashCalled = true;
+      return "novo_hash";
+    },
+
+    compare: async () => false,
+  };
+
+  const service = new UserUpdateService(
+    fakeRepository,
+    fakePasswordService,
+  );
+
+  const result = await service.exec(
+    userId,
+    "507f1f77bcf86cd799439099",
+    {
+      password: "senha_nova_123",
+    },
+  );
+
+  assertEquals(result.status, "forbidden");
+  assertEquals(repositoryCalled, false);
+  assertEquals(hashCalled, false);
+});
