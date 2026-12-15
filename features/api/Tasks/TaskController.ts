@@ -211,7 +211,6 @@ export class TaskController {
   // GET /api/tasks/:id
   show = async (req: ITaskRequest, res: ITaskResponse) => {
     try {
-      // Recuperar o ID da URL
       const { id } = req.params;
 
       if (!Types.ObjectId.isValid(id)) {
@@ -236,7 +235,6 @@ export class TaskController {
 
   destroy = async (req: ITaskRequest, res: ITaskResponse) => {
     try {
-      // Recuperar e validar o ID
       const { id } = req.params;
 
       if (!Types.ObjectId.isValid(id)) {

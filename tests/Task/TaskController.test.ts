@@ -7,7 +7,7 @@ const taskId = "507f1f77bcf86cd799439012";
 // Criação de tarefa com sucesso
 Deno.test("Deve criar uma tarefa com sucesso", async () => {
   const fakeService = {
-    exec: async () => ({
+    exec: () => Promise.resolve({
       title: "Estudar Deno",
       description: "Aprender testes",
       status: "pending",
@@ -17,22 +17,22 @@ Deno.test("Deve criar uma tarefa com sucesso", async () => {
   };
 
   const fakeUpdateService = {
-    exec: async () => ({ status: "success" as const, task: {} }),
+    exec: () => Promise.resolve({ status: "success" as const, task: {} }),
   };
 
   const fakeDeleteService = {
-    exec: async () => ({
+    exec: () => Promise.resolve({
       status: "success" as const,
       task: {},
     }),
   };
 
   const fakeIndexService = {
-    exec: async () => [],
+    exec: () => Promise.resolve([]),
   };
 
   const fakeShowService = {
-    exec: async () => null,
+    exec: () => Promise.resolve(null),
   };
 
   const controller = new TaskController(
@@ -90,26 +90,26 @@ Deno.test("Deve rejeitar tarefa sem título", async () => {
     exec: async () => {
       serviceCalled = true;
       return {};
-    },
+    }, 
   };
 
   const fakeUpdateService = {
-    exec: async () => ({ status: "success" as const, task: {} }),
+    exec: exec: () => Promise.resolve({ status: "success" as const, task: {} }),
   };
 
   const fakeDeleteService = {
-    exec: async () => ({
+    exec: exec: () => Promise.resolve({
       status: "success" as const,
       task: {},
     }),
   };
 
   const fakeIndexService = {
-    exec: async () => [],
+    exec: () => Promise.resolve([]),
   };
 
   const fakeShowService = {
-    exec: async () => null,
+    exec: () => Promise.resolve(null),
   };
 
   const controller = new TaskController(
@@ -153,22 +153,22 @@ Deno.test("Deve rejeitar tarefa sem título", async () => {
 // Listagem de tarefas
 Deno.test("Deve listar tarefas com sucesso", async () => {
   const fakeService = {
-    exec: async () => ({}),
+    exec: exec: () => Promise.resolve({}),
   };
 
   const fakeUpdateService = {
-    exec: async () => ({ status: "success" as const, task: {} }),
+    exec: exec: () => Promise.resolve({ status: "success" as const, task: {} }),
   };
 
   const fakeDeleteService = {
-    exec: async () => ({
+    exec: exec: () => Promise.resolve({
       status: "success" as const,
       task: {},
     }),
   };
 
   const fakeIndexService = {
-    exec: async () => [
+    exec: () => Promise.resolve([
       {
         title: "Tarefa 1",
         description: "Descrição da tarefa 1",
@@ -179,11 +179,11 @@ Deno.test("Deve listar tarefas com sucesso", async () => {
         description: "Descrição da tarefa 2",
         status: "pending",
       },
-    ],
+    ],)
   };
 
   const fakeShowService = {
-    exec: async () => null,
+    exec: () => Promise.resolve(null),
   };
 
   const controller = new TaskController(
@@ -222,15 +222,15 @@ Deno.test("Deve listar tarefas com sucesso", async () => {
 // Falha ao listar tarefas
 Deno.test("Deve retornar erro ao falhar na listagem de tarefas", async () => {
   const fakeService = {
-    exec: async () => ({}),
+    exec: exec: () => Promise.resolve({}),
   };
 
   const fakeUpdateService = {
-    exec: async () => ({ status: "success" as const, task: {} }),
+    exec: exec: () => Promise.resolve({ status: "success" as const, task: {} }),
   };
 
   const fakeDeleteService = {
-    exec: async () => ({
+    exec: exec: () => Promise.resolve({
       status: "success" as const,
       task: {},
     }),
@@ -243,7 +243,7 @@ Deno.test("Deve retornar erro ao falhar na listagem de tarefas", async () => {
   };
 
   const fakeShowService = {
-    exec: async () => null,
+    exec: () => Promise.resolve(null),
   };
 
   const controller = new TaskController(
@@ -276,15 +276,15 @@ Deno.test("Deve retornar erro ao falhar na listagem de tarefas", async () => {
 // Consulta de tarefa com sucesso
 Deno.test("Deve consultar uma tarefa com sucesso", async () => {
   const fakeService = {
-    exec: async () => ({}),
+    exec: exec: () => Promise.resolve({}),
   };
 
   const fakeUpdateService = {
-    exec: async () => ({ status: "success" as const, task: {} }),
+    exec: exec: () => Promise.resolve({ status: "success" as const, task: {} }),
   };
 
   const fakeDeleteService = {
-    exec: async () => ({
+    exec: exec: () => Promise.resolve({
       status: "success" as const,
       task: {},
     }),
@@ -355,15 +355,15 @@ Deno.test("Deve consultar uma tarefa com sucesso", async () => {
 // Consulta de tarefa inexistente
 Deno.test("Deve retornar 404 quando a tarefa não existir na consulta", async () => {
   const fakeService = {
-    exec: async () => ({}),
+    exec: exec: () => Promise.resolve({}),
   };
 
   const fakeUpdateService = {
-    exec: async () => ({ status: "success" as const, task: {} }),
+    exec: exec: () => Promise.resolve({ status: "success" as const, task: {} }),
   };
 
   const fakeDeleteService = {
-    exec: async () => ({
+    exec: exec: () => Promise.resolve({
       status: "success" as const,
       task: {},
     }),
@@ -374,7 +374,7 @@ Deno.test("Deve retornar 404 quando a tarefa não existir na consulta", async ()
   };
 
   const fakeShowService = {
-    exec: async () => null,
+    exec: () => Promise.resolve(null),
   };
 
   const controller = new TaskController(
@@ -422,7 +422,7 @@ Deno.test("Deve atualizar uma tarefa com sucesso", async () => {
   let receivedData: Record<string, unknown> = {};
 
   const fakeService = {
-    exec: async () => ({}),
+    exec: exec: () => Promise.resolve({}),
   };
 
   const fakeUpdateService = {
@@ -447,7 +447,7 @@ Deno.test("Deve atualizar uma tarefa com sucesso", async () => {
   };
 
   const fakeDeleteService = {
-    exec: async () => ({
+    exec: exec: () => Promise.resolve({
       status: "success" as const,
       task: {},
     }),
@@ -458,7 +458,7 @@ Deno.test("Deve atualizar uma tarefa com sucesso", async () => {
   };
 
   const fakeShowService = {
-    exec: async () => null,
+    exec: () => Promise.resolve(null),
   };
 
   const controller = new TaskController(
@@ -523,7 +523,7 @@ Deno.test("Deve rejeitar atualização com ID inválido", async () => {
   let serviceCalled = false;
 
   const fakeService = {
-    exec: async () => ({}),
+    exec: exec: () => Promise.resolve({}),
   };
 
   const fakeUpdateService = {
@@ -534,7 +534,7 @@ Deno.test("Deve rejeitar atualização com ID inválido", async () => {
   };
 
   const fakeDeleteService = {
-    exec: async () => ({
+    exec: exec: () => Promise.resolve({
       status: "success" as const,
       task: {},
     }),
@@ -545,7 +545,7 @@ Deno.test("Deve rejeitar atualização com ID inválido", async () => {
   };
 
   const fakeShowService = {
-    exec: async () => null,
+    exec: () => Promise.resolve(null),
   };
 
   const controller = new TaskController(
@@ -587,7 +587,7 @@ Deno.test("Deve rejeitar atualização sem campos", async () => {
   let serviceCalled = false;
 
   const fakeService = {
-    exec: async () => ({}),
+    exec: exec: () => Promise.resolve({}),
   };
 
   const fakeUpdateService = {
@@ -598,7 +598,7 @@ Deno.test("Deve rejeitar atualização sem campos", async () => {
   };
 
   const fakeDeleteService = {
-    exec: async () => ({
+    exec: exec: () => Promise.resolve({
       status: "success" as const,
       task: {},
     }),
@@ -609,7 +609,7 @@ Deno.test("Deve rejeitar atualização sem campos", async () => {
   };
 
   const fakeShowService = {
-    exec: async () => null,
+    exec: () => Promise.resolve(null),
   };
 
   const controller = new TaskController(
@@ -649,15 +649,15 @@ Deno.test("Deve rejeitar atualização sem campos", async () => {
 // Tarefa não encontrada na atualização
 Deno.test("Deve retornar 404 quando a tarefa não existir na atualização", async () => {
   const fakeService = {
-    exec: async () => ({}),
+    exec: exec: () => Promise.resolve({}),
   };
 
   const fakeUpdateService = {
-    exec: async () => ({ status: "not_found" as const }),
+    exec: exec: () => Promise.resolve({ status: "not_found" as const }),
   };
 
   const fakeDeleteService = {
-    exec: async () => ({
+    exec: exec: () => Promise.resolve({
       status: "success" as const,
       task: {},
     }),
@@ -668,7 +668,7 @@ Deno.test("Deve retornar 404 quando a tarefa não existir na atualização", asy
   };
 
   const fakeShowService = {
-    exec: async () => null,
+    exec: () => Promise.resolve(null),
   };
 
   const controller = new TaskController(
@@ -716,15 +716,15 @@ Deno.test("Deve retornar 404 quando a tarefa não existir na atualização", asy
 // Usuário sem permissão para atualizar
 Deno.test("Deve retornar 403 quando o usuário não tiver permissão", async () => {
   const fakeService = {
-    exec: async () => ({}),
+    exec: exec: () => Promise.resolve({}),
   };
 
   const fakeUpdateService = {
-    exec: async () => ({ status: "forbidden" as const }),
+    exec: exec: () => Promise.resolve({ status: "forbidden" as const }),
   };
 
   const fakeDeleteService = {
-    exec: async () => ({
+    exec: exec: () => Promise.resolve({
       status: "success" as const,
       task: {},
     }),
@@ -735,7 +735,7 @@ Deno.test("Deve retornar 403 quando o usuário não tiver permissão", async () 
   };
 
   const fakeShowService = {
-    exec: async () => null,
+    exec: () => Promise.resolve(null),
   };
 
   const controller = new TaskController(
@@ -787,11 +787,11 @@ Deno.test("Owner deve conseguir excluir uma tarefa", async () => {
   let receivedUserId = "";
 
   const fakeService = {
-    exec: async () => ({}),
+    exec: exec: () => Promise.resolve({}),
   };
 
   const fakeUpdateService = {
-    exec: async () => ({
+    exec: exec: () => Promise.resolve({
       status: "success" as const,
       task: {},
     }),
@@ -817,7 +817,7 @@ Deno.test("Owner deve conseguir excluir uma tarefa", async () => {
   };
 
   const fakeShowService = {
-    exec: async () => null,
+    exec: () => Promise.resolve(null),
   };
 
   const controller = new TaskController(
@@ -876,11 +876,11 @@ Deno.test("Deve rejeitar exclusão com ID inválido", async () => {
   let serviceCalled = false;
 
   const fakeService = {
-    exec: async () => ({}),
+    exec: exec: () => Promise.resolve({}),
   };
 
   const fakeUpdateService = {
-    exec: async () => ({
+    exec: exec: () => Promise.resolve({
       status: "success" as const,
       task: {},
     }),
@@ -902,7 +902,7 @@ Deno.test("Deve rejeitar exclusão com ID inválido", async () => {
   };
 
   const fakeShowService = {
-    exec: async () => null,
+    exec: () => Promise.resolve(null),
   };
 
   const controller = new TaskController(
@@ -943,11 +943,11 @@ Deno.test("Deve rejeitar exclusão com usuário não autenticado", async () => {
   let serviceCalled = false;
 
   const fakeService = {
-    exec: async () => ({}),
+    exec: exec: () => Promise.resolve({}),
   };
 
   const fakeUpdateService = {
-    exec: async () => ({
+    exec: exec: () => Promise.resolve({
       status: "success" as const,
       task: {},
     }),
@@ -969,7 +969,7 @@ Deno.test("Deve rejeitar exclusão com usuário não autenticado", async () => {
   };
 
   const fakeShowService = {
-    exec: async () => null,
+    exec: () => Promise.resolve(null),
   };
 
   const controller = new TaskController(
@@ -1011,11 +1011,11 @@ Deno.test("Deve retornar 404 quando a tarefa não for encontrada", async () => {
   let serviceCalled = false;
 
   const fakeService = {
-    exec: async () => ({}),
+    exec: exec: () => Promise.resolve({}),
   };
 
   const fakeUpdateService = {
-    exec: async () => ({
+    exec: exec: () => Promise.resolve({
       status: "success" as const,
       task: {},
     }),
@@ -1036,7 +1036,7 @@ Deno.test("Deve retornar 404 quando a tarefa não for encontrada", async () => {
   };
 
   const fakeShowService = {
-    exec: async () => null,
+    exec: () => Promise.resolve(null),
   };
 
   const controller = new TaskController(
@@ -1079,11 +1079,11 @@ Deno.test("Deve retornar 403 quando o usuário não tem permissão para excluir"
   let serviceCalled = false;
 
   const fakeService = {
-    exec: async () => ({}),
+    exec: exec: () => Promise.resolve({}),
   };
 
   const fakeUpdateService = {
-    exec: async () => ({
+    exec: exec: () => Promise.resolve({
       status: "success" as const,
       task: {},
     }),
@@ -1104,7 +1104,7 @@ Deno.test("Deve retornar 403 quando o usuário não tem permissão para excluir"
   };
 
   const fakeShowService = {
-    exec: async () => null,
+    exec: () => Promise.resolve(null),
   };
 
   const controller = new TaskController(

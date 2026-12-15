@@ -1,5 +1,4 @@
 import { getUpdateUserErrors, validateUpdateUser } from "../UserRules.ts";
-
 import { PasswordService } from "../../../auth/Auth/services/PasswordService.ts";
 import { UserRepository } from "../../../../models/MyDatabaseDB/User/UserRepository.ts";
 import type { IUser } from "../../../../models/MyDatabaseDB/User/IUser.ts";
@@ -7,7 +6,7 @@ import type { IUser } from "../../../../models/MyDatabaseDB/User/IUser.ts";
 // Métodos necessários do Repository.
 interface IUserUpdateRepository {
   show(id: string): Promise<IUser | null>;
-  update(id: string, data: Partial<IUser>): Promise<unknown | null>;
+  update(id: string, data: Partial<IUser>): Promise<unknown>;
   findByEmail(email: string): Promise<IUser | null>;
 }
 
