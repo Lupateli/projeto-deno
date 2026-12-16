@@ -1,4 +1,4 @@
-import { jwtVerify, SignJWT } from "npm:jose";
+import { jwtVerify, SignJWT } from "jose";
 
 interface ITokenPayload {
   sub: string;

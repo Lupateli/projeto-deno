@@ -5,14 +5,14 @@ import {
   validateUpdateTask,
 } from "./TaskRules.ts";
 
-import { Types } from "npm:mongoose";
+import { Types } from "mongoose";
 
 interface ITaskIndexService {
-  exec(): Promise<unknown>;
+  exec(userId: string): Promise<unknown>;
 }
 
 interface ITaskShowService {
-  exec(id: string): Promise<unknown | null>;
+  exec(id: string, userId: string): Promise<unknown | null>;
 }
 
 interface ITaskCreateService {
@@ -82,9 +82,14 @@ export class TaskController {
   ) {}
 
   // GET /api/tasks
-  index = async (_req: ITaskRequest, res: ITaskResponse) => {
+  index = async (req: ITaskRequest, res: ITaskResponse) => {
     try {
-      const tasks = await this.indexService.exec();
+      if (!req.user) {
+        res.send_badRequest("Usuário não autenticado.");
+        return;
+      }
+
+      const tasks = await this.indexService.exec(req.user);
 
       res.send_ok("Tarefas encontradas!", tasks);
     } catch (error) {
@@ -213,12 +218,21 @@ export class TaskController {
     try {
       const { id } = req.params;
 
+      // console.log("ID recebido:", id);
+      // console.log("ID válido:", Types.ObjectId.isValid(id));
+      // console.log("Usuário recebido:", req.user);
+
       if (!Types.ObjectId.isValid(id)) {
         res.send_badRequest("ID da tarefa inválido.");
         return;
       }
 
-      const task = await this.showService.exec(id);
+      if (!req.user) {
+        res.send_badRequest("Usuário não autenticado.");
+        return;
+      }
+
+      const task = await this.showService.exec(id, req.user);
 
       // Verificar se a tarefa existe
       if (!task) {

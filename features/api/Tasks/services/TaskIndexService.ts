@@ -5,8 +5,8 @@ export class TaskIndexService {
     private taskRepository: TaskRepository = new TaskRepository(),
   ) {}
 
-  async exec() {
-    const tasks = await this.taskRepository.index();
+  async exec(userId: string) {
+    const tasks = await this.taskRepository.index(userId);
     return tasks;
   }
 }

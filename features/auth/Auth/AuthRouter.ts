@@ -1,4 +1,4 @@
-import { Router } from "npm:express";
+import { Router } from "express";
 import { AuthController } from "./AuthController.ts";
 import { UserRepository } from "../../../models/MyDatabaseDB/User/UserRepository.ts";
 import { PasswordService } from "./services/PasswordService.ts";

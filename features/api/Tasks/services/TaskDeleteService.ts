@@ -2,7 +2,7 @@ import { TaskRepository } from "../../../../models/MyDatabaseDB/Task/TaskReposit
 import type { ITask } from "../../../../models/MyDatabaseDB/Task/ITask.ts";
 
 interface ITaskDeleteRepository {
-  show(id: string): Promise<ITask | null>;
+  show(id: string, userId: string): Promise<ITask | null>;
   destroy(id: string): Promise<unknown>;
 }
 
@@ -22,7 +22,7 @@ export class TaskDeleteService {
     userId: string,
   ): Promise<DeleteTaskResult> {
     // Busca a tarefa antes de deletar
-    const task = await this.taskRepository.show(id);
+    const task = await this.taskRepository.show(id, userId);
 
     if (!task) {
       return { status: "not_found" };

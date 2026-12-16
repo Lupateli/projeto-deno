@@ -1,4 +1,4 @@
-import mongoose, { type Model, Schema } from "npm:mongoose";
+import mongoose, { type Model, Schema } from "mongoose";
 
 // Importando a interface IUser
 import type { IUser } from "./IUser.ts";

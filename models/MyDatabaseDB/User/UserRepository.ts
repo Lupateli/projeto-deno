@@ -1,6 +1,6 @@
 import { User } from "./User.ts";
 import type { IUser, IUserCreate } from "./IUser.ts";
-import type { ClientSession, Types } from "npm:mongoose";
+import type { ClientSession, Types } from "mongoose";
 
 export class UserRepository {
   index() {
@@ -55,5 +55,9 @@ export class UserRepository {
         session,
       },
     ).exec();
+  }
+
+  destroy(id: string) {
+    return User.model.findByIdAndDelete(id).select("-password").exec();
   }
 }

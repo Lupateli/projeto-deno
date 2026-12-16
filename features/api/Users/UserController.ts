@@ -1,6 +1,5 @@
-
 import { getUpdateUserErrors, validateUpdateUser } from "./UserRules.ts";
-import { Types } from "npm:mongoose";
+import { Types } from "mongoose";
 
 interface IUserIndexService {
   exec(): Promise<unknown>;

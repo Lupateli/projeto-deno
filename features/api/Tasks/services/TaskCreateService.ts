@@ -1,7 +1,7 @@
 import { TaskRepository } from "../../../../models/MyDatabaseDB/Task/TaskRepository.ts";
 import { UserRepository } from "../../../../models/MyDatabaseDB/User/UserRepository.ts";
-import type { HydratedDocument, Types } from "npm:mongoose";
-import mongoose from "npm:mongoose";
+import type { HydratedDocument, Types } from "mongoose";
+import mongoose from "mongoose";
 import type { ITask } from "../../../../models/MyDatabaseDB/Task/ITask.ts";
 
 export class TaskCreateService {

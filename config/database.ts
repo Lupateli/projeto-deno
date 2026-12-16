@@ -1,4 +1,4 @@
-import mongoose from "npm:mongoose";
+import mongoose from "mongoose";
 
 export async function connectDatabase(): Promise<void> {
   const uri = Deno.env.get("MONGODB_URI");

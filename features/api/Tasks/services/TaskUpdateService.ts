@@ -1,12 +1,14 @@
 import { TaskRepository } from "../../../../models/MyDatabaseDB/Task/TaskRepository.ts";
 import type { ITask } from "../../../../models/MyDatabaseDB/Task/ITask.ts";
-import type { Types } from "npm:mongoose";
+import type { Types } from "mongoose";
 
 // Contrato do repositório utilizado pelo Service
 interface ITaskUpdateRepository {
-  show(id: string): Promise<ITask | null>;
-
-  update(id: string, data: Partial<ITask>): Promise<unknown>;
+  show(id: string, userId: string): Promise<ITask | null>;
+  update(
+    id: string,
+    data: Record<string, unknown>,
+  ): Promise<ITask | null>;
 }
 
 // Possíveis resultados da atualização
@@ -32,7 +34,7 @@ export class TaskUpdateService {
     },
   ): Promise<UpdateTaskResult> {
     // Busca a tarefa antes de atualizar
-    const task = await this.taskRepository.show(id);
+    const task = await this.taskRepository.show(id, userId);
 
     if (!task) {
       return { status: "not_found" };

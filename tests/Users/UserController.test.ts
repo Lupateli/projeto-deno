@@ -10,17 +10,17 @@ Deno.test("Deve listar usuários com sucesso", async () => {
   let receivedData: unknown;
 
   const fakeIndexService = {
-    exec: async () => {
+    exec: () => {
       serviceCalled = true;
 
-      return [
+      return Promise.resolve([
         {
           _id: userId,
           name: "Usuario Teste",
           email: "teste@email.com",
           active: true,
         },
-      ];
+      ]);
     },
   };
 
@@ -64,12 +64,12 @@ Deno.test("Deve listar usuários com sucesso", async () => {
   assertEquals(receivedMessage, "Usuários encontrados!");
   assertEquals(receivedData, [
     {
-        _id: userId,
-        name: "Usuario Teste",
-        email: "teste@email.com",
-        active: true,
+      _id: userId,
+      name: "Usuario Teste",
+      email: "teste@email.com",
+      active: true,
     },
-]);
+  ]);
 });
 
 // Deve tratar erro ao listar usuários
@@ -77,9 +77,7 @@ Deno.test("Deve tratar erro ao listar usuários", async () => {
   let receivedMessage = "";
 
   const fakeIndexService = {
-    exec: async () => {
-      throw new Error("Erro no serviço");
-    },
+    exec: () => Promise.reject(new Error("Erro no serviço")),
   };
 
   const fakeShowService = {
@@ -117,12 +115,8 @@ Deno.test("Deve tratar erro ao listar usuários", async () => {
     fakeResponse,
   );
 
-  assertEquals(
-    receivedMessage,
-    "Erro ao buscar usuários.",
-  );
+  assertEquals(receivedMessage, "Erro ao buscar usuários.");
 });
-
 
 // Deve buscar usuário por ID com sucesso
 Deno.test("Deve buscar usuário por ID com sucesso", async () => {
@@ -131,19 +125,19 @@ Deno.test("Deve buscar usuário por ID com sucesso", async () => {
   let receivedData: unknown;
 
   const fakeIndexService = {
-    exec: async () => [],
+    exec: () => Promise.resolve([]),
   };
 
   const fakeShowService = {
-    exec: async (id: string) => {
+    exec: (id: string) => {
       receivedId = id;
 
-      return {
+      return Promise.resolve({
         _id: userId,
         name: "Usuário Teste",
         email: "teste@email.com",
         active: true,
-      };
+      });
     },
   };
 
@@ -190,13 +184,13 @@ Deno.test("Deve rejeitar ID inválido no show", async () => {
   let receivedMessage = "";
 
   const fakeIndexService = {
-    exec: async () => [],
+    exec: () => Promise.resolve([]),
   };
 
   const fakeShowService = {
-    exec: async () => {
+    exec: () => {
       serviceCalled = true;
-      return null;
+      return Promise.resolve(null);
     },
   };
 
@@ -240,7 +234,7 @@ Deno.test("Deve retornar not_found quando usuário não existe", async () => {
   let receivedMessage = "";
 
   const fakeIndexService = {
-    exec: async () => [],
+    exec: () => Promise.resolve([]),
   };
 
   const fakeShowService = {
@@ -290,7 +284,7 @@ Deno.test("Deve atualizar usuário com sucesso", async () => {
   let receivedMessage = "";
 
   const fakeIndexService = {
-    exec: async () => [],
+    exec: () => Promise.resolve([]),
   };
 
   const fakeShowService = {
@@ -298,20 +292,24 @@ Deno.test("Deve atualizar usuário com sucesso", async () => {
   };
 
   const fakeUpdateService = {
-    exec: () => Promise.resolve(id: string, userId: string, data: {
-      name?: string;
-      email?: string;
-      password?: string;
-    }) => {
+    exec: (
+      id: string,
+      userId: string,
+      data: {
+        name?: string;
+        email?: string;
+        password?: string;
+      },
+    ) => {
       serviceCalled = true;
       receivedId = id;
       receivedUserId = userId;
       receivedData = data;
 
-      return {
+      return Promise.resolve({
         status: "success" as const,
         user: { _id: userId, name: "Novo Nome" },
-      };
+      });
     },
   };
 
@@ -358,13 +356,13 @@ Deno.test("Deve rejeitar ID inválido no update", async () => {
   let serviceCalled = false;
   let receivedMessage = "";
 
-  const fakeIndexService = { exec: async () => [] };
-  const fakeShowService = { exec: async () => null };
+  const fakeIndexService = { exec: () => Promise.resolve([]) };
+  const fakeShowService = { exec: () => Promise.resolve(null) };
 
   const fakeUpdateService = {
-    exec: async () => {
+    exec: () => {
       serviceCalled = true;
-      return { status: "not_found" as const };
+      return Promise.resolve({ status: "not_found" as const });
     },
   };
 
@@ -409,13 +407,13 @@ Deno.test("Deve rejeitar dados inválidos no update", async () => {
   let receivedMessage = "";
   let receivedErrors: unknown;
 
-  const fakeIndexService = { exec: async () => [] };
-  const fakeShowService = { exec: async () => null };
+  const fakeIndexService = { exec: () => Promise.resolve([]) };
+  const fakeShowService = { exec: () => Promise.resolve(null) };
 
   const fakeUpdateService = {
-    exec: async () => {
+    exec: () => {
       serviceCalled = true;
-      return { status: "not_found" as const };
+      return Promise.resolve({ status: "not_found" as const });
     },
   };
 
@@ -461,13 +459,13 @@ Deno.test("Deve rejeitar atualização sem usuário autenticado", async () => {
   let serviceCalled = false;
   let receivedMessage = "";
 
-  const fakeIndexService = { exec: async () => [] };
-  const fakeShowService = { exec: async () => null };
+  const fakeIndexService = { exec: () => Promise.resolve([]) };
+  const fakeShowService = { exec: () => Promise.resolve(null) };
 
   const fakeUpdateService = {
-    exec: async () => {
+    exec: () => {
       serviceCalled = true;
-      return { status: "not_found" as const };
+      return Promise.resolve({ status: "not_found" as const });
     },
   };
 
@@ -509,8 +507,8 @@ Deno.test("Deve rejeitar atualização sem usuário autenticado", async () => {
 Deno.test("Deve tratar usuário não encontrado no update", async () => {
   let receivedMessage = "";
 
-  const fakeIndexService = { exec: async () => [] };
-  const fakeShowService = { exec: async () => null };
+  const fakeIndexService = { exec: () => Promise.resolve([]) };
+  const fakeShowService = { exec: () => Promise.resolve(null) };
 
   const fakeUpdateService = {
     exec: () => Promise.resolve({ status: "not_found" as const }),
@@ -554,8 +552,8 @@ Deno.test("Deve tratar usuário não encontrado no update", async () => {
 Deno.test("Deve tratar e-mail já cadastrado no update", async () => {
   let receivedMessage = "";
 
-  const fakeIndexService = { exec: async () => [] };
-  const fakeShowService = { exec: async () => null };
+  const fakeIndexService = { exec: () => Promise.resolve([]) };
+  const fakeShowService = { exec: () => Promise.resolve(null) };
 
   const fakeUpdateService = {
     exec: () => Promise.resolve({ status: "email_already_exists" as const }),
@@ -599,8 +597,8 @@ Deno.test("Deve tratar e-mail já cadastrado no update", async () => {
 Deno.test("Deve rejeitar atualização de outro usuário", async () => {
   let receivedMessage = "";
 
-  const fakeIndexService = { exec: async () => [] };
-  const fakeShowService = { exec: async () => null };
+  const fakeIndexService = { exec: () => Promise.resolve([]) };
+  const fakeShowService = { exec: () => Promise.resolve(null) };
 
   const fakeUpdateService = {
     exec: () => Promise.resolve({ status: "forbidden" as const }),
@@ -647,13 +645,11 @@ Deno.test("Deve rejeitar atualização de outro usuário", async () => {
 Deno.test("Deve tratar erro interno no update", async () => {
   let receivedMessage = "";
 
-  const fakeIndexService = { exec: async () => [] };
-  const fakeShowService = { exec: async () => null };
+  const fakeIndexService = { exec: () => Promise.resolve([]) };
+  const fakeShowService = { exec: () => Promise.resolve(null) };
 
   const fakeUpdateService = {
-    exec: async () => {
-      throw new Error("Erro no serviço");
-    },
+    exec: () => Promise.reject(new Error("Erro no serviço")),
   };
 
   const fakeDeleteService = {
@@ -690,7 +686,6 @@ Deno.test("Deve tratar erro interno no update", async () => {
   assertEquals(receivedMessage, "Erro ao atualizar usuário.");
 });
 
-
 // Deve excluir usuário com sucesso
 Deno.test("Deve excluir usuário com sucesso", async () => {
   let serviceCalled = false;
@@ -698,22 +693,23 @@ Deno.test("Deve excluir usuário com sucesso", async () => {
   let receivedUserId = "";
   let receivedMessage = "";
 
-  const fakeIndexService = { exec: async () => [] };
-  const fakeShowService = { exec: async () => null };
+  const fakeIndexService = { exec: () => Promise.resolve([]) };
+  const fakeShowService = { exec: () => Promise.resolve(null) };
+
   const fakeUpdateService = {
     exec: () => Promise.resolve({ status: "not_found" as const }),
   };
 
   const fakeDeleteService = {
-    exec: async (id: string, userId: string) => {
+    exec: (id: string, authenticatedUserId: string) => {
       serviceCalled = true;
       receivedId = id;
-      receivedUserId = userId;
+      receivedUserId = authenticatedUserId;
 
-      return {
+      return Promise.resolve({
         status: "success" as const,
         user: { _id: id, name: "Usuário Teste" },
-      };
+      });
     },
   };
 
@@ -755,16 +751,17 @@ Deno.test("Deve rejeitar ID inválido no destroy", async () => {
   let serviceCalled = false;
   let receivedMessage = "";
 
-  const fakeIndexService = { exec: async () => [] };
-  const fakeShowService = { exec: async () => null };
+  const fakeIndexService = { exec: () => Promise.resolve([]) };
+  const fakeShowService = { exec: () => Promise.resolve(null) };
+
   const fakeUpdateService = {
     exec: () => Promise.resolve({ status: "not_found" as const }),
   };
 
   const fakeDeleteService = {
-    exec: async () => {
+    exec: () => {
       serviceCalled = true;
-      return { status: "not_found" as const };
+      return Promise.resolve({ status: "not_found" as const });
     },
   };
 
@@ -804,16 +801,17 @@ Deno.test("Deve rejeitar exclusão sem usuário autenticado", async () => {
   let serviceCalled = false;
   let receivedMessage = "";
 
-  const fakeIndexService = { exec: async () => [] };
-  const fakeShowService = { exec: async () => null };
+  const fakeIndexService = { exec: () => Promise.resolve([]) };
+  const fakeShowService = { exec: () => Promise.resolve(null) };
+
   const fakeUpdateService = {
     exec: () => Promise.resolve({ status: "not_found" as const }),
   };
 
   const fakeDeleteService = {
-    exec: async () => {
+    exec: () => {
       serviceCalled = true;
-      return { status: "not_found" as const };
+      return Promise.resolve({ status: "not_found" as const });
     },
   };
 
@@ -851,8 +849,9 @@ Deno.test("Deve rejeitar exclusão sem usuário autenticado", async () => {
 Deno.test("Deve tratar usuário não encontrado no destroy", async () => {
   let receivedMessage = "";
 
-  const fakeIndexService = { exec: async () => [] };
-  const fakeShowService = { exec: async () => null };
+  const fakeIndexService = { exec: () => Promise.resolve([]) };
+  const fakeShowService = { exec: () => Promise.resolve(null) };
+
   const fakeUpdateService = {
     exec: () => Promise.resolve({ status: "not_found" as const }),
   };
@@ -895,8 +894,9 @@ Deno.test("Deve tratar usuário não encontrado no destroy", async () => {
 Deno.test("Deve rejeitar exclusão de outro usuário", async () => {
   let receivedMessage = "";
 
-  const fakeIndexService = { exec: async () => [] };
-  const fakeShowService = { exec: async () => null };
+  const fakeIndexService = { exec: () => Promise.resolve([]) };
+  const fakeShowService = { exec: () => Promise.resolve(null) };
+
   const fakeUpdateService = {
     exec: () => Promise.resolve({ status: "not_found" as const }),
   };
@@ -942,16 +942,15 @@ Deno.test("Deve rejeitar exclusão de outro usuário", async () => {
 Deno.test("Deve tratar erro interno no destroy", async () => {
   let receivedMessage = "";
 
-  const fakeIndexService = { exec: async () => [] };
-  const fakeShowService = { exec: async () => null };
+  const fakeIndexService = { exec: () => Promise.resolve([]) };
+  const fakeShowService = { exec: () => Promise.resolve(null) };
+
   const fakeUpdateService = {
     exec: () => Promise.resolve({ status: "not_found" as const }),
   };
 
   const fakeDeleteService = {
-    exec: async () => {
-      throw new Error("Erro no serviço");
-    },
+    exec: () => Promise.reject(new Error("Erro no serviço")),
   };
 
   const fakeResponse = {
@@ -984,19 +983,16 @@ Deno.test("Deve tratar erro interno no destroy", async () => {
   assertEquals(receivedMessage, "Erro ao excluir usuário.");
 });
 
-
 // Deve tratar erro interno ao buscar usuário por ID
 Deno.test("Deve tratar erro interno ao buscar usuário por ID", async () => {
   let receivedMessage = "";
 
   const fakeIndexService = {
-    exec: async () => [],
+    exec: () => Promise.resolve([]),
   };
 
   const fakeShowService = {
-    exec: async () => {
-      throw new Error("Erro no serviço");
-    },
+    exec: () => Promise.reject(new Error("Erro no serviço")),
   };
 
   const fakeUpdateService = {
@@ -1033,7 +1029,6 @@ Deno.test("Deve tratar erro interno ao buscar usuário por ID", async () => {
   assertEquals(receivedMessage, "Erro ao buscar usuário.");
 });
 
-
 // Deve encaminhar e-mail e senha corretamente ao serviço de atualização
 Deno.test("Deve encaminhar e-mail e senha corretamente ao serviço de atualização", async () => {
   let serviceCalled = false;
@@ -1042,7 +1037,7 @@ Deno.test("Deve encaminhar e-mail e senha corretamente ao serviço de atualizaç
   let receivedResponseData: unknown;
 
   const fakeIndexService = {
-    exec: async () => [],
+    exec: () => Promise.resolve([]),
   };
 
   const fakeShowService = {
@@ -1050,9 +1045,9 @@ Deno.test("Deve encaminhar e-mail e senha corretamente ao serviço de atualizaç
   };
 
   const fakeUpdateService = {
-    exec: async (
+    exec: (
       id: string,
-      authenticatedUserId: string,
+      _authenticatedUserId: string,
       data: {
         name?: string;
         email?: string;
@@ -1062,14 +1057,14 @@ Deno.test("Deve encaminhar e-mail e senha corretamente ao serviço de atualizaç
       serviceCalled = true;
       receivedData = data;
 
-      return {
+      return Promise.resolve({
         status: "success" as const,
         user: {
           _id: id,
           name: "Usuário Teste",
           email: "novo@email.com",
         },
-      };
+      });
     },
   };
 
@@ -1121,14 +1116,13 @@ Deno.test("Deve encaminhar e-mail e senha corretamente ao serviço de atualizaç
   });
 });
 
-
 // Deve retornar os dados do usuário após a exclusão
 Deno.test("Deve retornar os dados do usuário após a exclusão", async () => {
   let receivedMessage = "";
   let receivedData: unknown;
 
   const fakeIndexService = {
-    exec: async () => [],
+    exec: () => Promise.resolve([]),
   };
 
   const fakeShowService = {
@@ -1140,15 +1134,15 @@ Deno.test("Deve retornar os dados do usuário após a exclusão", async () => {
   };
 
   const fakeDeleteService = {
-    exec: async (id: string, authenticatedUserId: string) => {
-      return {
+    exec: (id: string, _authenticatedUserId: string) => {
+      return Promise.resolve({
         status: "success" as const,
         user: {
           _id: id,
           name: "Usuário Teste",
           email: "teste@email.com",
         },
-      };
+      });
     },
   };
 

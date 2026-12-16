@@ -1,12 +1,13 @@
-import express from "npm:express";
-import morgan from "npm:morgan";
-import responser from "npm:responser";
-import cors from "npm:cors";
-import type { RequestHandler } from "npm:express";
+import express from "express";
+import morgan from "morgan";
+import responser from "responser";
+import cors from "cors";
+import type { RequestHandler } from "express";
 
 import { connectDatabase } from "./config/database.ts";
 import { TaskRouter } from "./features/api/Tasks/TaskRouter.ts";
 import { AuthRouter } from "./features/auth/Auth/AuthRouter.ts";
+import { UserRouter } from "./features/api/Users/UserRouter.ts";
 
 const app = express();
 const responserMiddleware = (responser as unknown as {
@@ -15,6 +16,11 @@ const responserMiddleware = (responser as unknown as {
 
 // Middlewares
 app.use(morgan("dev"));
+// app.use(cors({
+//   origin: "http://localhost:5173",
+//   methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+//   allowedHeaders: ["Content-Type", "Authorization"],
+// }));
 app.use(cors());
 app.use(express.json());
 app.use(responserMiddleware);
@@ -22,6 +28,7 @@ app.use(responserMiddleware);
 // Rotas
 app.use(TaskRouter);
 app.use("/auth", AuthRouter);
+app.use(UserRouter);
 
 // Inicialização
 await connectDatabase();

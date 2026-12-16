@@ -1,15 +1,38 @@
 import { Task } from "./Task.ts";
 import type { ITask } from "./ITask.ts";
-import type { ClientSession } from "npm:mongoose";
+import type { ClientSession } from "mongoose";
 
 export class TaskRepository {
-  index() {
-    // retorna todas as tasks ordenadas pela data de criação, do mais recente para o mais antigo.
-    return Task.model.find().sort({ createdAt: -1 }).exec();
+  index(userId: string) {
+    return Task.model.find({
+      $or: [
+        { owner: userId },
+        { responsible: userId },
+        { contributors: userId },
+      ],
+    }).sort({ createdAt: -1 }).exec();
   }
 
-  show(id: string) {
-    return Task.model.findById(id).exec();
+  show(id: string, userId: string) {
+    return Task.model.findOne({
+      _id: id,
+      $or: [
+        { owner: userId },
+        { responsible: userId },
+        { contributors: userId },
+      ],
+    }).exec();
+  }
+
+  showForUser(id: string, userId: string) {
+    return Task.model.findOne({
+      _id: id,
+      $or: [
+        { owner: userId },
+        { responsible: userId },
+        { contributors: userId },
+      ],
+    }).exec();
   }
 
   async create(data: ITask, session?: ClientSession) {

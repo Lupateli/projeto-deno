@@ -1,0 +1,100 @@
+Requisitos Funcionais
+Conexão com Banco de Dados
+
+A aplicação deve estar conectada a uma instância MongoDB.
+
+Configuração de conexão parametrizável via variáveis de ambiente (.env).
+
+CRUD Completo
+
+Implementar operações de Create, Read, Update e Delete para a entidade escolhida.
+
+Garantir validações adequadas em cada operação.
+
+Autenticação e Autorização
+
+A API deve consumir a si mesma utilizando algum tipo de autenticação.
+
+Implementar JWT (JSON Web Token) para autorização.
+
+Usar Bearer Token como requisito mínimo nos headers de requisições.
+
+O token JWT deve ser configurado no Postman de forma reutilizável para facilitar testes subsequentes sem precisar reautenticar manualmente a cada requisição.
+
+Transações / Sessões
+
+Implementar pelo menos uma operação atômica usando session/transaction no MongoDB.
+
+Exemplo: criar uma entidade que obrigatoriamente gera outra dependência em paralelo.
+
+Testes Automatizados
+
+Utilizar Deno.test para cobrir todos os controllers (endpoints).
+
+Testes devem contemplar:
+
+Respostas positivas (sucesso).
+
+Respostas negativas (falhas de validação, autenticação, autorização, etc.).
+
+Seguir os padrões definidos na documentação de testes da AGX.
+
+Requisitos Não Funcionais
+Pacotes Obrigatórios
+
+responser → padronização de respostas.
+
+request-check → validação de payloads.
+
+morgan → log das requisições.
+
+isness → comparação de valores.
+
+throwlhos → lançamento de erros no padrão responser.
+
+Documentação e Boas Práticas
+
+Utilizar padrões de código definidos pela AGX.
+
+Disponibilizar documentação mínima da API com:
+
+README contendo instruções de execução.
+
+Listagem de endpoints e exemplos de uso.
+
+Instruções para rodar os testes.
+
+A documentação da API deve ser publicada (ex: Postman Docs, Swagger ou outro formato público).
+
+Código versionado em GitHub (repositório pessoal).
+
+Logs e Erros
+
+Todas as requisições devem ser logadas via morgan.
+
+Os erros devem seguir o padrão definido pelo responser e throwlhos.
+
+CORS (trilha Full stack)
+
+CORS (Cross-Origin Resource Sharing) é o mecanismo do navegador que define quais origens — a combinação de protocolo, domínio e porta — podem chamar a sua API a partir de uma página web. A API declara as origens, os métodos e os cabeçalhos que aceita nos cabeçalhos de resposta Access-Control-Allow-*.
+
+Quem vai fazer o Projeto Front integração Deno configura na API a origem do front e o cabeçalho Authorization (no Express, o pacote cors). Referência: CORS na MDN.
+
+Critérios de Aceitação
+CRUD funcional para a entidade escolhida.
+
+Autenticação JWT implementada corretamente (incluindo refresh token opcional).
+
+Pelo menos 1 endpoint protegido que exige autenticação.
+
+Pelo menos 1 operação atômica usando transação no MongoDB.
+
+Testes cobrindo 100% dos endpoints (positivos e negativos).
+
+Uso comprovado de todos os pacotes obrigatórios.
+
+Token JWT reutilizável configurado no Postman.
+
+Documentação da API publicada.
+
+Documentação mínima no repositório (README com setup, endpoints e exemplos).

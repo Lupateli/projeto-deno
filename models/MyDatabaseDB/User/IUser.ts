@@ -1,5 +1,5 @@
 // Interface do user
-import type { Types } from "npm:mongoose";
+import type { Types } from "mongoose";
 
 //Define o formato que um objeto Task deve ter para o TypeScript.
 export interface IUser {

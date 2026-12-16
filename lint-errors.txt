@@ -1,0 +1,2762 @@
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\features\auth\Auth\AuthRouter.ts[0m[0m[33m:1:24[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport { Router } from "npm:express";
+ [0m[38;5;12m | [0m                       [0m[1m[31m^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\features\auth\Auth\AuthRouter.ts[0m[0m[33m:1:24[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport { Router } from "npm:express";
+ [0m[38;5;12m | [0m                       [0m[1m[31m^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\config\database.ts[0m[0m[33m:1:22[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport mongoose from "npm:mongoose";
+ [0m[38;5;12m | [0m                     [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\config\database.ts[0m[0m[33m:1:22[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport mongoose from "npm:mongoose";
+ [0m[38;5;12m | [0m                     [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\features\auth\middleware\AuthMiddleware.ts[0m[0m[33m:1:54[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport type { NextFunction, Request, Response } from "npm:express";
+ [0m[38;5;12m | [0m                                                     [0m[1m[31m^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\features\auth\middleware\AuthMiddleware.ts[0m[0m[33m:1:54[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport type { NextFunction, Request, Response } from "npm:express";
+ [0m[38;5;12m | [0m                                                     [0m[1m[31m^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\features\api\Tasks\TaskRouter.ts[0m[0m[33m:1:24[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport { Router } from "npm:express";
+ [0m[38;5;12m | [0m                       [0m[1m[31m^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\features\api\Tasks\TaskRouter.ts[0m[0m[33m:1:24[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport { Router } from "npm:express";
+ [0m[38;5;12m | [0m                       [0m[1m[31m^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\features\api\Users\UserRoutes.ts[0m[0m[33m:1:24[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport { Router } from "npm:express";
+ [0m[38;5;12m | [0m                       [0m[1m[31m^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\features\api\Users\UserRoutes.ts[0m[0m[33m:1:24[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport { Router } from "npm:express";
+ [0m[38;5;12m | [0m                       [0m[1m[31m^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\main.ts[0m[0m[33m:1:21[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport express from "npm:express";
+ [0m[38;5;12m | [0m                    [0m[1m[31m^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\main.ts[0m[0m[33m:1:21[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport express from "npm:express";
+ [0m[38;5;12m | [0m                    [0m[1m[31m^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\main.ts[0m[0m[33m:2:20[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m2 | [0mimport morgan from "npm:morgan";
+ [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\main.ts[0m[0m[33m:2:20[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m2 | [0mimport morgan from "npm:morgan";
+ [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\main.ts[0m[0m[33m:3:23[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m3 | [0mimport responser from "npm:responser";
+ [0m[38;5;12m | [0m                      [0m[1m[31m^^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\main.ts[0m[0m[33m:3:23[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m3 | [0mimport responser from "npm:responser";
+ [0m[38;5;12m | [0m                      [0m[1m[31m^^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\main.ts[0m[0m[33m:4:18[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m4 | [0mimport cors from "npm:cors";
+ [0m[38;5;12m | [0m                 [0m[1m[31m^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\main.ts[0m[0m[33m:4:18[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m4 | [0mimport cors from "npm:cors";
+ [0m[38;5;12m | [0m                 [0m[1m[31m^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\main.ts[0m[0m[33m:5:37[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m5 | [0mimport type { RequestHandler } from "npm:express";
+ [0m[38;5;12m | [0m                                    [0m[1m[31m^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\main.ts[0m[0m[33m:5:37[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m5 | [0mimport type { RequestHandler } from "npm:express";
+ [0m[38;5;12m | [0m                                    [0m[1m[31m^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\models\MyDatabaseDB\Task\Task.ts[0m[0m[33m:1:46[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport mongoose, { type Model, Schema } from "npm:mongoose";
+ [0m[38;5;12m | [0m                                             [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\models\MyDatabaseDB\Task\Task.ts[0m[0m[33m:1:46[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport mongoose, { type Model, Schema } from "npm:mongoose";
+ [0m[38;5;12m | [0m                                             [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\models\MyDatabaseDB\User\UserRepository.ts[0m[0m[33m:3:43[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m3 | [0mimport type { ClientSession, Types } from "npm:mongoose";
+ [0m[38;5;12m | [0m                                          [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\models\MyDatabaseDB\User\UserRepository.ts[0m[0m[33m:3:43[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m3 | [0mimport type { ClientSession, Types } from "npm:mongoose";
+ [0m[38;5;12m | [0m                                          [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\models\MyDatabaseDB\User\User.ts[0m[0m[33m:1:46[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport mongoose, { type Model, Schema } from "npm:mongoose";
+ [0m[38;5;12m | [0m                                             [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\models\MyDatabaseDB\User\User.ts[0m[0m[33m:1:46[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport mongoose, { type Model, Schema } from "npm:mongoose";
+ [0m[38;5;12m | [0m                                             [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\models\MyDatabaseDB\Task\ITask.ts[0m[0m[33m:2:28[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m2 | [0mimport type { Types } from "npm:mongoose";
+ [0m[38;5;12m | [0m                           [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\models\MyDatabaseDB\Task\ITask.ts[0m[0m[33m:2:28[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m2 | [0mimport type { Types } from "npm:mongoose";
+ [0m[38;5;12m | [0m                           [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\models\MyDatabaseDB\User\IUser.ts[0m[0m[33m:2:28[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m2 | [0mimport type { Types } from "npm:mongoose";
+ [0m[38;5;12m | [0m                           [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\models\MyDatabaseDB\User\IUser.ts[0m[0m[33m:2:28[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m2 | [0mimport type { Types } from "npm:mongoose";
+ [0m[38;5;12m | [0m                           [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\models\MyDatabaseDB\Task\TaskRepository.ts[0m[0m[33m:3:36[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m3 | [0mimport type { ClientSession } from "npm:mongoose";
+ [0m[38;5;12m | [0m                                   [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\models\MyDatabaseDB\Task\TaskRepository.ts[0m[0m[33m:3:36[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m3 | [0mimport type { ClientSession } from "npm:mongoose";
+ [0m[38;5;12m | [0m                                   [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\features\api\Tasks\services\TaskCreateService.ts[0m[0m[33m:3:46[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m3 | [0mimport type { HydratedDocument, Types } from "npm:mongoose";
+ [0m[38;5;12m | [0m                                             [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\features\api\Tasks\services\TaskCreateService.ts[0m[0m[33m:3:46[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m3 | [0mimport type { HydratedDocument, Types } from "npm:mongoose";
+ [0m[38;5;12m | [0m                                             [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\features\api\Tasks\services\TaskCreateService.ts[0m[0m[33m:4:22[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m4 | [0mimport mongoose from "npm:mongoose";
+ [0m[38;5;12m | [0m                     [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\features\api\Tasks\services\TaskCreateService.ts[0m[0m[33m:4:22[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m4 | [0mimport mongoose from "npm:mongoose";
+ [0m[38;5;12m | [0m                     [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\features\api\Tasks\services\TaskUpdateService.ts[0m[0m[33m:3:28[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m3 | [0mimport type { Types } from "npm:mongoose";
+ [0m[38;5;12m | [0m                           [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\features\api\Tasks\services\TaskUpdateService.ts[0m[0m[33m:3:28[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m3 | [0mimport type { Types } from "npm:mongoose";
+ [0m[38;5;12m | [0m                           [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\features\auth\Auth\services\TokenService.ts[0m[0m[33m:1:36[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport { jwtVerify, SignJWT } from "npm:jose";
+ [0m[38;5;12m | [0m                                   [0m[1m[31m^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\features\auth\Auth\services\TokenService.ts[0m[0m[33m:1:36[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport { jwtVerify, SignJWT } from "npm:jose";
+ [0m[38;5;12m | [0m                                   [0m[1m[31m^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\features\api\Tasks\TaskRules.ts[0m[0m[33m:1:22[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport mongoose from "npm:mongoose";
+ [0m[38;5;12m | [0m                     [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\features\api\Tasks\TaskRules.ts[0m[0m[33m:1:22[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport mongoose from "npm:mongoose";
+ [0m[38;5;12m | [0m                     [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\features\api\Users\UserController.ts[0m[0m[33m:2:23[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m2 | [0mimport { Types } from "npm:mongoose";
+ [0m[38;5;12m | [0m                      [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\features\api\Users\UserController.ts[0m[0m[33m:2:23[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m2 | [0mimport { Types } from "npm:mongoose";
+ [0m[38;5;12m | [0m                      [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskDeleteService.test.ts[0m[0m[33m:2:23[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m2 | [0mimport { Types } from "npm:mongoose";
+ [0m[38;5;12m | [0m                      [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskDeleteService.test.ts[0m[0m[33m:2:23[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m2 | [0mimport { Types } from "npm:mongoose";
+ [0m[38;5;12m | [0m                      [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskDeleteService.test.ts[0m[0m[33m:22:11[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m22 | [0m    show: async () => fakeTask,
+  [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskDeleteService.test.ts[0m[0m[33m:24:14[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m24 | [0m    destroy: async () => {
+  [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskDeleteService.test.ts[0m[0m[33m:58:11[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m58 | [0m    show: async () => fakeTask,
+  [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskDeleteService.test.ts[0m[0m[33m:60:14[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m60 | [0m    destroy: async () => {
+  [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskDeleteService.test.ts[0m[0m[33m:94:11[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m94 | [0m    show: async () => fakeTask,
+  [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskDeleteService.test.ts[0m[0m[33m:96:14[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m96 | [0m    destroy: async () => {
+  [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskDeleteService.test.ts[0m[0m[33m:130:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m130 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskDeleteService.test.ts[0m[0m[33m:132:14[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m132 | [0m    destroy: async () => {
+   [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskDeleteService.test.ts[0m[0m[33m:166:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m166 | [0m    show: async () => null,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskDeleteService.test.ts[0m[0m[33m:168:14[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m168 | [0m    destroy: async () => {
+   [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskDeleteService.test.ts[0m[0m[33m:202:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m202 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskDeleteService.test.ts[0m[0m[33m:204:14[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m204 | [0m    destroy: async () => {
+   [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:1:23[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport { Types } from "npm:mongoose";
+ [0m[38;5;12m | [0m                      [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:1:23[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m1 | [0mimport { Types } from "npm:mongoose";
+ [0m[38;5;12m | [0m                      [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:19:11[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m19 | [0m    hash: async (password: string) => `hashed_${password}`,
+  [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:20:14[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m20 | [0m    compare: async () => true,
+  [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:27:11[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m27 | [0m    show: async () => fakeUser,
+  [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:28:18[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m28 | [0m    findByEmail: async () => null,
+  [0m[38;5;12m | [0m                 [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:29:13[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m29 | [0m    update: async (_id: string, data: Record<string, unknown>) => {
+  [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:60:11[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m60 | [0m    hash: async (password: string) => `hashed_${password}`,
+  [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:61:14[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m61 | [0m    compare: async () => true,
+  [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:68:11[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m68 | [0m    show: async () => fakeUser,
+  [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:69:18[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m69 | [0m    findByEmail: async () => null,
+  [0m[38;5;12m | [0m                 [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:70:13[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m70 | [0m    update: async (_id: string, data: Record<string, unknown>) => {
+  [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:101:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m101 | [0m    hash: async (password: string) => `hashed_${password}`,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:102:14[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m102 | [0m    compare: async () => true,
+   [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:108:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m108 | [0m    show: async () => fakeUser,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:109:18[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m109 | [0m    findByEmail: async () => ({
+   [0m[38;5;12m | [0m                 [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:113:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m113 | [0m    update: async () => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:141:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m141 | [0m    hash: async (password: string) => `hashed_${password}`,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:142:14[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m142 | [0m    compare: async () => true,
+   [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:148:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m148 | [0m    show: async () => fakeUser,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:149:18[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m149 | [0m    findByEmail: async () => fakeUser,
+   [0m[38;5;12m | [0m                 [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:150:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m150 | [0m    update: async () => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:171:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m171 | [0m    show: async () => {
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:175:18[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m175 | [0m    findByEmail: async () => {
+   [0m[38;5;12m | [0m                 [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:179:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m179 | [0m    update: async () => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:186:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m186 | [0m    hash: async (password: string) => `hashed_${password}`,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:187:14[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m187 | [0m    compare: async () => true,
+   [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:208:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m208 | [0m    show: async () => null,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:209:18[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m209 | [0m    findByEmail: async () => {
+   [0m[38;5;12m | [0m                 [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:213:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m213 | [0m    update: async () => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:220:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m220 | [0m    hash: async (password: string) => `hashed_${password}`,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:221:14[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m221 | [0m    compare: async () => true,
+   [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:249:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m249 | [0m    show: async () => fakeUser,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:250:18[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m250 | [0m    findByEmail: async () => null,
+   [0m[38;5;12m | [0m                 [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:251:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m251 | [0m    update: async () => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:258:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m258 | [0m    hash: async (password: string) => `hashed_${password}`,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:259:14[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m259 | [0m    compare: async () => true,
+   [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:284:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m284 | [0m    show: async () => fakeUser,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:285:18[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m285 | [0m    findByEmail: async () => null,
+   [0m[38;5;12m | [0m                 [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:286:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m286 | [0m    update: async () => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:293:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m293 | [0m    hash: async (password: string) => `hashed_${password}`,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:294:14[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m294 | [0m    compare: async () => true,
+   [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:321:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m321 | [0m    show: async () => fakeUser,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:322:18[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m322 | [0m    findByEmail: async () => null,
+   [0m[38;5;12m | [0m                 [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:323:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m323 | [0m    update: async () => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:330:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m330 | [0m    hash: async (password: string) => `hashed_${password}`,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:331:14[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m331 | [0m    compare: async () => true,
+   [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:358:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m358 | [0m    show: async () => fakeUser,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:359:18[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m359 | [0m    findByEmail: async () => null,
+   [0m[38;5;12m | [0m                 [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:360:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m360 | [0m    update: async () => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:367:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m367 | [0m    hash: async (password: string) => `hashed_${password}`,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:368:14[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m368 | [0m    compare: async () => true,
+   [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:395:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m395 | [0m    show: async () => fakeUser,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:396:18[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m396 | [0m    findByEmail: async () => null,
+   [0m[38;5;12m | [0m                 [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:397:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m397 | [0m    update: async () => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:404:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m404 | [0m    hash: async (password: string) => `hashed_${password}`,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:405:14[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m405 | [0m    compare: async () => true,
+   [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:433:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m433 | [0m    hash: async (password: string) => `hashed_${password}`,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:434:14[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m434 | [0m    compare: async () => true,
+   [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:440:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m440 | [0m    show: async () => fakeUser,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:441:18[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m441 | [0m    findByEmail: async () => null,
+   [0m[38;5;12m | [0m                 [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:442:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m442 | [0m    update: async (_id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:473:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m473 | [0m    hash: async (password: string) => `hashed_${password}`,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:474:14[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m474 | [0m    compare: async () => true,
+   [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:480:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m480 | [0m    show: async () => fakeUser,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:481:18[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m481 | [0m    findByEmail: async () => null,
+   [0m[38;5;12m | [0m                 [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:482:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m482 | [0m    update: async () => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-explicit-any][0m: [0m[1m`any` type is not allowed[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:510:27[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m510 | [0m  let receivedUpdateData: any = {};
+   [0m[38;5;12m | [0m                          [0m[1m[31m^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Use a specific type other than `any`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-explicit-any
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:513:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m513 | [0m    show: async () => fakeUser,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:515:18[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m515 | [0m    findByEmail: async () => null,
+   [0m[38;5;12m | [0m                 [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:517:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m517 | [0m    update: async (_id: string, data: any) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-explicit-any][0m: [0m[1m`any` type is not allowed[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:517:39[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m517 | [0m    update: async (_id: string, data: any) => {
+   [0m[38;5;12m | [0m                                      [0m[1m[31m^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Use a specific type other than `any`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-explicit-any
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:528:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m528 | [0m    hash: async (password: string) => {
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:533:14[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m533 | [0m    compare: async () => false,
+   [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:573:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m573 | [0m    show: async () => fakeUser,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:574:18[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m574 | [0m    findByEmail: async () => null,
+   [0m[38;5;12m | [0m                 [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:576:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m576 | [0m    update: async (_id: string, data: any) => ({
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-explicit-any][0m: [0m[1m`any` type is not allowed[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:576:39[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m576 | [0m    update: async (_id: string, data: any) => ({
+   [0m[38;5;12m | [0m                                      [0m[1m[31m^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Use a specific type other than `any`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-explicit-any
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:583:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m583 | [0m    hash: async (_password: string) => {
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:588:14[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m588 | [0m    compare: async () => false,
+   [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:617:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m617 | [0m    show: async () => fakeUser,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:618:18[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m618 | [0m    findByEmail: async () => null,
+   [0m[38;5;12m | [0m                 [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:619:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m619 | [0m    update: async () => fakeUser,
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:623:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m623 | [0m    hash: async (_password: string) => {
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:627:14[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m627 | [0m    compare: async () => false,
+   [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:648:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m648 | [0m    show: async () => {
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:653:18[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m653 | [0m    findByEmail: async () => null,
+   [0m[38;5;12m | [0m                 [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:655:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m655 | [0m    update: async () => null,
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:659:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m659 | [0m    hash: async (_password: string) => {
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserUpdateService.test.ts[0m[0m[33m:664:14[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m664 | [0m    compare: async () => false,
+   [0m[38;5;12m | [0m             [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-import-prefix][0m: [0m[1mInline 'npm:', 'jsr:' or 'https:' dependency not allowed[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:2:23[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m2 | [0mimport { Types } from "npm:mongoose";
+ [0m[38;5;12m | [0m                      [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add it as a dependency in a deno.json or package.json instead and reference it here via its bare specifier
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-import-prefix
+
+
+[0m[1m[31merror[no-unversioned-import][0m: [0m[1mMissing version in specifier[0m
+ [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:2:23[0m
+ [0m[38;5;12m | [0m
+[0m[38;5;12m2 | [0mimport { Types } from "npm:mongoose";
+ [0m[38;5;12m | [0m                      [0m[1m[31m^^^^^^^^^^^^^^[0m
+  [0m[38;5;12m=[0m [0m[1mhint[0m: Add a version requirement after the package name
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unversioned-import
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:22:11[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m22 | [0m    show: async () => fakeTask,
+  [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:24:13[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m24 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+  [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:24:20[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m24 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+  [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:62:11[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m62 | [0m    show: async () => fakeTask,
+  [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:64:13[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m64 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+  [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:64:20[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m64 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+  [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:102:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m102 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:104:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m104 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:104:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m104 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:142:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m142 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:144:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m144 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:144:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m144 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:182:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m182 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:184:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m184 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:184:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m184 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:222:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m222 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:224:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m224 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:224:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m224 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:262:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m262 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:264:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m264 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:264:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m264 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:302:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m302 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:304:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m304 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:304:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m304 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:342:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m342 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:344:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m344 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:344:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m344 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:384:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m384 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:386:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m386 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:386:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m386 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:424:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m424 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:426:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m426 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:426:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m426 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:464:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m464 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:466:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m466 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:466:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m466 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:504:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m504 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:506:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m506 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:506:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m506 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:544:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m544 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:546:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m546 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:546:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m546 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:584:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m584 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:586:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m586 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:586:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m586 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:626:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m626 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:628:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m628 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:628:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m628 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:666:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m666 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:668:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m668 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:668:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m668 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:706:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m706 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:708:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m708 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:708:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m708 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:746:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m746 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:748:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m748 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:748:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m748 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:786:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m786 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:788:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m788 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:788:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m788 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:828:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m828 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:830:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m830 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:830:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m830 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:870:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m870 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:872:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m872 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:872:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m872 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:910:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m910 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:912:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m912 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:912:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m912 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`data` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:912:32[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m912 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                               [0m[1m[31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_data`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:947:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m947 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:949:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m949 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:949:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m949 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:988:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m988 | [0m    show: async () => fakeTask,
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:990:13[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m990 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m            [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`id` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskUpdateService.test.ts[0m[0m[33m:990:20[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m990 | [0m    update: async (id: string, data: Record<string, unknown>) => {
+   [0m[38;5;12m | [0m                   [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_id`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:13:11[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m13 | [0m    exec: async () => {
+  [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+  [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:80:11[0m
+  [0m[38;5;12m | [0m
+[0m[38;5;12m80 | [0m    exec: async () => {
+  [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+   [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:133:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m133 | [0m    exec: async () => [],
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:137:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m137 | [0m    exec: async (id: string) => {
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:192:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m192 | [0m    exec: async () => [],
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:196:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m196 | [0m    exec: async () => {
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:242:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m242 | [0m    exec: async () => [],
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:365:36[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m365 | [0m  const fakeIndexService = { exec: async () => [] };
+   [0m[38;5;12m | [0m                                   [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:366:35[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m366 | [0m  const fakeShowService = { exec: async () => null };
+   [0m[38;5;12m | [0m                                  [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:369:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m369 | [0m    exec: async () => {
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:416:36[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m416 | [0m  const fakeIndexService = { exec: async () => [] };
+   [0m[38;5;12m | [0m                                   [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:417:35[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m417 | [0m  const fakeShowService = { exec: async () => null };
+   [0m[38;5;12m | [0m                                  [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:420:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m420 | [0m    exec: async () => {
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:468:36[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m468 | [0m  const fakeIndexService = { exec: async () => [] };
+   [0m[38;5;12m | [0m                                   [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:469:35[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m469 | [0m  const fakeShowService = { exec: async () => null };
+   [0m[38;5;12m | [0m                                  [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:472:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m472 | [0m    exec: async () => {
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:516:36[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m516 | [0m  const fakeIndexService = { exec: async () => [] };
+   [0m[38;5;12m | [0m                                   [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:517:35[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m517 | [0m  const fakeShowService = { exec: async () => null };
+   [0m[38;5;12m | [0m                                  [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:561:36[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m561 | [0m  const fakeIndexService = { exec: async () => [] };
+   [0m[38;5;12m | [0m                                   [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:562:35[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m562 | [0m  const fakeShowService = { exec: async () => null };
+   [0m[38;5;12m | [0m                                  [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:606:36[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m606 | [0m  const fakeIndexService = { exec: async () => [] };
+   [0m[38;5;12m | [0m                                   [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:607:35[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m607 | [0m  const fakeShowService = { exec: async () => null };
+   [0m[38;5;12m | [0m                                  [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:654:36[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m654 | [0m  const fakeIndexService = { exec: async () => [] };
+   [0m[38;5;12m | [0m                                   [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:655:35[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m655 | [0m  const fakeShowService = { exec: async () => null };
+   [0m[38;5;12m | [0m                                  [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:658:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m658 | [0m    exec: async () => {
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:704:36[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m704 | [0m  const fakeIndexService = { exec: async () => [] };
+   [0m[38;5;12m | [0m                                   [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:705:35[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m705 | [0m  const fakeShowService = { exec: async () => null };
+   [0m[38;5;12m | [0m                                  [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:711:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m711 | [0m    exec: async (id: string, userId: string) => {
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:761:36[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m761 | [0m  const fakeIndexService = { exec: async () => [] };
+   [0m[38;5;12m | [0m                                   [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:762:35[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m762 | [0m  const fakeShowService = { exec: async () => null };
+   [0m[38;5;12m | [0m                                  [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:768:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m768 | [0m    exec: async () => {
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:810:36[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m810 | [0m  const fakeIndexService = { exec: async () => [] };
+   [0m[38;5;12m | [0m                                   [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:811:35[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m811 | [0m  const fakeShowService = { exec: async () => null };
+   [0m[38;5;12m | [0m                                  [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:817:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m817 | [0m    exec: async () => {
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:857:36[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m857 | [0m  const fakeIndexService = { exec: async () => [] };
+   [0m[38;5;12m | [0m                                   [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:858:35[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m858 | [0m  const fakeShowService = { exec: async () => null };
+   [0m[38;5;12m | [0m                                  [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:901:36[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m901 | [0m  const fakeIndexService = { exec: async () => [] };
+   [0m[38;5;12m | [0m                                   [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:902:35[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m902 | [0m  const fakeShowService = { exec: async () => null };
+   [0m[38;5;12m | [0m                                  [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:948:36[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m948 | [0m  const fakeIndexService = { exec: async () => [] };
+   [0m[38;5;12m | [0m                                   [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:949:35[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m949 | [0m  const fakeShowService = { exec: async () => null };
+   [0m[38;5;12m | [0m                                  [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:955:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m955 | [0m    exec: async () => {
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:995:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m995 | [0m    exec: async () => [],
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:999:11[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m999 | [0m    exec: async () => {
+   [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+    [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:1046:11[0m
+    [0m[38;5;12m | [0m
+[0m[38;5;12m1046 | [0m    exec: async () => [],
+    [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+     [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+    [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:1054:11[0m
+    [0m[38;5;12m | [0m
+[0m[38;5;12m1054 | [0m    exec: async (
+    [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+     [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`authenticatedUserId` is never used[0m
+    [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:1056:7[0m
+    [0m[38;5;12m | [0m
+[0m[38;5;12m1056 | [0m      authenticatedUserId: string,
+    [0m[38;5;12m | [0m      [0m[1m[31m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+     [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_authenticatedUserId`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+    [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:1131:11[0m
+    [0m[38;5;12m | [0m
+[0m[38;5;12m1131 | [0m    exec: async () => [],
+    [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+     [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[require-await][0m: [0m[1mAsync arrow function has no 'await' expression or 'await using' declaration.[0m
+    [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:1143:11[0m
+    [0m[38;5;12m | [0m
+[0m[38;5;12m1143 | [0m    exec: async (id: string, authenticatedUserId: string) => {
+    [0m[38;5;12m | [0m          [0m[1m[31m^^^^^[0m
+     [0m[38;5;12m=[0m [0m[1mhint[0m: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/require-await
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`authenticatedUserId` is never used[0m
+    [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Users\UserController.test.ts[0m[0m[33m:1143:30[0m
+    [0m[38;5;12m | [0m
+[0m[38;5;12m1143 | [0m    exec: async (id: string, authenticatedUserId: string) => {
+    [0m[38;5;12m | [0m                             [0m[1m[31m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+     [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_authenticatedUserId`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+[0m[1m[31merror[no-unused-vars][0m: [0m[1m`receivedId` is never used[0m
+   [0m[38;5;12m-->[0m [0m[36mC:\Users\gabriel.campanholi\Documents\Projeto Deno\tests\Task\TaskController.test.ts[0m[0m[33m:296:7[0m
+   [0m[38;5;12m | [0m
+[0m[38;5;12m296 | [0m  let receivedId = "";
+   [0m[38;5;12m | [0m      [0m[1m[31m^^^^^^^^^^[0m
+    [0m[38;5;12m=[0m [0m[1mhint[0m: If this is intentional, prefix it with an underscore like `_receivedId`
+
+  [0m[38;5;12mdocs[0m: https://docs.deno.com/lint/rules/no-unused-vars
+
+
+Found 276 problems
+Checked 37 files

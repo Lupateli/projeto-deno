@@ -1,5 +1,5 @@
 import { assertEquals } from "@std/assert";
-import { Types } from "npm:mongoose";
+import { Types } from "mongoose";
 import { TaskUpdateService } from "../../features/api/Tasks/services/TaskUpdateService.ts";
 
 const userId = "507f1f77bcf86cd799439011";
@@ -19,27 +19,23 @@ Deno.test("O Owner deve conseguir atualizar o titulo", async () => {
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      title: "Novo título",
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    title: "Novo título",
+  });
 
   assertEquals(result.status, "success");
   assertEquals(repositoryUpdateCalled, true);
@@ -59,27 +55,23 @@ Deno.test("O Owner deve conseguir atualizar a descrição", async () => {
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      description: "Nova descrição",
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    description: "Nova descrição",
+  });
 
   assertEquals(result.status, "success");
   assertEquals(repositoryUpdateCalled, true);
@@ -99,27 +91,23 @@ Deno.test("O Owner deve conseguir atualizar o status", async () => {
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      status: "completed",
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    status: "completed",
+  });
 
   assertEquals(result.status, "success");
   assertEquals(repositoryUpdateCalled, true);
@@ -139,27 +127,23 @@ Deno.test("O Owner deve conseguir atualizar o responsável", async () => {
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      responsible: new Types.ObjectId("507f1f77bcf86cd799439014"),
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    responsible: new Types.ObjectId("507f1f77bcf86cd799439014"),
+  });
 
   assertEquals(result.status, "success");
   assertEquals(repositoryUpdateCalled, true);
@@ -179,27 +163,23 @@ Deno.test("O Owner deve conseguir atualizar o contributor", async () => {
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      contributors: [new Types.ObjectId("507f1f77bcf86cd799439014")],
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    contributors: [new Types.ObjectId("507f1f77bcf86cd799439014")],
+  });
 
   assertEquals(result.status, "success");
   assertEquals(repositoryUpdateCalled, true);
@@ -219,27 +199,23 @@ Deno.test("O Responsavel deve conseguir atualizar o titulo", async () => {
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      title: "Novo título",
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    title: "Novo título",
+  });
 
   assertEquals(result.status, "success");
   assertEquals(repositoryUpdateCalled, true);
@@ -259,27 +235,23 @@ Deno.test("O Responsavel deve conseguir atualizar a descrição", async () => {
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      description: "Nova descrição",
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    description: "Nova descrição",
+  });
 
   assertEquals(result.status, "success");
   assertEquals(repositoryUpdateCalled, true);
@@ -299,27 +271,23 @@ Deno.test("O Responsavel deve conseguir atualizar o status", async () => {
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      status: "completed",
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    status: "completed",
+  });
 
   assertEquals(result.status, "success");
   assertEquals(repositoryUpdateCalled, true);
@@ -339,29 +307,25 @@ Deno.test("O Responsável deve conseguir atualizar os contributors", async () =>
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      contributors: [
-        new Types.ObjectId("507f1f77bcf86cd799439013"),
-      ],
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    contributors: [
+      new Types.ObjectId("507f1f77bcf86cd799439013"),
+    ],
+  });
 
   assertEquals(result.status, "success");
   assertEquals(repositoryUpdateCalled, true);
@@ -381,27 +345,23 @@ Deno.test("O Responsavel não deve conseguir atualizar o responsável", async ()
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      responsible: new Types.ObjectId("507f1f77bcf86cd799439013"),
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    responsible: new Types.ObjectId("507f1f77bcf86cd799439013"),
+  });
 
   assertEquals(result.status, "forbidden");
   assertEquals(repositoryUpdateCalled, false);
@@ -421,27 +381,23 @@ Deno.test("O Contributor deve conseguir atualizar a descrição", async () => {
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      description: "Nova descrição",
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    description: "Nova descrição",
+  });
 
   assertEquals(result.status, "success");
   assertEquals(repositoryUpdateCalled, true);
@@ -461,27 +417,23 @@ Deno.test("O Contributor não deve conseguir atualizar o título", async () => {
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      title: "Nova titulo",
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    title: "Nova titulo",
+  });
 
   assertEquals(result.status, "forbidden");
   assertEquals(repositoryUpdateCalled, false);
@@ -501,27 +453,23 @@ Deno.test("O Contributor não deve conseguir atualizar o status", async () => {
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      status: "completed",
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    status: "completed",
+  });
 
   assertEquals(result.status, "forbidden");
   assertEquals(repositoryUpdateCalled, false);
@@ -541,27 +489,23 @@ Deno.test("O Contributor não deve conseguir atualizar o responsável", async ()
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      responsible: new Types.ObjectId("507f1f77bcf86cd799439013"),
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    responsible: new Types.ObjectId("507f1f77bcf86cd799439013"),
+  });
 
   assertEquals(result.status, "forbidden");
   assertEquals(repositoryUpdateCalled, false);
@@ -581,29 +525,25 @@ Deno.test("O Contributor não deve conseguir atualizar os contributors", async (
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      contributors: [
-        new Types.ObjectId("507f1f77bcf86cd799439013"),
-      ],
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    contributors: [
+      new Types.ObjectId("507f1f77bcf86cd799439013"),
+    ],
+  });
 
   assertEquals(result.status, "forbidden");
   assertEquals(repositoryUpdateCalled, false);
@@ -623,27 +563,23 @@ Deno.test("Outro usuário não deve conseguir atualizar o título", async () => 
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      title: "Novo título",
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    title: "Novo título",
+  });
 
   assertEquals(result.status, "forbidden");
   assertEquals(repositoryUpdateCalled, false);
@@ -663,27 +599,23 @@ Deno.test("Outro usuário não deve conseguir atualizar a descrição", async ()
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      description: "Nova descrição",
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    description: "Nova descrição",
+  });
 
   assertEquals(result.status, "forbidden");
   assertEquals(repositoryUpdateCalled, false);
@@ -703,27 +635,23 @@ Deno.test("Outro usuário não deve conseguir atualizar o status", async () => {
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      status: "completed",
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    status: "completed",
+  });
 
   assertEquals(result.status, "forbidden");
   assertEquals(repositoryUpdateCalled, false);
@@ -743,27 +671,23 @@ Deno.test("Outro usuário não deve conseguir atualizar o responsável", async (
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      responsible: new Types.ObjectId("507f1f77bcf86cd799439013"),
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    responsible: new Types.ObjectId("507f1f77bcf86cd799439013"),
+  });
 
   assertEquals(result.status, "forbidden");
   assertEquals(repositoryUpdateCalled, false);
@@ -783,29 +707,25 @@ Deno.test("Outro usuário não deve conseguir atualizar os contributors", async 
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      contributors: [
-        new Types.ObjectId("507f1f77bcf86cd799439013"),
-      ],
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    contributors: [
+      new Types.ObjectId("507f1f77bcf86cd799439013"),
+    ],
+  });
 
   assertEquals(result.status, "forbidden");
   assertEquals(repositoryUpdateCalled, false);
@@ -825,29 +745,25 @@ Deno.test("Usuário não autorizado não deve conseguir atualizar campos mistos"
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      title: "Novo título",
-      description: "Nova descrição",
-      status: "completed",
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    title: "Novo título",
+    description: "Nova descrição",
+    status: "completed",
+  });
 
   assertEquals(result.status, "forbidden");
   assertEquals(repositoryUpdateCalled, false);
@@ -867,27 +783,23 @@ Deno.test("O repositório não deve ser chamado quando a autorização falha", a
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      title: "Novo título",
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    title: "Novo título",
+  });
 
   assertEquals(result.status, "forbidden");
   assertEquals(repositoryUpdateCalled, false);
@@ -907,24 +819,19 @@ Deno.test("Deve retornar not_found quando o repositório retorna null na atualiz
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: () => {
       repositoryUpdateCalled = true;
-
-      return null;
+      return Promise.resolve(null);
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      title: "Novo título",
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    title: "Novo título",
+  });
 
   assertEquals(result.status, "not_found");
   assertEquals(repositoryUpdateCalled, true);
@@ -944,28 +851,24 @@ Deno.test("O Responsável não deve conseguir atualizar titulo se mudar o respon
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      title: "Novo Titulo",
-      responsible: new Types.ObjectId("507f1f77bcf86cd799439013"),
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    title: "Novo Titulo",
+    responsible: new Types.ObjectId("507f1f77bcf86cd799439013"),
+  });
 
   assertEquals(result.status, "forbidden");
   assertEquals(repositoryUpdateCalled, false);
@@ -985,28 +888,24 @@ Deno.test("O Contributor não deve conseguir atualizar descrição se mudar o ti
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    update: async (id: string, data: Record<string, unknown>) => {
+    update: (_id: string, data: Record<string, unknown>) => {
       repositoryUpdateCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
         ...data,
-      };
+      });
     },
   };
 
   const service = new TaskUpdateService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-    {
-      title: "Novo Titulo",
-      description: "Nova descrição",
-    },
-  );
+  const result = await service.exec(taskId, userId, {
+    title: "Novo Titulo",
+    description: "Nova descrição",
+  });
 
   assertEquals(result.status, "forbidden");
   assertEquals(repositoryUpdateCalled, false);

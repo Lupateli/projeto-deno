@@ -1,8 +1,14 @@
-import { Types } from "npm:mongoose";
+import { Types } from "mongoose";
 import { assertEquals } from "@std/assert";
 import { UserUpdateService } from "../../features/api/Users/services/UserUpdateService.ts";
 
 const userId = "507f1f77bcf86cd799439011";
+
+type UpdateData = {
+  name?: string;
+  email?: string;
+  password?: string;
+};
 
 // Atualização do próprio nome
 Deno.test("Deve permitir que o usuário atualize o próprio nome", async () => {
@@ -16,21 +22,21 @@ Deno.test("Deve permitir que o usuário atualize o próprio nome", async () => {
   };
 
   const fakePasswordService = {
-    hash: async (password: string) => `hashed_${password}`,
-    compare: async () => true,
+    hash: (password: string) => Promise.resolve(`hashed_${password}`),
+    compare: () => Promise.resolve(true),
   };
 
   let repositoryUpdateCalled = false;
   let receivedData: Record<string, unknown> = {};
 
   const fakeRepository = {
-    show: async () => fakeUser,
-    findByEmail: async () => null,
-    update: async (_id: string, data: Record<string, unknown>) => {
+    show: () => Promise.resolve(fakeUser),
+    findByEmail: () => Promise.resolve(null),
+    update: (_id: string, data: Record<string, unknown>) => {
       receivedData = data;
       repositoryUpdateCalled = true;
 
-      return { ...fakeUser, ...data };
+      return Promise.resolve({ ...fakeUser, ...data });
     },
   };
 
@@ -57,21 +63,21 @@ Deno.test("Deve permitir que o usuário atualize o próprio email", async () => 
   };
 
   const fakePasswordService = {
-    hash: async (password: string) => `hashed_${password}`,
-    compare: async () => true,
+    hash: (password: string) => Promise.resolve(`hashed_${password}`),
+    compare: () => Promise.resolve(true),
   };
 
   let repositoryUpdateCalled = false;
   let receivedData: Record<string, unknown> = {};
 
   const fakeRepository = {
-    show: async () => fakeUser,
-    findByEmail: async () => null,
-    update: async (_id: string, data: Record<string, unknown>) => {
+    show: () => Promise.resolve(fakeUser),
+    findByEmail: () => Promise.resolve(null),
+    update: (_id: string, data: Record<string, unknown>) => {
       receivedData = data;
       repositoryUpdateCalled = true;
 
-      return { ...fakeUser, ...data };
+      return Promise.resolve({ ...fakeUser, ...data });
     },
   };
 
@@ -98,21 +104,22 @@ Deno.test("Deve impedir a atualização com e-mail de outro usuário", async () 
   };
 
   const fakePasswordService = {
-    hash: async (password: string) => `hashed_${password}`,
-    compare: async () => true,
+    hash: (password: string) => Promise.resolve(`hashed_${password}`),
+    compare: () => Promise.resolve(true),
   };
 
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeUser,
-    findByEmail: async () => ({
-      ...fakeUser,
-      _id: new Types.ObjectId("507f1f77bcf86cd799439012"),
-    }),
-    update: async () => {
+    show: () => Promise.resolve(fakeUser),
+    findByEmail: () =>
+      Promise.resolve({
+        ...fakeUser,
+        _id: new Types.ObjectId("507f1f77bcf86cd799439012"),
+      }),
+    update: () => {
       repositoryUpdateCalled = true;
-      return fakeUser;
+      return Promise.resolve(fakeUser);
     },
   };
 
@@ -138,18 +145,18 @@ Deno.test("Deve permitir manter o próprio e-mail atual", async () => {
   };
 
   const fakePasswordService = {
-    hash: async (password: string) => `hashed_${password}`,
-    compare: async () => true,
+    hash: (password: string) => Promise.resolve(`hashed_${password}`),
+    compare: () => Promise.resolve(true),
   };
 
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeUser,
-    findByEmail: async () => fakeUser,
-    update: async () => {
+    show: () => Promise.resolve(fakeUser),
+    findByEmail: () => Promise.resolve(fakeUser),
+    update: () => {
       repositoryUpdateCalled = true;
-      return fakeUser;
+      return Promise.resolve(fakeUser);
     },
   };
 
@@ -168,23 +175,23 @@ Deno.test("Deve impedir a atualização dos dados de outro usuário", async () =
   let repositoryCalled = false;
 
   const fakeRepository = {
-    show: async () => {
+    show: () => {
       repositoryCalled = true;
-      return null;
+      return Promise.resolve(null);
     },
-    findByEmail: async () => {
+    findByEmail: () => {
       repositoryCalled = true;
-      return null;
+      return Promise.resolve(null);
     },
-    update: async () => {
+    update: () => {
       repositoryCalled = true;
-      return null;
+      return Promise.resolve(null);
     },
   };
 
   const fakePasswordService = {
-    hash: async (password: string) => `hashed_${password}`,
-    compare: async () => true,
+    hash: (password: string) => Promise.resolve(`hashed_${password}`),
+    compare: () => Promise.resolve(true),
   };
 
   const service = new UserUpdateService(fakeRepository, fakePasswordService);
@@ -205,20 +212,20 @@ Deno.test("Deve retornar not_found quando o usuário não existir", async () => 
   let findByEmailCalled = false;
 
   const fakeRepository = {
-    show: async () => null,
-    findByEmail: async () => {
+    show: () => Promise.resolve(null),
+    findByEmail: () => {
       findByEmailCalled = true;
-      return null;
+      return Promise.resolve(null);
     },
-    update: async () => {
+    update: () => {
       repositoryUpdateCalled = true;
-      return null;
+      return Promise.resolve(null);
     },
   };
 
   const fakePasswordService = {
-    hash: async (password: string) => `hashed_${password}`,
-    compare: async () => true,
+    hash: (password: string) => Promise.resolve(`hashed_${password}`),
+    compare: () => Promise.resolve(true),
   };
 
   const service = new UserUpdateService(fakeRepository, fakePasswordService);
@@ -246,17 +253,17 @@ Deno.test("Deve rejeitar uma atualização sem dados", async () => {
   };
 
   const fakeRepository = {
-    show: async () => fakeUser,
-    findByEmail: async () => null,
-    update: async () => {
+    show: () => Promise.resolve(fakeUser),
+    findByEmail: () => Promise.resolve(null),
+    update: () => {
       repositoryUpdateCalled = true;
-      return fakeUser;
+      return Promise.resolve(fakeUser);
     },
   };
 
   const fakePasswordService = {
-    hash: async (password: string) => `hashed_${password}`,
-    compare: async () => true,
+    hash: (password: string) => Promise.resolve(`hashed_${password}`),
+    compare: () => Promise.resolve(true),
   };
 
   const service = new UserUpdateService(fakeRepository, fakePasswordService);
@@ -281,17 +288,17 @@ Deno.test("Deve rejeitar um nome vazio", async () => {
   };
 
   const fakeRepository = {
-    show: async () => fakeUser,
-    findByEmail: async () => null,
-    update: async () => {
+    show: () => Promise.resolve(fakeUser),
+    findByEmail: () => Promise.resolve(null),
+    update: () => {
       repositoryUpdateCalled = true;
-      return fakeUser;
+      return Promise.resolve(fakeUser);
     },
   };
 
   const fakePasswordService = {
-    hash: async (password: string) => `hashed_${password}`,
-    compare: async () => true,
+    hash: (password: string) => Promise.resolve(`hashed_${password}`),
+    compare: () => Promise.resolve(true),
   };
 
   const service = new UserUpdateService(fakeRepository, fakePasswordService);
@@ -318,17 +325,17 @@ Deno.test("Deve rejeitar um e-mail inválido", async () => {
   };
 
   const fakeRepository = {
-    show: async () => fakeUser,
-    findByEmail: async () => null,
-    update: async () => {
+    show: () => Promise.resolve(fakeUser),
+    findByEmail: () => Promise.resolve(null),
+    update: () => {
       repositoryUpdateCalled = true;
-      return fakeUser;
+      return Promise.resolve(fakeUser);
     },
   };
 
   const fakePasswordService = {
-    hash: async (password: string) => `hashed_${password}`,
-    compare: async () => true,
+    hash: (password: string) => Promise.resolve(`hashed_${password}`),
+    compare: () => Promise.resolve(true),
   };
 
   const service = new UserUpdateService(fakeRepository, fakePasswordService);
@@ -355,17 +362,17 @@ Deno.test("Deve rejeitar uma senha com menos de 8 caracteres", async () => {
   };
 
   const fakeRepository = {
-    show: async () => fakeUser,
-    findByEmail: async () => null,
-    update: async () => {
+    show: () => Promise.resolve(fakeUser),
+    findByEmail: () => Promise.resolve(null),
+    update: () => {
       repositoryUpdateCalled = true;
-      return fakeUser;
+      return Promise.resolve(fakeUser);
     },
   };
 
   const fakePasswordService = {
-    hash: async (password: string) => `hashed_${password}`,
-    compare: async () => true,
+    hash: (password: string) => Promise.resolve(`hashed_${password}`),
+    compare: () => Promise.resolve(true),
   };
 
   const service = new UserUpdateService(fakeRepository, fakePasswordService);
@@ -392,17 +399,17 @@ Deno.test("Deve rejeitar campos não permitidos", async () => {
   };
 
   const fakeRepository = {
-    show: async () => fakeUser,
-    findByEmail: async () => null,
-    update: async () => {
+    show: () => Promise.resolve(fakeUser),
+    findByEmail: () => Promise.resolve(null),
+    update: () => {
       repositoryUpdateCalled = true;
-      return fakeUser;
+      return Promise.resolve(fakeUser);
     },
   };
 
   const fakePasswordService = {
-    hash: async (password: string) => `hashed_${password}`,
-    compare: async () => true,
+    hash: (password: string) => Promise.resolve(`hashed_${password}`),
+    compare: () => Promise.resolve(true),
   };
 
   const service = new UserUpdateService(fakeRepository, fakePasswordService);
@@ -430,18 +437,18 @@ Deno.test("Deve enviar somente os campos recebidos para atualização", async ()
   };
 
   const fakePasswordService = {
-    hash: async (password: string) => `hashed_${password}`,
-    compare: async () => true,
+    hash: (password: string) => Promise.resolve(`hashed_${password}`),
+    compare: () => Promise.resolve(true),
   };
 
   let receivedData: Record<string, unknown> = {};
 
   const fakeRepository = {
-    show: async () => fakeUser,
-    findByEmail: async () => null,
-    update: async (_id: string, data: Record<string, unknown>) => {
+    show: () => Promise.resolve(fakeUser),
+    findByEmail: () => Promise.resolve(null),
+    update: (_id: string, data: Record<string, unknown>) => {
       receivedData = data;
-      return { ...fakeUser, ...data };
+      return Promise.resolve({ ...fakeUser, ...data });
     },
   };
 
@@ -470,18 +477,18 @@ Deno.test("Deve retornar not_found se o repositório não atualizar o usuário",
   };
 
   const fakePasswordService = {
-    hash: async (password: string) => `hashed_${password}`,
-    compare: async () => true,
+    hash: (password: string) => Promise.resolve(`hashed_${password}`),
+    compare: () => Promise.resolve(true),
   };
 
   let repositoryUpdateCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeUser,
-    findByEmail: async () => null,
-    update: async () => {
+    show: () => Promise.resolve(fakeUser),
+    findByEmail: () => Promise.resolve(null),
+    update: () => {
       repositoryUpdateCalled = true;
-      return null;
+      return Promise.resolve(null);
     },
   };
 
@@ -507,30 +514,30 @@ Deno.test("Deve atualizar a senha utilizando hash", async () => {
   };
 
   let receivedPassword = "";
-  let receivedUpdateData: any = {};
+  let receivedUpdateData: UpdateData = {};
 
   const fakeRepository = {
-    show: async () => fakeUser,
+    show: () => Promise.resolve(fakeUser),
 
-    findByEmail: async () => null,
+    findByEmail: () => Promise.resolve(null),
 
-    update: async (_id: string, data: any) => {
+    update: (_id: string, data: UpdateData) => {
       receivedUpdateData = data;
 
-      return {
+      return Promise.resolve({
         ...fakeUser,
         ...data,
-      };
+      });
     },
   };
 
   const fakePasswordService = {
-    hash: async (password: string) => {
+    hash: (password: string) => {
       receivedPassword = password;
-      return "novo_hash_da_senha";
+      return Promise.resolve("novo_hash_da_senha");
     },
 
-    compare: async () => false,
+    compare: () => Promise.resolve(false),
   };
 
   const service = new UserUpdateService(
@@ -570,22 +577,23 @@ Deno.test("Não deve executar hash quando atualizar apenas o nome", async () => 
   let hashCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeUser,
-    findByEmail: async () => null,
+    show: () => Promise.resolve(fakeUser),
+    findByEmail: () => Promise.resolve(null),
 
-    update: async (_id: string, data: any) => ({
-      ...fakeUser,
-      ...data,
-    }),
+    update: (_id: string, data: UpdateData) =>
+      Promise.resolve({
+        ...fakeUser,
+        ...data,
+      }),
   };
 
   const fakePasswordService = {
-    hash: async (_password: string) => {
+    hash: (_password: string) => {
       hashCalled = true;
-      return "novo_hash";
+      return Promise.resolve("novo_hash");
     },
 
-    compare: async () => false,
+    compare: () => Promise.resolve(false),
   };
 
   const service = new UserUpdateService(
@@ -614,17 +622,17 @@ Deno.test("Não deve executar hash quando a senha for inválida", async () => {
   let hashCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeUser,
-    findByEmail: async () => null,
-    update: async () => fakeUser,
+    show: () => Promise.resolve(fakeUser),
+    findByEmail: () => Promise.resolve(null),
+    update: () => Promise.resolve(fakeUser),
   };
 
   const fakePasswordService = {
-    hash: async (_password: string) => {
+    hash: (_password: string) => {
       hashCalled = true;
-      return "novo_hash";
+      return Promise.resolve("novo_hash");
     },
-    compare: async () => false,
+    compare: () => Promise.resolve(false),
   };
 
   const service = new UserUpdateService(
@@ -645,23 +653,23 @@ Deno.test("Não deve executar hash quando o usuário não tem autorização", as
   let repositoryCalled = false;
 
   const fakeRepository = {
-    show: async () => {
+    show: () => {
       repositoryCalled = true;
-      return null;
+      return Promise.resolve(null);
     },
 
-    findByEmail: async () => null,
+    findByEmail: () => Promise.resolve(null),
 
-    update: async () => null,
+    update: () => Promise.resolve(null),
   };
 
   const fakePasswordService = {
-    hash: async (_password: string) => {
+    hash: (_password: string) => {
       hashCalled = true;
-      return "novo_hash";
+      return Promise.resolve("novo_hash");
     },
 
-    compare: async () => false,
+    compare: () => Promise.resolve(false),
   };
 
   const service = new UserUpdateService(

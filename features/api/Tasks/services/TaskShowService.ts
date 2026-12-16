@@ -5,8 +5,8 @@ export class TaskShowService {
     private taskRepository: TaskRepository = new TaskRepository(),
   ) {}
 
-  async exec(id: string) {
-    const task = await this.taskRepository.show(id);
+  async exec(id: string, userId: string) {
+    const task = await this.taskRepository.showForUser(id, userId);
     return task;
   }
 }

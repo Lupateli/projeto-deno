@@ -1,4 +1,4 @@
-import type { NextFunction, Request, Response } from "npm:express";
+import type { NextFunction, Request, Response } from "express";
 import { TokenService } from "../Auth/services/TokenService.ts";
 
 export interface IAuthRequest extends Request {

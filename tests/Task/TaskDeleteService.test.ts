@@ -1,5 +1,5 @@
 import { assertEquals } from "@std/assert";
-import { Types } from "npm:mongoose";
+import { Types } from "mongoose";
 import { TaskDeleteService } from "../../features/api/Tasks/services/TaskDeleteService.ts";
 
 const userId = "507f1f77bcf86cd799439011";
@@ -19,23 +19,20 @@ Deno.test("O Proprietário deve conseguir excluir uma tarefa", async () => {
   let repositoryDeleteCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    destroy: async () => {
+    destroy: () => {
       repositoryDeleteCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
-      };
+      });
     },
   };
 
   const service = new TaskDeleteService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-  );
+  const result = await service.exec(taskId, userId);
 
   assertEquals(result.status, "success");
   assertEquals(repositoryDeleteCalled, true);
@@ -55,23 +52,20 @@ Deno.test("O Responsavel não deve conseguir excluir uma tarefa", async () => {
   let repositoryDeleteCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    destroy: async () => {
+    destroy: () => {
       repositoryDeleteCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
-      };
+      });
     },
   };
 
   const service = new TaskDeleteService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-  );
+  const result = await service.exec(taskId, userId);
 
   assertEquals(result.status, "forbidden");
   assertEquals(repositoryDeleteCalled, false);
@@ -91,23 +85,20 @@ Deno.test("O Contributor não deve conseguir excluir uma tarefa", async () => {
   let repositoryDeleteCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    destroy: async () => {
+    destroy: () => {
       repositoryDeleteCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
-      };
+      });
     },
   };
 
   const service = new TaskDeleteService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-  );
+  const result = await service.exec(taskId, userId);
 
   assertEquals(result.status, "forbidden");
   assertEquals(repositoryDeleteCalled, false);
@@ -127,23 +118,20 @@ Deno.test("O Usuario comum não deve conseguir excluir uma tarefa", async () => 
   let repositoryDeleteCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    destroy: async () => {
+    destroy: () => {
       repositoryDeleteCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
-      };
+      });
     },
   };
 
   const service = new TaskDeleteService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-  );
+  const result = await service.exec(taskId, userId);
 
   assertEquals(result.status, "forbidden");
   assertEquals(repositoryDeleteCalled, false);
@@ -163,23 +151,20 @@ Deno.test("Deve retornar que não encontrou tarefa inexistente", async () => {
   let repositoryDeleteCalled = false;
 
   const fakeRepository = {
-    show: async () => null,
+    show: () => Promise.resolve(null),
 
-    destroy: async () => {
+    destroy: () => {
       repositoryDeleteCalled = true;
 
-      return {
+      return Promise.resolve({
         ...fakeTask,
-      };
+      });
     },
   };
 
   const service = new TaskDeleteService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-  );
+  const result = await service.exec(taskId, userId);
 
   assertEquals(result.status, "not_found");
   assertEquals(repositoryDeleteCalled, false);
@@ -199,21 +184,18 @@ Deno.test("Deve retornar que não deletou a tarefa", async () => {
   let repositoryDeleteCalled = false;
 
   const fakeRepository = {
-    show: async () => fakeTask,
+    show: () => Promise.resolve(fakeTask),
 
-    destroy: async () => {
+    destroy: () => {
       repositoryDeleteCalled = true;
 
-      return null;
+      return Promise.resolve(null);
     },
   };
 
   const service = new TaskDeleteService(fakeRepository);
 
-  const result = await service.exec(
-    taskId,
-    userId,
-  );
+  const result = await service.exec(taskId, userId);
 
   assertEquals(result.status, "not_found");
   assertEquals(repositoryDeleteCalled, true);
