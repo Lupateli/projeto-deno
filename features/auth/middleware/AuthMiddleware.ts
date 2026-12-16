@@ -9,25 +9,26 @@ export const AuthMiddleware = async (
   req: Request,
   res: Response,
   next: NextFunction,
-) => {
+): Promise<void> => {
   const authorization = req.headers.authorization;
 
   if (!authorization || !authorization.startsWith("Bearer ")) {
-    return res.status(401).json({
-      message: "Token não informado ou inválido.",
-    });
+    return next(
+      res.err_unauthorized("Token não informado ou inválido."),
+    );
   }
 
   const token = authorization.slice(7);
-  const servico = new TokenService();
+  const service = new TokenService();
 
   try {
-    const payload = await servico.verify(token);
+    const payload = await service.verify(token);
+
     (req as IAuthRequest).user = payload.sub;
-    next();
+    return next();
   } catch {
-    return res.status(401).json({
-      message: "Token inválido ou expirado.",
-    });
+    return next(
+      res.err_unauthorized("Token inválido ou expirado."),
+    );
   }
 };

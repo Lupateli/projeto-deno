@@ -4,6 +4,7 @@
     "jsr:@da/bcrypt@^1.0.1": "1.0.1",
     "jsr:@std/assert@1": "1.0.19",
     "jsr:@std/internal@^1.0.12": "1.0.14",
+    "jsr:@zarco/isness@~0.1.18": "0.1.18",
     "npm:cors@*": "2.8.6",
     "npm:cors@^2.8.6": "2.8.6",
     "npm:express@*": "5.3.0",
@@ -19,6 +20,7 @@
     "npm:request-check@^1.6.2": "1.6.2",
     "npm:responser@*": "2.5.6",
     "npm:responser@^2.5.6": "2.5.6",
+    "npm:throwlhos@1.1.0": "1.1.0",
     "npm:throwlhos@^1.1.0": "1.1.0"
   },
   "jsr": {
@@ -33,6 +35,9 @@
     },
     "@std/internal@1.0.14": {
       "integrity": "291516b3d4c35024d6ffbc0a9df5bf4c64116e05b50012cf846710152d2ffdf7"
+    },
+    "@zarco/isness@0.1.18": {
+      "integrity": "a46146d9fabe67d0a273ed3d938788dc9e3bcf6c6f8e8a0dd380d9e431a74343"
     }
   },
   "npm": {
@@ -568,6 +573,7 @@
     "dependencies": [
       "jsr:@da/bcrypt@^1.0.1",
       "jsr:@std/assert@1",
+      "jsr:@zarco/isness@~0.1.18",
       "npm:cors@^2.8.6",
       "npm:express@^5.3.0",
       "npm:jose@^6.3.1",
