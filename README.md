@@ -14,6 +14,9 @@ utilizando JWT.
 - **jose:** geração e validação de tokens JWT.
 - **@da/bcrypt:** hash e verificação de senhas.
 - **Deno.test e @std/assert:** testes automatizados.
+- **Morgan:** registro das requisições HTTP.
+- **CORS:** controle de origens e cabeçalhos.
+- **responser, request-check, @zarco/isness e throwlhos:** respostas, validação e erros.
 
 ## Estrutura do projeto
 
@@ -31,11 +34,20 @@ models/
   MyDatabaseDB/                 Models e repositories de usuários e tarefas
 
 tests/
-  Tasks/                        Testes das funcionalidades de tarefas
-  auth/                         Testes de autenticação
+  Task/                         Testes das funcionalidades de tarefas
+  Users/                        Testes das funcionalidades de usuários
+  Auth/                         Testes de autenticação
+  Http/                         Testes reais HTTP em loopback
+
+docs/
+  openapi.yaml                  Especificação OpenAPI 3.1
+  postman_collection.json       Coleção Postman
+  postman_environment.json      Ambiente Postman de exemplo
+  REQUISITOS_STATUS.md          Estado dos requisitos
 
 deno.json                       Configurações, tarefas e imports do Deno
 deno.lock                       Versões resolvidas das dependências
+app.ts                          Criação da aplicação Express sem inicialização automática
 main.ts                         Inicialização do servidor e registro das rotas
 ```
 
@@ -43,8 +55,31 @@ main.ts                         Inicialização do servidor e registro das rotas
 
 ### Pré-requisitos
 
-- [Deno](https://deno.com/)
+- Deno 2 ou superior.
 - MongoDB disponível para conexão.
+- Para MongoDB com transações: MongoDB replica set ou cluster.
+
+Instale o Deno seguindo a documentação oficial em https://docs.deno.com/runtime/getting_started/installation/.
+
+Não é necessário instalar dependências separadamente: o Deno resolve os imports definidos em `deno.json`.
+
+### Configuração do MongoDB
+
+Configure `MONGODB_URI` com uma instância própria e não utilize credenciais de produção para testes.
+
+Exemplo local:
+
+```env
+MONGODB_URI=mongodb://127.0.0.1:27017/projeto-deno
+```
+
+Exemplo Atlas substituindo somente valores fictícios:
+
+```env
+MONGODB_URI=mongodb+srv://USUARIO:SENHA@CLUSTER.mongodb.net/projeto-deno
+```
+
+A criação de tarefas utiliza transações. Em MongoDB standalone, a transação não é suportada da mesma forma que em replica set ou cluster.
 
 ### Variáveis de ambiente
 
@@ -55,11 +90,13 @@ main.ts                         Inicialização do servidor e registro das rotas
 MONGODB_URI=mongodb://127.0.0.1:27017/projeto-deno
 PORT=8000
 JWT_SECRET=<segredo-aleatorio-forte>
+CORS_ORIGIN=http://localhost:5173
 ```
 
 - `MONGODB_URI`: endereço de conexão com o MongoDB. Obrigatória.
 - `PORT`: porta utilizada pelo servidor. Opcional, padrão `8000`.
 - `JWT_SECRET`: segredo utilizado para gerar e validar tokens JWT.
+- `CORS_ORIGIN`: origem ou lista de origens permitidas separadas por vírgula.
 
 Utilize um segredo forte para o JWT e nunca envie o arquivo `.env` ao
 repositório.
@@ -80,16 +117,39 @@ deno task dev
 deno task start
 ```
 
+O modo `start` exige que `.env` esteja configurado e executa a conexão real com MongoDB antes de iniciar o servidor.
+
+### Executar com permissões explícitas
+
+```bash
+deno run --allow-net --allow-env --allow-read --env-file=.env main.ts
+```
+
+A permissão `--allow-read` é necessária para a rota `/openapi.yaml` carregar `docs/openapi.yaml`.
+
+### CORS
+
+Configure `CORS_ORIGIN` com uma origem ou uma lista separada por vírgula:
+
+```env
+CORS_ORIGIN=http://localhost:5173,https://exemplo-front.example
+```
+
+O projeto permite `Authorization`, `Content-Type`, `GET`, `POST`, `PATCH`, `DELETE` e `OPTIONS`.
+O valor `*` deve ser usado somente em ambientes que realmente exigem todas as origens.
+
 ### Verificar o projeto
 
 ```bash
-deno check
+deno check main.ts
+deno lint
+git diff --check
 ```
 
 ### Executar os testes
 
 ```bash
-deno test
+deno test --allow-env --allow-net=127.0.0.1 --allow-read
 ```
 
 ## Autenticação
@@ -132,6 +192,21 @@ As operações disponíveis são:
 | GET    | `/api/tasks/:id` | Busca uma tarefa pelo ID         |
 | POST   | `/api/tasks`     | Cria uma tarefa                  |
 | PATCH  | `/api/tasks/:id` | Atualiza parcialmente uma tarefa |
+| DELETE | `/api/tasks/:id` | Exclui uma tarefa, somente pelo proprietário |
+
+As rotas de tarefas são protegidas por Bearer Token.
+
+## Usuários
+
+| Método | Rota | Descrição |
+| ------ | ---- | --------- |
+| GET | `/api/users` | Lista usuários |
+| GET | `/api/users/:id` | Consulta um usuário |
+| PATCH | `/api/users/:id` | Atualiza o próprio usuário |
+| DELETE | `/api/users/:id` | Exclui o próprio usuário |
+
+Todas as rotas de usuários exigem Bearer Token.
+Na implementação atual, a consulta individual não restringe o solicitante ao próprio usuário.
 
 ### Criação de tarefas
 
@@ -213,17 +288,60 @@ comportamento das camadas sem depender de uma conexão real com o banco de dados
 Para executar todos os testes:
 
 ```bash
-deno test
+deno test --allow-env --allow-net=127.0.0.1
 ```
+
+Os testes HTTP utilizam loopback e porta aleatória. Eles não conectam ao MongoDB configurado em `.env`.
+
+Comandos adicionais:
+
+```bash
+deno check main.ts
+deno lint
+git diff --check
+```
+
+## Documentação Swagger/OpenAPI
+
+Com o servidor em execução:
+
+- Swagger UI: `http://localhost:8000/api-docs`
+- Especificação OpenAPI: `http://localhost:8000/openapi.yaml`
+
+A interface Swagger UI é carregada pelo CDN oficial do Swagger. Para uso totalmente offline, a especificação continua disponível em `docs/openapi.yaml`.
+
+## Postman
+
+1. Importe `docs/postman_collection.json`.
+2. Importe `docs/postman_environment.json`.
+3. Selecione o ambiente `Projeto Deno - Local`.
+4. Execute `POST /auth/login`.
+5. O script da requisição salva `data.token` na variável de coleção `token`.
+6. Execute as requisições protegidas usando a autenticação Bearer configurada pela variável `token`.
+
+Defina `baseUrl`, `userId` e `taskId` antes das requisições correspondentes. Não coloque senhas ou tokens reais no repositório.
+
+## Respostas e erros
+
+Os controllers usam métodos do `responser` para respostas de sucesso e validação.
+O middleware central de erros converte erros inesperados em HTTP 500 com mensagem genérica:
+
+```json
+{
+  "code": 500,
+  "status": "INTERNAL_SERVER_ERROR",
+  "message": "Erro interno do servidor.",
+  "success": false
+}
+```
+
+Respostas de validação podem incluir `errors` como lista de mensagens.
+Detalhes internos, exceções e stacks não são enviados ao cliente pelo handler central.
 
 ## Limitações conhecidas
 
-- Ainda não existe endpoint para exclusão de tarefas.
-- A autenticação verifica se o usuário possui um token válido, mas ainda não
-  implementa autorização por tarefa.
-- A listagem ainda não filtra as tarefas pelo usuário autenticado.
-- Não há garantia de que um usuário só consiga consultar ou atualizar tarefas
-  das quais participa.
+- Os testes unitários de transação não substituem integração real com MongoDB em replica set.
+- A documentação publicada oficialmente ainda depende de publicação externa pelo responsável pelo projeto.
 
 **Importante:** autenticação e autorização são mecanismos diferentes. A
 autenticação identifica quem está acessando a API; a autorização determina quais
