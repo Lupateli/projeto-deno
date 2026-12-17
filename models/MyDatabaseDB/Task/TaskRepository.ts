@@ -53,7 +53,7 @@ export class TaskRepository {
     ).exec();
   }
 
-  destroy(id: string) {
-    return Task.model.findByIdAndDelete(id).exec();
+  destroy(id: string, session?: ClientSession) {
+    return Task.model.findByIdAndDelete(id, { session }).exec();
   }
 }

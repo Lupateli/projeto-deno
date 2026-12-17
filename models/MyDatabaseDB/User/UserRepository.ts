@@ -57,6 +57,29 @@ export class UserRepository {
     ).exec();
   }
 
+  removeTask(
+    userId: Types.ObjectId,
+    taskId: Types.ObjectId,
+    session?: ClientSession,
+  ){
+      return User.model.findOneAndUpdate(
+      {
+        _id: userId,
+        active: true,
+      },
+      {
+        $pull: {
+          tasks: taskId,
+        },
+      },
+      {
+        new: true,
+        runValidators: true,
+        session,
+      },
+    ).exec();
+  }
+
   destroy(id: string) {
     return User.model.findByIdAndDelete(id).select("-password").exec();
   }
