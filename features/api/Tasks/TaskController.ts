@@ -20,6 +20,7 @@ interface ITaskCreateService {
     title: string;
     description?: string | null;
     status: "pending" | "completed";
+    priority?: "low" | "medium" | "high";
     responsible: Types.ObjectId;
     contributors: Types.ObjectId[];
     owner: Types.ObjectId;
@@ -34,6 +35,7 @@ interface ITaskUpdateService {
       title?: string;
       description?: string | null;
       status?: "pending" | "completed";
+      priority?: "low" | "medium" | "high";
       responsible?: Types.ObjectId;
       contributors?: Types.ObjectId[];
     },
@@ -120,6 +122,7 @@ export class TaskController {
         title: req.body.title,
         description: req.body.description ?? null,
         status: req.body.status,
+        priority: req.body.priority,
         responsible: new Types.ObjectId(req.body.responsible),
         contributors: req.body.contributors.map(
           (id) => new Types.ObjectId(id),
@@ -162,6 +165,7 @@ export class TaskController {
         title?: string;
         description?: string | null;
         status?: "pending" | "completed";
+        priority?: "low" | "medium" | "high";
         responsible?: Types.ObjectId;
         contributors?: Types.ObjectId[];
       } = {};
@@ -176,6 +180,10 @@ export class TaskController {
 
       if (req.body.status !== undefined) {
         data.status = req.body.status;
+      }
+
+      if (req.body.priority !== undefined) {
+        data.priority = req.body.priority;
       }
 
       if (req.body.responsible !== undefined) {

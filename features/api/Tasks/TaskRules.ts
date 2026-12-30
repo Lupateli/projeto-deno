@@ -7,6 +7,7 @@ export interface ICreateTask {
   title: string;
   description?: string | null;
   status: "pending" | "completed";
+  priority: "low" | "medium" | "high";
   responsible: string;
   contributors: string[];
 }
@@ -15,6 +16,7 @@ export interface IUpdateTask {
   title?: string;
   description?: string | null;
   status?: "pending" | "completed";
+  priority: "low" | "medium" | "high";
   responsible?: string;
   contributors?: string[];
 }
@@ -28,6 +30,7 @@ const allowedCreateFields = [
   "title",
   "description",
   "status",
+  "priority",
   "responsible",
   "contributors",
 ];
@@ -36,6 +39,7 @@ const allowedUpdateFields = [
   "title",
   "description",
   "status",
+  "priority",
   "responsible",
   "contributors",
 ];
@@ -71,6 +75,12 @@ function validateTaskFields(
     validator: (value: unknown) =>
       value === "pending" || value === "completed",
     message: "Informe um status válido para a tarefa.",
+  });
+
+  checker.addRule("priority", {
+    validator: (value: unknown) =>
+      value === "low" || value === "medium" || value === "high",
+    message: "Informe uma prioridade válida para a tarefa.",
   });
 
   checker.addRule("responsible", {

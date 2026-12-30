@@ -147,6 +147,7 @@ Deno.test("TaskRepository - create encaminha dados e sessão", async () => {
       title: "Nova tarefa",
       description: null,
       status: "pending" as const,
+      priority: "medium" as const,
       owner: new Types.ObjectId(userId),
       responsible: new Types.ObjectId(userId),
       contributors: [],
@@ -175,6 +176,7 @@ Deno.test("TaskRepository - create propaga resultado nulo", async () => {
     const result = await repository.create({
       title: "Tarefa",
       status: "pending",
+      priority: "medium",
       owner: new Types.ObjectId(userId),
       responsible: new Types.ObjectId(userId),
       contributors: [],
@@ -198,6 +200,7 @@ Deno.test("TaskRepository - create propaga erros", async () => {
         repository.create({
           title: "Tarefa",
           status: "pending",
+          priority: "medium",
           owner: new Types.ObjectId(userId),
           responsible: new Types.ObjectId(userId),
           contributors: [],

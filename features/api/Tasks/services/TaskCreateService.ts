@@ -27,6 +27,7 @@ export class TaskCreateService {
     title: string;
     description?: string | null;
     status: "pending" | "completed";
+    priority: "low" | "medium" | "high";
     owner: Types.ObjectId;
     responsible: Types.ObjectId;
     contributors: Types.ObjectId[];

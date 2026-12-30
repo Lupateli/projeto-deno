@@ -10,6 +10,7 @@ function createData() {
     title: "Nova tarefa",
     description: "Descrição",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId(userId),
     responsible: new Types.ObjectId(userId),
     contributors: [],

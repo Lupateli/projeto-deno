@@ -22,6 +22,11 @@ const taskSchema = new Schema<ITask>(
       enum: ["pending", "completed"],
       default: "pending",
     },
+    priority: {
+      type: String,
+      enum: ["low", "medium", "high"],
+      default: "medium",
+    },
     owner: {
       type: Schema.Types.ObjectId,
       ref: "User",

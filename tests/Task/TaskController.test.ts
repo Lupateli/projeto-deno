@@ -12,6 +12,7 @@ Deno.test("Deve criar uma tarefa com sucesso", async () => {
         title: "Estudar Deno",
         description: "Aprender testes",
         status: "pending",
+        priority: "medium",
         responsible: userId,
         contributors: [userId],
       }),
@@ -66,6 +67,7 @@ Deno.test("Deve criar uma tarefa com sucesso", async () => {
       title: "Estudar Deno",
       description: "Aprender testes",
       status: "pending",
+      priority: "medium",
       responsible: userId,
       contributors: [userId],
     },
@@ -138,6 +140,7 @@ Deno.test("Deve rejeitar tarefa sem título", async () => {
     body: {
       description: "Tarefa sem título",
       status: "pending",
+      priority: "medium",
       responsible: userId,
       contributors: [userId],
     },
@@ -182,11 +185,13 @@ Deno.test("Deve listar tarefas com sucesso", async () => {
           title: "Tarefa 1",
           description: "Descrição da tarefa 1",
           status: "pending",
+          priority: "medium"
         },
         {
           title: "Tarefa 2",
           description: "Descrição da tarefa 2",
           status: "pending",
+          priority: "medium"
         },
       ]);
     },
@@ -325,6 +330,7 @@ Deno.test("Deve consultar uma tarefa com sucesso", async () => {
         title: "Estudar Deno",
         description: "Aprender testes",
         status: "pending",
+        priority: "medium"
       });
     },
   };
@@ -463,6 +469,7 @@ Deno.test("Deve atualizar uma tarefa com sucesso", async () => {
         task: {
           title: "Novo título",
           status: "completed",
+          priority: "low"
         },
       });
     },
@@ -520,6 +527,7 @@ Deno.test("Deve atualizar uma tarefa com sucesso", async () => {
     body: {
       title: "Novo título",
       status: "completed",
+      priority: "medium"
     },
   };
 

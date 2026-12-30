@@ -29,6 +29,7 @@ export class TaskUpdateService {
       title?: string;
       description?: string | null;
       status?: "pending" | "completed";
+      priority?: "low" | "medium" | "high";
       responsible?: Types.ObjectId;
       contributors?: Types.ObjectId[];
     },
@@ -57,6 +58,7 @@ export class TaskUpdateService {
         "title",
         "description",
         "status",
+        "priority",
         "responsible",
         "contributors",
       ];
@@ -65,6 +67,7 @@ export class TaskUpdateService {
         "title",
         "description",
         "status",
+        "priority",
         "contributors",
       ];
     } else if (isContributor) {

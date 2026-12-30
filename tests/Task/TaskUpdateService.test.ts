@@ -11,6 +11,7 @@ Deno.test("O Owner deve conseguir atualizar o titulo", async () => {
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId(userId),
     responsible: new Types.ObjectId("507f1f77bcf86cd799439013"),
     contributors: [],
@@ -47,6 +48,7 @@ Deno.test("O Owner deve conseguir atualizar a descrição", async () => {
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId(userId),
     responsible: new Types.ObjectId("507f1f77bcf86cd799439014"),
     contributors: [],
@@ -83,6 +85,7 @@ Deno.test("O Owner deve conseguir atualizar o status", async () => {
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId(userId),
     responsible: new Types.ObjectId("507f1f77bcf86cd799439013"),
     contributors: [],
@@ -113,12 +116,50 @@ Deno.test("O Owner deve conseguir atualizar o status", async () => {
   assertEquals(repositoryUpdateCalled, true);
 });
 
+// proprietário pode mudar prioridade
+Deno.test("O Owner deve conseguir atualizar a prioridade", async () => {
+  const fakeTask = {
+    title: "Título antigo",
+    description: "Descrição da tarefa",
+    status: "pending" as const,
+    priority: "medium" as const,
+    owner: new Types.ObjectId(userId),
+    responsible: new Types.ObjectId("507f1f77bcf86cd799439013"),
+    contributors: [],
+  };
+
+  let repositoryUpdateCalled = false;
+
+  const fakeRepository = {
+    show: () => Promise.resolve(fakeTask),
+
+    update: (_id: string, data: Record<string, unknown>) => {
+      repositoryUpdateCalled = true;
+
+      return Promise.resolve({
+        ...fakeTask,
+        ...data,
+      });
+    },
+  };
+
+  const service = new TaskUpdateService(fakeRepository);
+
+  const result = await service.exec(taskId, userId, {
+    priority: "low",
+  });
+
+  assertEquals(result.status, "success");
+  assertEquals(repositoryUpdateCalled, true);
+});
+
 // proprietário pode mudar o responsável
 Deno.test("O Owner deve conseguir atualizar o responsável", async () => {
   const fakeTask = {
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId(userId),
     responsible: new Types.ObjectId("507f1f77bcf86cd799439013"),
     contributors: [],
@@ -155,6 +196,7 @@ Deno.test("O Owner deve conseguir atualizar o contributor", async () => {
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId(userId),
     responsible: new Types.ObjectId("507f1f77bcf86cd799439013"),
     contributors: [],
@@ -191,6 +233,7 @@ Deno.test("O Responsavel deve conseguir atualizar o titulo", async () => {
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId("507f1f77bcf86cd799439013"),
     responsible: new Types.ObjectId(userId),
     contributors: [],
@@ -227,6 +270,7 @@ Deno.test("O Responsavel deve conseguir atualizar a descrição", async () => {
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId("507f1f77bcf86cd799439013"),
     responsible: new Types.ObjectId(userId),
     contributors: [],
@@ -263,6 +307,7 @@ Deno.test("O Responsavel deve conseguir atualizar o status", async () => {
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId("507f1f77bcf86cd799439013"),
     responsible: new Types.ObjectId(userId),
     contributors: [],
@@ -299,6 +344,7 @@ Deno.test("O Responsável deve conseguir atualizar os contributors", async () =>
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId("507f1f77bcf86cd799439013"),
     responsible: new Types.ObjectId(userId),
     contributors: [],
@@ -337,6 +383,7 @@ Deno.test("O Responsavel não deve conseguir atualizar o responsável", async ()
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId("507f1f77bcf86cd799439013"),
     responsible: new Types.ObjectId(userId),
     contributors: [],
@@ -373,6 +420,7 @@ Deno.test("O Contributor deve conseguir atualizar a descrição", async () => {
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId("507f1f77bcf86cd799439013"),
     responsible: new Types.ObjectId("507f1f77bcf86cd799439014"),
     contributors: [new Types.ObjectId(userId)],
@@ -409,6 +457,7 @@ Deno.test("O Contributor não deve conseguir atualizar o título", async () => {
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId("507f1f77bcf86cd799439013"),
     responsible: new Types.ObjectId("507f1f77bcf86cd799439014"),
     contributors: [new Types.ObjectId(userId)],
@@ -445,6 +494,7 @@ Deno.test("O Contributor não deve conseguir atualizar o status", async () => {
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId("507f1f77bcf86cd799439013"),
     responsible: new Types.ObjectId("507f1f77bcf86cd799439014"),
     contributors: [new Types.ObjectId(userId)],
@@ -481,6 +531,7 @@ Deno.test("O Contributor não deve conseguir atualizar o responsável", async ()
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId("507f1f77bcf86cd799439013"),
     responsible: new Types.ObjectId("507f1f77bcf86cd799439014"),
     contributors: [new Types.ObjectId(userId)],
@@ -517,6 +568,7 @@ Deno.test("O Contributor não deve conseguir atualizar os contributors", async (
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId("507f1f77bcf86cd799439013"),
     responsible: new Types.ObjectId("507f1f77bcf86cd799439014"),
     contributors: [new Types.ObjectId(userId)],
@@ -555,6 +607,7 @@ Deno.test("Outro usuário não deve conseguir atualizar o título", async () => 
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId("507f1f77bcf86cd799439013"),
     responsible: new Types.ObjectId("507f1f77bcf86cd799439014"),
     contributors: [new Types.ObjectId("507f1f77bcf86cd799439015")],
@@ -591,6 +644,7 @@ Deno.test("Outro usuário não deve conseguir atualizar a descrição", async ()
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId("507f1f77bcf86cd799439013"),
     responsible: new Types.ObjectId("507f1f77bcf86cd799439014"),
     contributors: [new Types.ObjectId("507f1f77bcf86cd799439015")],
@@ -627,6 +681,7 @@ Deno.test("Outro usuário não deve conseguir atualizar o status", async () => {
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId("507f1f77bcf86cd799439013"),
     responsible: new Types.ObjectId("507f1f77bcf86cd799439014"),
     contributors: [new Types.ObjectId("507f1f77bcf86cd799439015")],
@@ -663,6 +718,7 @@ Deno.test("Outro usuário não deve conseguir atualizar o responsável", async (
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId("507f1f77bcf86cd799439013"),
     responsible: new Types.ObjectId("507f1f77bcf86cd799439014"),
     contributors: [new Types.ObjectId("507f1f77bcf86cd799439015")],
@@ -699,6 +755,7 @@ Deno.test("Outro usuário não deve conseguir atualizar os contributors", async 
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId("507f1f77bcf86cd799439013"),
     responsible: new Types.ObjectId("507f1f77bcf86cd799439014"),
     contributors: [new Types.ObjectId("507f1f77bcf86cd799439015")],
@@ -737,6 +794,7 @@ Deno.test("Usuário não autorizado não deve conseguir atualizar campos mistos"
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId("507f1f77bcf86cd799439013"),
     responsible: new Types.ObjectId("507f1f77bcf86cd799439014"),
     contributors: [new Types.ObjectId("507f1f77bcf86cd799439015")],
@@ -775,6 +833,7 @@ Deno.test("O repositório não deve ser chamado quando a autorização falha", a
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId("507f1f77bcf86cd799439013"),
     responsible: new Types.ObjectId("507f1f77bcf86cd799439014"),
     contributors: [new Types.ObjectId("507f1f77bcf86cd799439015")],
@@ -811,6 +870,7 @@ Deno.test("Deve retornar not_found quando o repositório retorna null na atualiz
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId(userId),
     responsible: new Types.ObjectId("507f1f77bcf86cd799439013"),
     contributors: [],
@@ -843,6 +903,7 @@ Deno.test("O Responsável não deve conseguir atualizar titulo se mudar o respon
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId("507f1f77bcf86cd799439013"),
     responsible: new Types.ObjectId(userId),
     contributors: [],
@@ -880,6 +941,7 @@ Deno.test("O Contributor não deve conseguir atualizar descrição se mudar o ti
     title: "Título antigo",
     description: "Descrição da tarefa",
     status: "pending" as const,
+    priority: "medium" as const,
     owner: new Types.ObjectId("507f1f77bcf86cd799439013"),
     responsible: new Types.ObjectId("507f1f77bcf86cd799439014"),
     contributors: [new Types.ObjectId(userId)],
